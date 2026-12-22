@@ -3,7 +3,7 @@
   "systemName": "GFlow Semantic Protocol Compiler",
   "systemVersion": "1.78.0",
   "study": {
-    "id": "study_study_a4f4b299",
+    "id": "study_NCT07515196_v2",
     "name": "NCT07515196 Benchmark",
     "description": "Compiled clinical study design conforming to ICH M11 and CDISC USDM v3.0 for NCT07515196 Benchmark.",
     "protocolVersions": [
@@ -22,190 +22,230 @@
     ],
     "studyDesigns": [
       {
-        "id": "sd_study_a4f4b299",
+        "id": "sd_NCT07515196_v2",
         "name": "NCT07515196 Benchmark Study Design",
         "studyType": "Interventional",
         "studyPhase": null,
         "interventionModel": "Parallel",
         "epochs": [
           {
-            "id": "EP.1",
-            "name": "Inclusion/Exclusion Screening Phase",
-            "epochType": "Screening",
+            "id": "EP.Baseline Assessment",
+            "name": "Baseline Assessment",
+            "epochType": "Treatment",
             "sequenceNumber": 1,
-            "description": "Inclusion/Exclusion Screening Phase chronological phase."
+            "description": "Baseline Assessment chronological phase."
           },
           {
-            "id": "EP.2",
-            "name": "Intervention Phase",
-            "epochType": "Treatment",
+            "id": "EP.Screening/Enrollment",
+            "name": "Screening/Enrollment",
+            "epochType": "Screening",
             "sequenceNumber": 2,
-            "description": "Intervention Phase chronological phase."
-          },
-          {
-            "id": "EP.3",
-            "name": "Outcome Assessment Phase",
-            "epochType": "Treatment",
-            "sequenceNumber": 3,
-            "description": "Outcome Assessment Phase chronological phase."
+            "description": "Screening/Enrollment chronological phase."
           }
         ],
         "encounters": [
           {
-            "id": "SE.V01",
+            "id": "SE.Screening Visit",
             "name": "Screening Visit",
-            "epochId": "EP.1",
+            "epochId": "EP.Screening/Enrollment",
             "sequenceNumber": 1,
             "targetDay": -28.0,
             "windowBeforeDays": 0.0,
             "windowAfterDays": 3.0,
-            "environmentalSetting": "Clinic"
+            "environmentalSetting": "Clinic",
+            "timing": {
+              "value": -28.0,
+              "valueLabel": "Day -28",
+              "windowLower": 0.0,
+              "windowUpper": 3.0,
+              "windowUnit": "days",
+              "relativeToFrom": "Study Day 1"
+            }
           },
           {
-            "id": "SE.V02",
-            "name": "Intervention Visit",
-            "epochId": "EP.2",
+            "id": "SE.Baseline Visit",
+            "name": "Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "sequenceNumber": 2,
             "targetDay": 14.0,
             "windowBeforeDays": 3.0,
             "windowAfterDays": 3.0,
-            "environmentalSetting": "Clinic"
+            "environmentalSetting": "Clinic",
+            "timing": {
+              "value": 14.0,
+              "valueLabel": "Day 14",
+              "windowLower": -3.0,
+              "windowUpper": 3.0,
+              "windowUnit": "days",
+              "relativeToFrom": "Study Day 1"
+            }
           },
           {
-            "id": "SE.V03",
-            "name": "Outcome Assessment Visit",
-            "epochId": "EP.3",
+            "id": "SE.Testing Visit",
+            "name": "Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "sequenceNumber": 3,
             "targetDay": 21.0,
             "windowBeforeDays": 3.0,
             "windowAfterDays": 3.0,
-            "environmentalSetting": "Clinic"
+            "environmentalSetting": "Clinic",
+            "timing": {
+              "value": 21.0,
+              "valueLabel": "Day 21",
+              "windowLower": -3.0,
+              "windowUpper": 3.0,
+              "windowUnit": "days",
+              "relativeToFrom": "Study Day 1"
+            }
           }
         ],
         "activities": [
           {
             "id": "act_ic",
             "name": "Informed Consent",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_consent status",
-                "name": "Informed Consent Obtained",
-                "code": "Consent Status",
+                "id": "proc_informed consent requirement",
+                "name": "Informed Consent Requirement",
+                "code": "Informed Consent Requirement",
                 "measurementUnit": null,
-                "unitOrigin": null
+                "unitOrigin": "NOT_APPLICABLE"
+              },
+              {
+                "id": "proc_anonymity protocol",
+                "name": "Anonymity Protocol",
+                "code": "Anonymity Protocol",
+                "measurementUnit": null,
+                "unitOrigin": "NOT_APPLICABLE"
               }
             ]
           },
           {
             "id": "act_dm",
             "name": "Demographics",
+            "biomedicalConceptIds": [
+              "bc_c25150"
+            ],
             "definedProcedures": [
               {
                 "id": "proc_age",
                 "name": "Age",
                 "code": "Age",
                 "measurementUnit": "years",
-                "unitOrigin": "CDASH_INFERRED"
+                "unitOrigin": "CDASH_INFERRED",
+                "biomedicalConceptId": "bc_c25150",
+                "ncitCode": "C25150",
+                "ncitPreferredTerm": "Age",
+                "conceptCode": {
+                  "code": "C25150",
+                  "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                  "codeSystemVersion": "24.08e",
+                  "decode": "Age"
+                }
               },
               {
-                "id": "proc_sex",
-                "name": "Sex",
-                "code": "Sex",
+                "id": "proc_nationality",
+                "name": "Nationality",
+                "code": "Nationality",
                 "measurementUnit": null,
-                "unitOrigin": null
-              },
-              {
-                "id": "proc_race",
-                "name": "Race/Ethnicity",
-                "code": "Race",
-                "measurementUnit": null,
-                "unitOrigin": null
-              },
-              {
-                "id": "proc_height",
-                "name": "Height",
-                "code": "Height",
-                "measurementUnit": "cm",
-                "unitOrigin": "CDASH_INFERRED"
-              },
-              {
-                "id": "proc_weight",
-                "name": "Weight",
-                "code": "Weight",
-                "measurementUnit": "kg",
-                "unitOrigin": "CDASH_INFERRED"
+                "unitOrigin": "NOT_APPLICABLE"
               }
             ]
           },
           {
             "id": "act_mh",
             "name": "Medical History",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_frostbite history",
-                "name": "History of Frostbite",
-                "code": "Frostbite History",
+                "id": "proc_psychomusical history",
+                "name": "Psychomusical History",
+                "code": "Psychomusical History",
                 "measurementUnit": null,
-                "unitOrigin": null
+                "unitOrigin": "NOT_APPLICABLE"
+              },
+              {
+                "id": "proc_musical expertise",
+                "name": "Musical Expertise",
+                "code": "Musical Expertise",
+                "measurementUnit": null,
+                "unitOrigin": "NOT_APPLICABLE"
               }
             ]
           },
           {
             "id": "act_ex",
             "name": "Exposure",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_exposure_requirement_immersion",
-                "name": "Immersion Requirement",
-                "code": "Exposure_Requirement_Immersion",
-                "measurementUnit": "mg",
-                "unitOrigin": "CDASH_INFERRED"
+                "id": "proc_music_stimulus_type",
+                "name": "Music Stimulus Type",
+                "code": "Music_Stimulus_Type",
+                "measurementUnit": null,
+                "unitOrigin": "NOT_APPLICABLE"
               },
               {
-                "id": "proc_intervention_type",
-                "name": "Music Intervention",
-                "code": "Intervention_Type",
-                "measurementUnit": "mg",
-                "unitOrigin": "CDASH_INFERRED"
+                "id": "proc_cold_pressor_test_procedure",
+                "name": "Cold Pressor Test Procedure",
+                "code": "Cold_Pressor_Test_Procedure",
+                "measurementUnit": null,
+                "unitOrigin": "NOT_APPLICABLE"
+              },
+              {
+                "id": "proc_withdrawal_protocol",
+                "name": "Withdrawal Protocol",
+                "code": "Withdrawal_Protocol",
+                "measurementUnit": null,
+                "unitOrigin": "NOT_APPLICABLE"
               }
             ]
           },
           {
             "id": "act_cm",
             "name": "Concomitant Medications",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
+              {
+                "id": "proc_neuropsychiatric medication use",
+                "name": "Use of neuropsychiatric medication",
+                "code": "Neuropsychiatric Medication Use",
+                "measurementUnit": "days",
+                "unitOrigin": "CDASH_INFERRED"
+              },
               {
                 "id": "proc_permitted concomitant medications",
                 "name": "Permitted Concomitant Medications",
                 "code": "Permitted Concomitant Medications",
                 "measurementUnit": null,
-                "unitOrigin": null
+                "unitOrigin": "NOT_APPLICABLE"
               },
               {
                 "id": "proc_prohibited concomitant medications",
                 "name": "Prohibited Concomitant Medications",
                 "code": "Prohibited Concomitant Medications",
                 "measurementUnit": null,
-                "unitOrigin": null
+                "unitOrigin": "NOT_APPLICABLE"
               },
               {
                 "id": "proc_corticosteroid restriction",
                 "name": "Corticosteroid Restriction",
                 "code": "Corticosteroid Restriction",
                 "measurementUnit": null,
-                "unitOrigin": null
+                "unitOrigin": "NOT_APPLICABLE"
               },
               {
-                "id": "proc_cyp3a4/ddi caution",
-                "name": "CYP3A4/DDI Caution",
-                "code": "CYP3A4/DDI Caution",
+                "id": "proc_cyp3a4 interaction caution",
+                "name": "CYP3A4 Interaction Caution",
+                "code": "CYP3A4 Interaction Caution",
                 "measurementUnit": null,
-                "unitOrigin": null
+                "unitOrigin": "NOT_APPLICABLE"
               },
               {
-                "id": "proc_washout period",
-                "name": "Washout Period",
-                "code": "Washout Period",
+                "id": "proc_washout requirement",
+                "name": "Washout Requirement",
+                "code": "Washout Requirement",
                 "measurementUnit": "days",
                 "unitOrigin": "CDASH_INFERRED"
               }
@@ -214,25 +254,33 @@
           {
             "id": "act_pr",
             "name": "Procedures",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_thermal stimulus intervention",
-                "name": "Thermal Stimulus Intervention",
-                "code": "Thermal Stimulus Intervention",
-                "measurementUnit": "\u00b0C",
-                "unitOrigin": "PROTOCOL_VERBATIM"
-              },
-              {
-                "id": "proc_music listening intervention",
-                "name": "Music Listening Intervention",
-                "code": "Music Listening Intervention",
+                "id": "proc_cold pressor test",
+                "name": "Cold Pressor Test",
+                "code": "Cold Pressor Test",
                 "measurementUnit": "count",
                 "unitOrigin": "CDASH_INFERRED"
               },
               {
-                "id": "proc_ice pack application",
-                "name": "Ice Pack Application",
-                "code": "Ice Pack Application",
+                "id": "proc_music listening",
+                "name": "Music Listening",
+                "code": "Music Listening",
+                "measurementUnit": "count",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_questionnaire administration",
+                "name": "Questionnaire Administration",
+                "code": "Questionnaire Administration",
+                "measurementUnit": null,
+                "unitOrigin": "NOT_APPLICABLE"
+              },
+              {
+                "id": "proc_statistical analysis",
+                "name": "Statistical Analysis",
+                "code": "Statistical Analysis",
                 "measurementUnit": "count",
                 "unitOrigin": "CDASH_INFERRED"
               }
@@ -241,47 +289,13 @@
           {
             "id": "act_vs",
             "name": "Vital Signs",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_paintolerance",
-                "name": "Pain Tolerance (Cold Pressor Test)",
-                "code": "PainTolerance",
+                "id": "proc_pulse oximeter",
+                "name": "Pulse Oximeter",
+                "code": "Pulse Oximeter",
                 "measurementUnit": "mmHg",
-                "unitOrigin": "CDASH_INFERRED"
-              },
-              {
-                "id": "proc_pulse_oximetry",
-                "name": "Pulse Oximetry",
-                "code": "Pulse_Oximetry",
-                "measurementUnit": "%",
-                "unitOrigin": "CDASH_INFERRED"
-              },
-              {
-                "id": "proc_sysbp",
-                "name": "Systolic Blood Pressure",
-                "code": "SYSBP",
-                "measurementUnit": "mmHg",
-                "unitOrigin": "CDASH_INFERRED"
-              },
-              {
-                "id": "proc_diabp",
-                "name": "Diastolic Blood Pressure",
-                "code": "DIABP",
-                "measurementUnit": "mmHg",
-                "unitOrigin": "CDASH_INFERRED"
-              },
-              {
-                "id": "proc_hr",
-                "name": "Heart Rate",
-                "code": "HR",
-                "measurementUnit": "bpm",
-                "unitOrigin": "CDASH_INFERRED"
-              },
-              {
-                "id": "proc_temp",
-                "name": "Body Temperature",
-                "code": "TEMP",
-                "measurementUnit": "\u00b0C",
                 "unitOrigin": "CDASH_INFERRED"
               }
             ]
@@ -289,75 +303,221 @@
           {
             "id": "act_eg",
             "name": "Electrocardiogram",
+            "biomedicalConceptIds": [
+              "bc_c100391",
+              "bc_c49677"
+            ],
             "definedProcedures": [
               {
-                "id": "proc_ecg_lead_12",
+                "id": "proc_ecg_12_lead",
                 "name": "12-Lead ECG",
-                "code": "ECG_Lead_12",
+                "code": "ECG_12_Lead",
                 "measurementUnit": null,
-                "unitOrigin": null
+                "unitOrigin": "NOT_APPLICABLE"
               },
               {
                 "id": "proc_qtc",
                 "name": "QTcF Interval",
                 "code": "QTC",
                 "measurementUnit": "ms",
-                "unitOrigin": "CDASH_INFERRED"
+                "unitOrigin": "CDASH_INFERRED",
+                "biomedicalConceptId": "bc_c100391",
+                "ncitCode": "C100391",
+                "ncitPreferredTerm": "QTcF Interval",
+                "conceptCode": {
+                  "code": "C100391",
+                  "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                  "codeSystemVersion": "24.08e",
+                  "decode": "QTcF Interval"
+                }
               },
               {
-                "id": "proc_eghr",
-                "name": "ECG Ventricular Heart Rate",
-                "code": "EGHR",
+                "id": "proc_ventricular_rate",
+                "name": "Ventricular Rate",
+                "code": "Ventricular_Rate",
                 "measurementUnit": "bpm",
-                "unitOrigin": "CDASH_INFERRED"
+                "unitOrigin": "CDASH_INFERRED",
+                "biomedicalConceptId": "bc_c49677",
+                "ncitCode": "C49677",
+                "ncitPreferredTerm": "Heart Rate",
+                "conceptCode": {
+                  "code": "C49677",
+                  "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                  "codeSystemVersion": "24.08e",
+                  "decode": "Heart Rate"
+                }
+              },
+              {
+                "id": "proc_ecg_interpretation",
+                "name": "Overall Interpretation",
+                "code": "ECG_Interpretation",
+                "measurementUnit": null,
+                "unitOrigin": "NOT_APPLICABLE"
               }
             ]
           },
           {
             "id": "act_pe",
             "name": "Physical Examination",
+            "biomedicalConceptIds": [
+              "bc_c105721",
+              "bc_c25208",
+              "bc_c25347"
+            ],
             "definedProcedures": [
               {
-                "id": "proc_physicalexam_complete",
+                "id": "proc_complete_physical_exam",
                 "name": "Complete Physical Examination",
-                "code": "PhysicalExam_Complete",
+                "code": "Complete_Physical_Exam",
                 "measurementUnit": null,
-                "unitOrigin": null
+                "unitOrigin": "NOT_APPLICABLE"
               },
               {
-                "id": "proc_ecog_ps",
+                "id": "proc_ecog_performance_status",
                 "name": "ECOG Performance Status",
-                "code": "ECOG_PS",
-                "measurementUnit": null,
-                "unitOrigin": null
+                "code": "ECOG_Performance_Status",
+                "measurementUnit": "grade",
+                "unitOrigin": "CDASH_INFERRED",
+                "biomedicalConceptId": "bc_c105721",
+                "ncitCode": "C105721",
+                "ncitPreferredTerm": "ECOG Performance Status",
+                "conceptCode": {
+                  "code": "C105721",
+                  "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                  "codeSystemVersion": "24.08e",
+                  "decode": "ECOG Performance Status"
+                }
+              },
+              {
+                "id": "proc_weight",
+                "name": "Body Weight",
+                "code": "WEIGHT",
+                "measurementUnit": "kg",
+                "unitOrigin": "CDASH_INFERRED",
+                "biomedicalConceptId": "bc_c25208",
+                "ncitCode": "C25208",
+                "ncitPreferredTerm": "Body Weight",
+                "conceptCode": {
+                  "code": "C25208",
+                  "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                  "codeSystemVersion": "24.08e",
+                  "decode": "Body Weight"
+                }
+              },
+              {
+                "id": "proc_height",
+                "name": "Height",
+                "code": "HEIGHT",
+                "measurementUnit": "cm",
+                "unitOrigin": "CDASH_INFERRED",
+                "biomedicalConceptId": "bc_c25347",
+                "ncitCode": "C25347",
+                "ncitPreferredTerm": "Height",
+                "conceptCode": {
+                  "code": "C25347",
+                  "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                  "codeSystemVersion": "24.08e",
+                  "decode": "Height"
+                }
               }
             ]
           },
           {
             "id": "act_lb",
             "name": "Laboratory Findings",
-            "definedProcedures": []
+            "biomedicalConceptIds": [
+              "bc_c25150"
+            ],
+            "definedProcedures": [
+              {
+                "id": "proc_pain intensity score",
+                "name": "Pain Intensity Score",
+                "code": "Pain Intensity Score",
+                "measurementUnit": "points",
+                "unitOrigin": "PROTOCOL_VERBATIM"
+              },
+              {
+                "id": "proc_valence",
+                "name": "Musical Valence",
+                "code": "Valence",
+                "measurementUnit": "mg/dL",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_rhythm",
+                "name": "Musical Rhythm",
+                "code": "Rhythm",
+                "measurementUnit": "mg/dL",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_age",
+                "name": "Age",
+                "code": "Age",
+                "measurementUnit": "years",
+                "unitOrigin": "PROTOCOL_VERBATIM",
+                "biomedicalConceptId": "bc_c25150",
+                "ncitCode": "C25150",
+                "ncitPreferredTerm": "Age",
+                "conceptCode": {
+                  "code": "C25150",
+                  "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                  "codeSystemVersion": "24.08e",
+                  "decode": "Age"
+                }
+              },
+              {
+                "id": "proc_nationality",
+                "name": "Nationality",
+                "code": "Nationality",
+                "measurementUnit": null,
+                "unitOrigin": "NOT_APPLICABLE"
+              },
+              {
+                "id": "proc_musical expertise",
+                "name": "Musical Expertise",
+                "code": "Musical Expertise",
+                "measurementUnit": null,
+                "unitOrigin": "NOT_APPLICABLE"
+              }
+            ]
           },
           {
             "id": "act_pk",
             "name": "Pharmacokinetics",
+            "biomedicalConceptIds": [],
             "definedProcedures": []
           },
           {
             "id": "act_bs",
             "name": "Biomarkers",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_pain intensity",
-                "name": "Pain intensity (Visual Analog Scale \u2013 VAS)",
-                "code": "Pain Intensity",
+                "id": "proc_pain tolerance threshold",
+                "name": "Pain Tolerance Threshold",
+                "code": "Pain Tolerance Threshold",
+                "measurementUnit": "\u00b0C",
+                "unitOrigin": "PROTOCOL_VERBATIM"
+              },
+              {
+                "id": "proc_pain intensity score",
+                "name": "Pain Intensity Score",
+                "code": "Pain Intensity Score",
                 "measurementUnit": "points",
+                "unitOrigin": "PROTOCOL_VERBATIM"
+              },
+              {
+                "id": "proc_musical valence",
+                "name": "Musical Valence",
+                "code": "Musical Valence",
+                "measurementUnit": "count",
                 "unitOrigin": "CDASH_INFERRED"
               },
               {
-                "id": "proc_pain reduction",
-                "name": "Pain reduction",
-                "code": "Pain Reduction",
+                "id": "proc_musical rhythm",
+                "name": "Musical Rhythm",
+                "code": "Musical Rhythm",
                 "measurementUnit": "count",
                 "unitOrigin": "CDASH_INFERRED"
               }
@@ -365,299 +525,792 @@
           },
           {
             "id": "act_ae",
-            "name": "Adverse Events",
+            "name": "Adverse Event",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_ae_monitoring_procedure",
-                "name": "AE Monitoring Procedure",
-                "code": "AE_Monitoring_Procedure",
-                "measurementUnit": null,
-                "unitOrigin": null
+                "id": "proc_pain tolerance",
+                "name": "Pain Tolerance",
+                "code": "Pain Tolerance",
+                "measurementUnit": "grade",
+                "unitOrigin": "CDASH_INFERRED"
               },
               {
-                "id": "proc_sae_reporting_criteria",
-                "name": "SAE Reporting Criteria",
-                "code": "SAE_Reporting_Criteria",
-                "measurementUnit": null,
-                "unitOrigin": null
-              },
-              {
-                "id": "proc_toxicity_grading",
-                "name": "Toxicity Grading",
-                "code": "Toxicity_Grading",
-                "measurementUnit": null,
-                "unitOrigin": null
-              },
-              {
-                "id": "proc_aeterm",
-                "name": "Reported Term for the Adverse Event",
-                "code": "AETERM",
-                "measurementUnit": null,
-                "unitOrigin": null
-              },
-              {
-                "id": "proc_aestdat",
-                "name": "Adverse Event Start Date",
-                "code": "AESTDAT",
-                "measurementUnit": null,
-                "unitOrigin": null
-              },
-              {
-                "id": "proc_aeendat",
-                "name": "Adverse Event End Date",
-                "code": "AEENDAT",
-                "measurementUnit": null,
-                "unitOrigin": null
+                "id": "proc_pain intensity",
+                "name": "Pain Intensity",
+                "code": "Pain Intensity",
+                "measurementUnit": "grade",
+                "unitOrigin": "CDASH_INFERRED"
               }
             ]
           },
           {
             "id": "act_ds",
             "name": "Disposition",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_inclusioncriteria",
-                "name": "Inclusion Criteria",
-                "code": "InclusionCriteria",
+                "id": "proc_study completion status",
+                "name": "Study Completion Status",
+                "code": "Study Completion Status",
                 "measurementUnit": null,
-                "unitOrigin": null
-              },
+                "unitOrigin": "NOT_APPLICABLE"
+              }
+            ]
+          },
+          {
+            "id": "act_vs.se.baseline visit",
+            "name": "Vital Signs",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
               {
-                "id": "proc_exclusioncriteria",
-                "name": "Exclusion Criteria",
-                "code": "ExclusionCriteria",
-                "measurementUnit": null,
-                "unitOrigin": null
-              },
-              {
-                "id": "proc_consentstatus",
-                "name": "Informed Consent",
-                "code": "ConsentStatus",
-                "measurementUnit": null,
-                "unitOrigin": null
-              },
-              {
-                "id": "proc_studydesign",
-                "name": "Repeated Measures Design",
-                "code": "StudyDesign",
-                "measurementUnit": "days",
-                "unitOrigin": "CDASH_INFERRED"
-              },
-              {
-                "id": "proc_armassignment",
-                "name": "Music Intervention Arm",
-                "code": "ArmAssignment",
-                "measurementUnit": "days",
+                "id": "proc_vs.pulse oximeter",
+                "name": "Pulse Oximeter",
+                "code": "VS.Pulse Oximeter",
+                "measurementUnit": "mmHg",
                 "unitOrigin": "CDASH_INFERRED"
               }
             ]
           },
           {
-            "id": "act_ie.se.v01",
-            "name": "Inclusion/Exclusion Criteria",
-            "definedProcedures": [
-              {
-                "id": "proc_act_ie.se.v01",
-                "name": "Inclusion/Exclusion Criteria",
-                "code": "FORM.IE.SE.V01"
-              }
-            ]
-          },
-          {
-            "id": "act_ic.se.v01",
-            "name": "Informed Consent",
-            "definedProcedures": [
-              {
-                "id": "proc_act_ic.se.v01",
-                "name": "Informed Consent",
-                "code": "FORM.IC.SE.V01"
-              }
-            ]
-          },
-          {
-            "id": "act_dm.se.v01",
-            "name": "Demographics",
-            "definedProcedures": [
-              {
-                "id": "proc_act_dm.se.v01",
-                "name": "Demographics",
-                "code": "FORM.DM.SE.V01"
-              }
-            ]
-          },
-          {
-            "id": "act_mh.se.v01",
-            "name": "Medical History",
-            "definedProcedures": [
-              {
-                "id": "proc_act_mh.se.v01",
-                "name": "Medical History",
-                "code": "FORM.MH.SE.V01"
-              }
-            ]
-          },
-          {
-            "id": "act_vs.se.v01",
-            "name": "Vital Signs",
-            "definedProcedures": [
-              {
-                "id": "proc_act_vs.se.v01",
-                "name": "Vital Signs",
-                "code": "FORM.VS.SE.V01"
-              }
-            ]
-          },
-          {
-            "id": "act_lb.se.v01",
+            "id": "act_lb.se.baseline visit",
             "name": "Laboratory Findings",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_act_lb.se.v01",
-                "name": "Laboratory Findings",
-                "code": "FORM.LB.SE.V01"
+                "id": "proc_lb.pain intensity score",
+                "name": "Pain Intensity Score",
+                "code": "LB.Pain Intensity Score",
+                "measurementUnit": "points",
+                "unitOrigin": "PROTOCOL_VERBATIM"
+              },
+              {
+                "id": "proc_lb.valence",
+                "name": "Musical Valence",
+                "code": "LB.Valence",
+                "measurementUnit": "mg/dL",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_lb.rhythm",
+                "name": "Musical Rhythm",
+                "code": "LB.Rhythm",
+                "measurementUnit": "mg/dL",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_lb.age",
+                "name": "Age",
+                "code": "LB.Age",
+                "measurementUnit": "years",
+                "unitOrigin": "PROTOCOL_VERBATIM"
+              },
+              {
+                "id": "proc_lb.nationality",
+                "name": "Nationality",
+                "code": "LB.Nationality",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_lb.musical expertise",
+                "name": "Musical Expertise",
+                "code": "LB.Musical Expertise",
+                "measurementUnit": null,
+                "unitOrigin": null
               }
             ]
           },
           {
-            "id": "act_vs.se.v02",
-            "name": "Vital Signs",
+            "id": "act_ae.se.baseline visit",
+            "name": "Adverse Event",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_act_vs.se.v02",
-                "name": "Vital Signs",
-                "code": "FORM.VS.SE.V02"
+                "id": "proc_ae.pain tolerance",
+                "name": "Pain Tolerance",
+                "code": "AE.Pain Tolerance",
+                "measurementUnit": "grade",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_ae.pain intensity",
+                "name": "Pain Intensity",
+                "code": "AE.Pain Intensity",
+                "measurementUnit": "grade",
+                "unitOrigin": "CDASH_INFERRED"
               }
             ]
           },
           {
-            "id": "act_pe.se.v02",
-            "name": "Physical Examination",
-            "definedProcedures": [
-              {
-                "id": "proc_act_pe.se.v02",
-                "name": "Physical Examination",
-                "code": "FORM.PE.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_lb.se.v02",
-            "name": "Laboratory Findings",
-            "definedProcedures": [
-              {
-                "id": "proc_act_lb.se.v02",
-                "name": "Laboratory Findings",
-                "code": "FORM.LB.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_pk.se.v02",
-            "name": "Pharmacokinetics",
-            "definedProcedures": [
-              {
-                "id": "proc_act_pk.se.v02",
-                "name": "Pharmacokinetics",
-                "code": "FORM.PK.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_cm.se.v02",
-            "name": "Concomitant Medications",
-            "definedProcedures": [
-              {
-                "id": "proc_act_cm.se.v02",
-                "name": "Concomitant Medications",
-                "code": "FORM.CM.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_ae.se.v02",
-            "name": "Adverse Events",
-            "definedProcedures": [
-              {
-                "id": "proc_act_ae.se.v02",
-                "name": "Adverse Events",
-                "code": "FORM.AE.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_bs.se.v02",
-            "name": "Biomarkers",
-            "definedProcedures": [
-              {
-                "id": "proc_act_bs.se.v02",
-                "name": "Biomarkers",
-                "code": "FORM.BS.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_eg.se.v02",
-            "name": "Electrocardiogram",
-            "definedProcedures": [
-              {
-                "id": "proc_act_eg.se.v02",
-                "name": "Electrocardiogram",
-                "code": "FORM.EG.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_pr.se.v02",
-            "name": "Procedures",
-            "definedProcedures": [
-              {
-                "id": "proc_act_pr.se.v02",
-                "name": "Procedures",
-                "code": "FORM.PR.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_vs.se.v03",
-            "name": "Vital Signs",
-            "definedProcedures": [
-              {
-                "id": "proc_act_vs.se.v03",
-                "name": "Vital Signs",
-                "code": "FORM.VS.SE.V03"
-              }
-            ]
-          },
-          {
-            "id": "act_lb.se.v03",
-            "name": "Laboratory Findings",
-            "definedProcedures": [
-              {
-                "id": "proc_act_lb.se.v03",
-                "name": "Laboratory Findings",
-                "code": "FORM.LB.SE.V03"
-              }
-            ]
-          },
-          {
-            "id": "act_ae.se.v03",
-            "name": "Adverse Events",
-            "definedProcedures": [
-              {
-                "id": "proc_act_ae.se.v03",
-                "name": "Adverse Events",
-                "code": "FORM.AE.SE.V03"
-              }
-            ]
-          },
-          {
-            "id": "act_ds.se.v03",
+            "id": "act_ds.se.baseline visit",
             "name": "Disposition",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_act_ds.se.v03",
-                "name": "Disposition",
-                "code": "FORM.DS.SE.V03"
+                "id": "proc_ds.study completion status",
+                "name": "Study Completion Status",
+                "code": "DS.Study Completion Status",
+                "measurementUnit": null,
+                "unitOrigin": null
+              }
+            ]
+          },
+          {
+            "id": "act_ie.se.screening visit",
+            "name": "Inclusion/Exclusion Criteria",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_ie.age range",
+                "name": "Age Range",
+                "code": "IE.Age Range",
+                "measurementUnit": "years",
+                "unitOrigin": "PROTOCOL_VERBATIM"
+              },
+              {
+                "id": "proc_ie.student status",
+                "name": "Student Status",
+                "code": "IE.Student Status",
+                "measurementUnit": null,
+                "unitOrigin": null
+              }
+            ]
+          },
+          {
+            "id": "act_ic.se.screening visit",
+            "name": "Informed Consent",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_ic.informed consent requirement",
+                "name": "Informed Consent Requirement",
+                "code": "IC.Informed Consent Requirement",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_ic.anonymity protocol",
+                "name": "Anonymity Protocol",
+                "code": "IC.Anonymity Protocol",
+                "measurementUnit": null,
+                "unitOrigin": null
+              }
+            ]
+          },
+          {
+            "id": "act_dm.se.screening visit",
+            "name": "Demographics",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_dm.age",
+                "name": "Age",
+                "code": "DM.Age",
+                "measurementUnit": "years",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_dm.nationality",
+                "name": "Nationality",
+                "code": "DM.Nationality",
+                "measurementUnit": null,
+                "unitOrigin": null
+              }
+            ]
+          },
+          {
+            "id": "act_mh.se.screening visit",
+            "name": "Medical History",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_mh.psychomusical history",
+                "name": "Psychomusical History",
+                "code": "MH.Psychomusical History",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_mh.musical expertise",
+                "name": "Musical Expertise",
+                "code": "MH.Musical Expertise",
+                "measurementUnit": null,
+                "unitOrigin": null
+              }
+            ]
+          },
+          {
+            "id": "act_vs.se.screening visit",
+            "name": "Vital Signs",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_vs.pulse oximeter",
+                "name": "Pulse Oximeter",
+                "code": "VS.Pulse Oximeter",
+                "measurementUnit": "mmHg",
+                "unitOrigin": "CDASH_INFERRED"
+              }
+            ]
+          },
+          {
+            "id": "act_lb.se.screening visit",
+            "name": "Laboratory Findings",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_lb.pain intensity score",
+                "name": "Pain Intensity Score",
+                "code": "LB.Pain Intensity Score",
+                "measurementUnit": "points",
+                "unitOrigin": "PROTOCOL_VERBATIM"
+              },
+              {
+                "id": "proc_lb.valence",
+                "name": "Musical Valence",
+                "code": "LB.Valence",
+                "measurementUnit": "mg/dL",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_lb.rhythm",
+                "name": "Musical Rhythm",
+                "code": "LB.Rhythm",
+                "measurementUnit": "mg/dL",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_lb.age",
+                "name": "Age",
+                "code": "LB.Age",
+                "measurementUnit": "years",
+                "unitOrigin": "PROTOCOL_VERBATIM"
+              },
+              {
+                "id": "proc_lb.nationality",
+                "name": "Nationality",
+                "code": "LB.Nationality",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_lb.musical expertise",
+                "name": "Musical Expertise",
+                "code": "LB.Musical Expertise",
+                "measurementUnit": null,
+                "unitOrigin": null
+              }
+            ]
+          },
+          {
+            "id": "act_vs.se.testing visit",
+            "name": "Vital Signs",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_vs.pulse oximeter",
+                "name": "Pulse Oximeter",
+                "code": "VS.Pulse Oximeter",
+                "measurementUnit": "mmHg",
+                "unitOrigin": "CDASH_INFERRED"
+              }
+            ]
+          },
+          {
+            "id": "act_pe.se.testing visit",
+            "name": "Physical Examination",
+            "biomedicalConceptIds": [
+              "bc_c105721",
+              "bc_c25208"
+            ],
+            "definedProcedures": [
+              {
+                "id": "proc_pe.complete_physical_exam",
+                "name": "Complete Physical Examination",
+                "code": "PE.Complete_Physical_Exam",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_pe.ecog_performance_status",
+                "name": "ECOG Performance Status",
+                "code": "PE.ECOG_Performance_Status",
+                "measurementUnit": "grade",
+                "unitOrigin": "CDASH_INFERRED",
+                "biomedicalConceptId": "bc_c105721",
+                "ncitCode": "C105721",
+                "ncitPreferredTerm": "ECOG Performance Status",
+                "conceptCode": {
+                  "code": "C105721",
+                  "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                  "codeSystemVersion": "24.08e",
+                  "decode": "ECOG Performance Status"
+                }
+              },
+              {
+                "id": "proc_pe.weight",
+                "name": "Body Weight",
+                "code": "PE.WEIGHT",
+                "measurementUnit": "kg",
+                "unitOrigin": "CDASH_INFERRED",
+                "biomedicalConceptId": "bc_c25208",
+                "ncitCode": "C25208",
+                "ncitPreferredTerm": "Body Weight",
+                "conceptCode": {
+                  "code": "C25208",
+                  "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                  "codeSystemVersion": "24.08e",
+                  "decode": "Body Weight"
+                }
+              },
+              {
+                "id": "proc_pe.height",
+                "name": "Height",
+                "code": "PE.HEIGHT",
+                "measurementUnit": "cm",
+                "unitOrigin": "CDASH_INFERRED"
+              }
+            ]
+          },
+          {
+            "id": "act_lb.se.testing visit",
+            "name": "Laboratory Findings",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_lb.pain intensity score",
+                "name": "Pain Intensity Score",
+                "code": "LB.Pain Intensity Score",
+                "measurementUnit": "points",
+                "unitOrigin": "PROTOCOL_VERBATIM"
+              },
+              {
+                "id": "proc_lb.valence",
+                "name": "Musical Valence",
+                "code": "LB.Valence",
+                "measurementUnit": "mg/dL",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_lb.rhythm",
+                "name": "Musical Rhythm",
+                "code": "LB.Rhythm",
+                "measurementUnit": "mg/dL",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_lb.age",
+                "name": "Age",
+                "code": "LB.Age",
+                "measurementUnit": "years",
+                "unitOrigin": "PROTOCOL_VERBATIM"
+              },
+              {
+                "id": "proc_lb.nationality",
+                "name": "Nationality",
+                "code": "LB.Nationality",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_lb.musical expertise",
+                "name": "Musical Expertise",
+                "code": "LB.Musical Expertise",
+                "measurementUnit": null,
+                "unitOrigin": null
+              }
+            ]
+          },
+          {
+            "id": "act_pk.se.testing visit",
+            "name": "Pharmacokinetics",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_act_pk.se.testing visit",
+                "name": "Pharmacokinetics",
+                "code": "FORM.PK.SE.Testing Visit"
+              }
+            ]
+          },
+          {
+            "id": "act_cm.se.testing visit",
+            "name": "Concomitant Medications",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_cm.neuropsychiatric medication use",
+                "name": "Use of neuropsychiatric medication",
+                "code": "CM.Neuropsychiatric Medication Use",
+                "measurementUnit": "days",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_cm.permitted concomitant medications",
+                "name": "Permitted Concomitant Medications",
+                "code": "CM.Permitted Concomitant Medications",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_cm.prohibited concomitant medications",
+                "name": "Prohibited Concomitant Medications",
+                "code": "CM.Prohibited Concomitant Medications",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_cm.corticosteroid restriction",
+                "name": "Corticosteroid Restriction",
+                "code": "CM.Corticosteroid Restriction",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_cm.cyp3a4 interaction caution",
+                "name": "CYP3A4 Interaction Caution",
+                "code": "CM.CYP3A4 Interaction Caution",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_cm.washout requirement",
+                "name": "Washout Requirement",
+                "code": "CM.Washout Requirement",
+                "measurementUnit": "days",
+                "unitOrigin": "CDASH_INFERRED"
+              }
+            ]
+          },
+          {
+            "id": "act_ae.se.testing visit",
+            "name": "Adverse Event",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_ae.pain tolerance",
+                "name": "Pain Tolerance",
+                "code": "AE.Pain Tolerance",
+                "measurementUnit": "grade",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_ae.pain intensity",
+                "name": "Pain Intensity",
+                "code": "AE.Pain Intensity",
+                "measurementUnit": "grade",
+                "unitOrigin": "CDASH_INFERRED"
+              }
+            ]
+          },
+          {
+            "id": "act_bs.se.testing visit",
+            "name": "Biomarkers",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_bs.pain tolerance threshold",
+                "name": "Pain Tolerance Threshold",
+                "code": "BS.Pain Tolerance Threshold",
+                "measurementUnit": "\u00b0C",
+                "unitOrigin": "PROTOCOL_VERBATIM"
+              },
+              {
+                "id": "proc_bs.pain intensity score",
+                "name": "Pain Intensity Score",
+                "code": "BS.Pain Intensity Score",
+                "measurementUnit": "points",
+                "unitOrigin": "PROTOCOL_VERBATIM"
+              },
+              {
+                "id": "proc_bs.musical valence",
+                "name": "Musical Valence",
+                "code": "BS.Musical Valence",
+                "measurementUnit": "count",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_bs.musical rhythm",
+                "name": "Musical Rhythm",
+                "code": "BS.Musical Rhythm",
+                "measurementUnit": "count",
+                "unitOrigin": "CDASH_INFERRED"
+              }
+            ]
+          },
+          {
+            "id": "act_eg.se.testing visit",
+            "name": "Electrocardiogram",
+            "biomedicalConceptIds": [
+              "bc_c100391",
+              "bc_c49677"
+            ],
+            "definedProcedures": [
+              {
+                "id": "proc_eg.ecg_12_lead",
+                "name": "12-Lead ECG",
+                "code": "EG.ECG_12_Lead",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_eg.qtc",
+                "name": "QTcF Interval",
+                "code": "EG.QTC",
+                "measurementUnit": "ms",
+                "unitOrigin": "CDASH_INFERRED",
+                "biomedicalConceptId": "bc_c100391",
+                "ncitCode": "C100391",
+                "ncitPreferredTerm": "QTcF Interval",
+                "conceptCode": {
+                  "code": "C100391",
+                  "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                  "codeSystemVersion": "24.08e",
+                  "decode": "QTcF Interval"
+                }
+              },
+              {
+                "id": "proc_eg.ventricular_rate",
+                "name": "Ventricular Rate",
+                "code": "EG.Ventricular_Rate",
+                "measurementUnit": "bpm",
+                "unitOrigin": "CDASH_INFERRED",
+                "biomedicalConceptId": "bc_c49677",
+                "ncitCode": "C49677",
+                "ncitPreferredTerm": "Heart Rate",
+                "conceptCode": {
+                  "code": "C49677",
+                  "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                  "codeSystemVersion": "24.08e",
+                  "decode": "Heart Rate"
+                }
+              },
+              {
+                "id": "proc_eg.ecg_interpretation",
+                "name": "Overall Interpretation",
+                "code": "EG.ECG_Interpretation",
+                "measurementUnit": null,
+                "unitOrigin": null
+              }
+            ]
+          },
+          {
+            "id": "act_pr.se.testing visit",
+            "name": "Procedures",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_pr.cold pressor test",
+                "name": "Cold Pressor Test",
+                "code": "PR.Cold Pressor Test",
+                "measurementUnit": "count",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_pr.music listening",
+                "name": "Music Listening",
+                "code": "PR.Music Listening",
+                "measurementUnit": "count",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_pr.questionnaire administration",
+                "name": "Questionnaire Administration",
+                "code": "PR.Questionnaire Administration",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_pr.statistical analysis",
+                "name": "Statistical Analysis",
+                "code": "PR.Statistical Analysis",
+                "measurementUnit": "count",
+                "unitOrigin": "CDASH_INFERRED"
+              }
+            ]
+          }
+        ],
+        "biomedicalConcepts": [
+          {
+            "id": "bc_c25150",
+            "name": "AGE",
+            "label": "Age",
+            "synonyms": [
+              "Age in Years"
+            ],
+            "reference": "https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C25150",
+            "code": {
+              "id": "code_c25150",
+              "code": "C25150",
+              "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+              "codeSystemVersion": "24.08e",
+              "decode": "Age"
+            },
+            "dataElementConcepts": [
+              {
+                "id": "dec_c25150_val",
+                "name": "AGE_ORRES",
+                "label": "Age",
+                "role": "RecordQualifier"
+              },
+              {
+                "id": "dec_c25150_unit",
+                "name": "AGE_ORRESU",
+                "label": "Age Unit",
+                "exampleUnit": "years"
+              }
+            ]
+          },
+          {
+            "id": "bc_c100391",
+            "name": "QTCF",
+            "label": "QTcF Interval",
+            "synonyms": [
+              "Fridericia Corrected QT Interval"
+            ],
+            "reference": "https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C100391",
+            "code": {
+              "id": "code_c100391",
+              "code": "C100391",
+              "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+              "codeSystemVersion": "24.08e",
+              "decode": "QTcF Interval"
+            },
+            "dataElementConcepts": [
+              {
+                "id": "dec_c100391_val",
+                "name": "QTCF_ORRES",
+                "label": "QTcF Interval",
+                "role": "ResultQualifier"
+              },
+              {
+                "id": "dec_c100391_unit",
+                "name": "QTCF_ORRESU",
+                "label": "QTcF Interval Unit",
+                "exampleUnit": "ms"
+              }
+            ]
+          },
+          {
+            "id": "bc_c49677",
+            "name": "HR",
+            "label": "Heart Rate",
+            "synonyms": [
+              "Ventricular Rate"
+            ],
+            "reference": "https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C49677",
+            "code": {
+              "id": "code_c49677",
+              "code": "C49677",
+              "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+              "codeSystemVersion": "24.08e",
+              "decode": "Heart Rate"
+            },
+            "dataElementConcepts": [
+              {
+                "id": "dec_c49677_val",
+                "name": "HR_ORRES",
+                "label": "Heart Rate",
+                "role": "ResultQualifier"
+              },
+              {
+                "id": "dec_c49677_unit",
+                "name": "HR_ORRESU",
+                "label": "Heart Rate Unit",
+                "exampleUnit": "bpm"
+              }
+            ]
+          },
+          {
+            "id": "bc_c105721",
+            "name": "ECOG",
+            "label": "ECOG Performance Status",
+            "synonyms": [
+              "ECOG PS",
+              "Zubrod Score"
+            ],
+            "reference": "https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C105721",
+            "code": {
+              "id": "code_c105721",
+              "code": "C105721",
+              "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+              "codeSystemVersion": "24.08e",
+              "decode": "ECOG Performance Status"
+            },
+            "dataElementConcepts": [
+              {
+                "id": "dec_c105721_val",
+                "name": "ECOG_ORRES",
+                "label": "ECOG Performance Status",
+                "role": "ResultQualifier"
+              },
+              {
+                "id": "dec_c105721_unit",
+                "name": "ECOG_ORRESU",
+                "label": "ECOG Performance Status Unit",
+                "exampleUnit": "grade"
+              }
+            ]
+          },
+          {
+            "id": "bc_c25208",
+            "name": "WEIGHT",
+            "label": "Body Weight",
+            "synonyms": [
+              "Weight"
+            ],
+            "reference": "https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C25208",
+            "code": {
+              "id": "code_c25208",
+              "code": "C25208",
+              "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+              "codeSystemVersion": "24.08e",
+              "decode": "Body Weight"
+            },
+            "dataElementConcepts": [
+              {
+                "id": "dec_c25208_val",
+                "name": "WEIGHT_ORRES",
+                "label": "Body Weight",
+                "role": "ResultQualifier"
+              },
+              {
+                "id": "dec_c25208_unit",
+                "name": "WEIGHT_ORRESU",
+                "label": "Body Weight Unit",
+                "exampleUnit": "kg"
+              }
+            ]
+          },
+          {
+            "id": "bc_c25347",
+            "name": "HEIGHT",
+            "label": "Height",
+            "synonyms": [
+              "Body Height",
+              "Stature"
+            ],
+            "reference": "https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C25347",
+            "code": {
+              "id": "code_c25347",
+              "code": "C25347",
+              "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+              "codeSystemVersion": "24.08e",
+              "decode": "Height"
+            },
+            "dataElementConcepts": [
+              {
+                "id": "dec_c25347_val",
+                "name": "HEIGHT_ORRES",
+                "label": "Height",
+                "role": "ResultQualifier"
+              },
+              {
+                "id": "dec_c25347_unit",
+                "name": "HEIGHT_ORRESU",
+                "label": "Height Unit",
+                "exampleUnit": "cm"
               }
             ]
           }
@@ -666,687 +1319,859 @@
           {
             "id": "soa_1",
             "activityId": "act_ic",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_2",
             "activityId": "act_dm",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_3",
             "activityId": "act_mh",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_4",
             "activityId": "act_ex",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_5",
             "activityId": "act_cm",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_6",
             "activityId": "act_pr",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_7",
             "activityId": "act_vs",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_8",
             "activityId": "act_eg",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_9",
             "activityId": "act_pe",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_10",
             "activityId": "act_lb",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_11",
             "activityId": "act_pk",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_12",
             "activityId": "act_bs",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_13",
             "activityId": "act_ae",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_14",
             "activityId": "act_ds",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_15",
-            "activityId": "act_ie.se.v01",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_vs.se.baseline visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_16",
-            "activityId": "act_ic.se.v01",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_lb.se.baseline visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_17",
-            "activityId": "act_dm.se.v01",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_ae.se.baseline visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_18",
-            "activityId": "act_mh.se.v01",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_ds.se.baseline visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_19",
-            "activityId": "act_vs.se.v01",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_ie.se.screening visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_20",
-            "activityId": "act_lb.se.v01",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_ic.se.screening visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_21",
-            "activityId": "act_vs.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_dm.se.screening visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_22",
-            "activityId": "act_pe.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_mh.se.screening visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_23",
-            "activityId": "act_lb.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_vs.se.screening visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_24",
-            "activityId": "act_pk.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_lb.se.screening visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_25",
-            "activityId": "act_cm.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_vs.se.testing visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_26",
-            "activityId": "act_ae.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_pe.se.testing visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_27",
-            "activityId": "act_bs.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_lb.se.testing visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_28",
-            "activityId": "act_eg.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_pk.se.testing visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_29",
-            "activityId": "act_pr.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_cm.se.testing visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_30",
-            "activityId": "act_vs.se.v03",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_ae.se.testing visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_31",
-            "activityId": "act_lb.se.v03",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_bs.se.testing visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_32",
-            "activityId": "act_ae.se.v03",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_eg.se.testing visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_33",
-            "activityId": "act_ds.se.v03",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_pr.se.testing visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_34",
             "activityId": "act_ic",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_35",
             "activityId": "act_mh",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_36",
             "activityId": "act_ex",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_37",
             "activityId": "act_cm",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_38",
             "activityId": "act_pr",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_39",
             "activityId": "act_vs",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_40",
             "activityId": "act_eg",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_41",
             "activityId": "act_pe",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_42",
             "activityId": "act_lb",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_43",
             "activityId": "act_pk",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_44",
             "activityId": "act_bs",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_45",
             "activityId": "act_ae",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_46",
             "activityId": "act_ds",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_47",
-            "activityId": "act_ie.se.v01",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_vs.se.baseline visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_48",
-            "activityId": "act_ic.se.v01",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_lb.se.baseline visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_49",
-            "activityId": "act_mh.se.v01",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_ae.se.baseline visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_50",
-            "activityId": "act_vs.se.v01",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_ds.se.baseline visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_51",
-            "activityId": "act_lb.se.v01",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_ie.se.screening visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_52",
-            "activityId": "act_vs.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_ic.se.screening visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_53",
-            "activityId": "act_pe.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_mh.se.screening visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_54",
-            "activityId": "act_lb.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_vs.se.screening visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_55",
-            "activityId": "act_pk.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_lb.se.screening visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_56",
-            "activityId": "act_cm.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_vs.se.testing visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_57",
-            "activityId": "act_ae.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_pe.se.testing visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_58",
-            "activityId": "act_bs.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_lb.se.testing visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_59",
-            "activityId": "act_eg.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_pk.se.testing visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_60",
-            "activityId": "act_pr.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_cm.se.testing visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_61",
-            "activityId": "act_vs.se.v03",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_ae.se.testing visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_62",
-            "activityId": "act_lb.se.v03",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_bs.se.testing visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_63",
-            "activityId": "act_ae.se.v03",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_eg.se.testing visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_64",
-            "activityId": "act_ds.se.v03",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_pr.se.testing visit",
+            "encounterId": "SE.Baseline Visit",
+            "epochId": "EP.Baseline Assessment",
             "mandatory": true
           },
           {
             "id": "soa_65",
             "activityId": "act_ic",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_66",
             "activityId": "act_mh",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_67",
             "activityId": "act_ex",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_68",
             "activityId": "act_cm",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_69",
             "activityId": "act_pr",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_70",
             "activityId": "act_vs",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_71",
             "activityId": "act_eg",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_72",
             "activityId": "act_pe",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_73",
             "activityId": "act_lb",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_74",
             "activityId": "act_pk",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_75",
             "activityId": "act_bs",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_76",
             "activityId": "act_ae",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_77",
             "activityId": "act_ds",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_78",
-            "activityId": "act_ie.se.v01",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_vs.se.baseline visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_79",
-            "activityId": "act_ic.se.v01",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_lb.se.baseline visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_80",
-            "activityId": "act_mh.se.v01",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_ae.se.baseline visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_81",
-            "activityId": "act_vs.se.v01",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_ds.se.baseline visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_82",
-            "activityId": "act_lb.se.v01",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_ie.se.screening visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_83",
-            "activityId": "act_vs.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_ic.se.screening visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_84",
-            "activityId": "act_pe.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_mh.se.screening visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_85",
-            "activityId": "act_lb.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_vs.se.screening visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_86",
-            "activityId": "act_pk.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_lb.se.screening visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_87",
-            "activityId": "act_cm.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_vs.se.testing visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_88",
-            "activityId": "act_ae.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_pe.se.testing visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_89",
-            "activityId": "act_bs.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_lb.se.testing visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_90",
-            "activityId": "act_eg.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_pk.se.testing visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_91",
-            "activityId": "act_pr.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_cm.se.testing visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_92",
-            "activityId": "act_vs.se.v03",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_ae.se.testing visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_93",
-            "activityId": "act_lb.se.v03",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_bs.se.testing visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_94",
-            "activityId": "act_ae.se.v03",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_eg.se.testing visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
           },
           {
             "id": "soa_95",
-            "activityId": "act_ds.se.v03",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_pr.se.testing visit",
+            "encounterId": "SE.Testing Visit",
+            "epochId": "EP.Screening/Enrollment",
             "mandatory": true
+          }
+        ],
+        "scheduleTimelines": [
+          {
+            "id": "TL.MAIN",
+            "name": "Main Study Schedule",
+            "description": "Primary Schedule of Activities (SoA) timeline compiled from protocol",
+            "mainTimeline": true,
+            "entryCondition": "Subject meets eligibility criteria and provides informed consent",
+            "instances": [
+              {
+                "id": "SAI.SE.Screening Visit",
+                "name": "Screening Visit",
+                "encounterId": "SE.Screening Visit",
+                "epochId": "EP.Screening/Enrollment",
+                "activityIds": [
+                  "act_ic",
+                  "act_dm",
+                  "act_mh",
+                  "act_ex",
+                  "act_cm",
+                  "act_pr",
+                  "act_vs",
+                  "act_eg",
+                  "act_pe",
+                  "act_lb",
+                  "act_pk",
+                  "act_bs",
+                  "act_ae",
+                  "act_ds",
+                  "act_vs.se.baseline visit",
+                  "act_lb.se.baseline visit",
+                  "act_ae.se.baseline visit",
+                  "act_ds.se.baseline visit",
+                  "act_ie.se.screening visit",
+                  "act_ic.se.screening visit",
+                  "act_dm.se.screening visit",
+                  "act_mh.se.screening visit",
+                  "act_vs.se.screening visit",
+                  "act_lb.se.screening visit",
+                  "act_vs.se.testing visit",
+                  "act_pe.se.testing visit",
+                  "act_lb.se.testing visit",
+                  "act_pk.se.testing visit",
+                  "act_cm.se.testing visit",
+                  "act_ae.se.testing visit",
+                  "act_bs.se.testing visit",
+                  "act_eg.se.testing visit",
+                  "act_pr.se.testing visit"
+                ]
+              },
+              {
+                "id": "SAI.SE.Baseline Visit",
+                "name": "Baseline Visit",
+                "encounterId": "SE.Baseline Visit",
+                "epochId": "EP.Baseline Assessment",
+                "activityIds": [
+                  "act_ic",
+                  "act_mh",
+                  "act_ex",
+                  "act_cm",
+                  "act_pr",
+                  "act_vs",
+                  "act_eg",
+                  "act_pe",
+                  "act_lb",
+                  "act_pk",
+                  "act_bs",
+                  "act_ae",
+                  "act_ds",
+                  "act_vs.se.baseline visit",
+                  "act_lb.se.baseline visit",
+                  "act_ae.se.baseline visit",
+                  "act_ds.se.baseline visit",
+                  "act_ie.se.screening visit",
+                  "act_ic.se.screening visit",
+                  "act_mh.se.screening visit",
+                  "act_vs.se.screening visit",
+                  "act_lb.se.screening visit",
+                  "act_vs.se.testing visit",
+                  "act_pe.se.testing visit",
+                  "act_lb.se.testing visit",
+                  "act_pk.se.testing visit",
+                  "act_cm.se.testing visit",
+                  "act_ae.se.testing visit",
+                  "act_bs.se.testing visit",
+                  "act_eg.se.testing visit",
+                  "act_pr.se.testing visit"
+                ]
+              },
+              {
+                "id": "SAI.SE.Testing Visit",
+                "name": "Testing Visit",
+                "encounterId": "SE.Testing Visit",
+                "epochId": "EP.Screening/Enrollment",
+                "activityIds": [
+                  "act_ic",
+                  "act_mh",
+                  "act_ex",
+                  "act_cm",
+                  "act_pr",
+                  "act_vs",
+                  "act_eg",
+                  "act_pe",
+                  "act_lb",
+                  "act_pk",
+                  "act_bs",
+                  "act_ae",
+                  "act_ds",
+                  "act_vs.se.baseline visit",
+                  "act_lb.se.baseline visit",
+                  "act_ae.se.baseline visit",
+                  "act_ds.se.baseline visit",
+                  "act_ie.se.screening visit",
+                  "act_ic.se.screening visit",
+                  "act_mh.se.screening visit",
+                  "act_vs.se.screening visit",
+                  "act_lb.se.screening visit",
+                  "act_vs.se.testing visit",
+                  "act_pe.se.testing visit",
+                  "act_lb.se.testing visit",
+                  "act_pk.se.testing visit",
+                  "act_cm.se.testing visit",
+                  "act_ae.se.testing visit",
+                  "act_bs.se.testing visit",
+                  "act_eg.se.testing visit",
+                  "act_pr.se.testing visit"
+                ]
+              }
+            ],
+            "timings": [
+              {
+                "id": "TIM.SE.Screening Visit",
+                "name": "Timing for Screening Visit",
+                "relativeFromScheduledInstanceId": "SAI.SE.Screening Visit",
+                "value": -28.0,
+                "valueLabel": "Day -28",
+                "windowLower": 0.0,
+                "windowUpper": 3.0,
+                "windowUnit": "days",
+                "relativeToFrom": "Study Day 1"
+              },
+              {
+                "id": "TIM.SE.Baseline Visit",
+                "name": "Timing for Baseline Visit",
+                "relativeFromScheduledInstanceId": "SAI.SE.Baseline Visit",
+                "value": 14.0,
+                "valueLabel": "Day 14",
+                "windowLower": -3.0,
+                "windowUpper": 3.0,
+                "windowUnit": "days",
+                "relativeToFrom": "Study Day 1"
+              },
+              {
+                "id": "TIM.SE.Testing Visit",
+                "name": "Timing for Testing Visit",
+                "relativeFromScheduledInstanceId": "SAI.SE.Testing Visit",
+                "value": 21.0,
+                "valueLabel": "Day 21",
+                "windowLower": -3.0,
+                "windowUpper": 3.0,
+                "windowUnit": "days",
+                "relativeToFrom": "Study Day 1"
+              }
+            ]
           }
         ],
         "eligibilityCriteria": [
           {
-            "id": "crit_ie_functional capability",
-            "name": "Ability to maintain hand immersion",
+            "id": "crit_ie_age range",
+            "name": "Age Range",
             "criterionType": "Inclusion",
             "category": "Inclusion",
-            "description": "Ability to maintain hand immersion"
+            "description": "Age Range"
+          },
+          {
+            "id": "crit_ie_student status",
+            "name": "Student Status",
+            "criterionType": "Inclusion",
+            "category": "Inclusion",
+            "description": "Student Status"
           }
         ],
         "arms": [
           {
-            "id": "ARM.1",
-            "name": "Music Intervention Arm",
+            "id": "ARM.Experimental Arm",
+            "name": "Experimental Arm",
             "armType": "Experimental",
-            "description": "Music Intervention Arm study cohort."
+            "description": "Experimental Arm study cohort."
           },
           {
-            "id": "ARM.2",
+            "id": "ARM.Control Arm",
             "name": "Control Arm",
             "armType": "Active Comparator",
             "description": "Control Arm study cohort."

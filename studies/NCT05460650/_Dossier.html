@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+  <title>NCT05460650 Benchmark - Sovereign Study Dossier</title>
+  <!-- MIT License | VonCasper Solutions G-Flow Makoto Offidia Sovereign Study Dossier Shell | Zero-Egress Offline HTML5 -->
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f6;
+      --border: #dde2ea;
+      --text: #161b26;
+      --text-muted: #5b6475;
+      --brand: #F15A24;
+      --brand-soft: rgba(241, 90, 36, 0.12);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --err: #b91c1c;
+      --err-soft: rgba(185, 28, 28, 0.12);
+      --link: #0f52ba;
+      --shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-alt: #1f2630;
+      --border: #2c3543;
+      --text: #e6edf3;
+      --text-muted: #93a1b5;
+      --brand: #F15A24;
+      --brand-soft: rgba(241, 90, 36, 0.2);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.16);
+      --link: #60a5fa;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .app-shell {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title { font-weight: 700; font-size: 14px; letter-spacing: 0.01em; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); }
+    .search-box {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--brand); }
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 8px 0 4px;
+    }
+    .accordion-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 6px 4px;
+      margin: 8px 0 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+    .accordion-toggle:hover { color: var(--brand); }
+    .sub-accordion-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 6px 8px;
+      margin-top: 2px;
+      border: none;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sub-accordion-toggle:hover { color: var(--brand); }
+    .sub-accordion-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-left: 8px;
+      margin: 2px 0 4px;
+    }
+    .artifact-link {
+      color: var(--link);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .artifact-link:hover {
+      color: var(--brand);
+      text-decoration: underline;
+    }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: var(--surface-alt); }
+    .nav-btn.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 600;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .pill.ok { background: var(--ok-soft); color: var(--ok); }
+    .pill.warn { background: var(--warn-soft); color: var(--warn); }
+    .pill.err { background: var(--err-soft); color: var(--err); }
+    .pill.brand { background: var(--brand-soft); color: var(--brand); }
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar-meta { display: flex; flex-direction: column; min-width: 0; }
+    .topbar-title {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-sub { font-size: 12px; color: var(--text-muted); }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn.primary {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+    .btn.primary:hover { opacity: 0.92; }
+    .content {
+      padding: 24px;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-value { font-size: 24px; font-weight: 700; margin-top: 4px; }
+    .section-title { font-size: 16px; font-weight: 700; margin: 0 0 12px; }
+    .muted { color: var(--text-muted); font-size: 13px; }
+    .mono { font-family: var(--mono); font-size: 12px; word-break: break-all; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .table-wrap { overflow-x: auto; }
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      margin: 3px 4px 3px 0;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--link);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .link-chip:hover { border-color: var(--brand); color: var(--brand); }
+    .soa-toggle { display: inline-flex; gap: 6px; margin-bottom: 12px; }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-track {
+      background: var(--surface-alt);
+      border-radius: 8px;
+      height: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .timeline-bar {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 6px;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .notes-input {
+      width: 100%;
+      min-height: 78px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13px;
+      resize: vertical;
+    }
+    .note-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+    .status-banner {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .status-banner.ok { background: var(--ok-soft); color: var(--ok); }
+    .status-banner.warn { background: var(--warn-soft); color: var(--warn); }
+    .status-banner.err { background: var(--err-soft); color: var(--err); }
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-header">
+        <!-- VonCasper Solutions Canonical 1,2,3-Vicinal "The Tolu" Emblem (#F15A24) -->
+        <svg width="38" height="38" viewBox="36 36 184 184" aria-label="VonCasper Solutions The Tolu Emblem">
+          <defs>
+            <radialGradient id="vc-orange-glow-tolu" cx="38%" cy="38%" r="62%">
+              <stop offset="0%" stop-color="#FF8A5B" />
+              <stop offset="100%" stop-color="#F15A24" />
+            </radialGradient>
+          </defs>
+          <rect x="36" y="36" width="184" height="184" rx="34" fill="#141C14" />
+          <!-- 1,2,3-Vicinal Substituent Covalent Bonds (10, 12, 2 o'clock) -->
+          <line x1="93.4" y1="122" x2="63.9" y2="105" stroke="#F15A24" stroke-width="7.5" stroke-linecap="round" />
+          <line x1="128" y1="102" x2="128" y2="64" stroke="#F15A24" stroke-width="8.5" stroke-linecap="round" />
+          <line x1="162.6" y1="122" x2="192.1" y2="105" stroke="#F15A24" stroke-width="7.5" stroke-linecap="round" />
+          <!-- 6 o'clock Emerald Silicon Ground Trace & Pin -->
+          <line x1="128" y1="182" x2="128" y2="205" stroke="#2B7242" stroke-width="5.5" stroke-linecap="round" />
+          <circle cx="128" cy="206" r="4.5" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5" />
+          <!-- 6-Carbon Aromatic Benzene Hexagon Ring -->
+          <polygon points="128,102 162.6,122 162.6,162 128,182 93.4,162 93.4,122" fill="#141C14" stroke="#FFFFFF" stroke-width="9.5" stroke-linejoin="round" />
+          <polygon points="128,102 162.6,122 162.6,162 128,182 93.4,162 93.4,122" fill="none" stroke="#F15A24" stroke-width="6.5" stroke-linejoin="round" />
+          <!-- Inner Delocalized Aromatic Pi-Ring & Central Silicon Core -->
+          <circle cx="128" cy="142" r="23" fill="#111A13" stroke="#64C486" stroke-width="2.2" />
+          <circle cx="128" cy="142" r="13" fill="url(#vc-orange-glow-tolu)" stroke="#FFFFFF" stroke-width="2.2" />
+          <circle cx="128" cy="142" r="5" fill="#141C14" />
+          <circle cx="128" cy="142" r="2.2" fill="#FFFFFF" />
+          <!-- Aromatic Ring Carbon Vertex Nodes -->
+          <circle cx="128" cy="102" r="5" fill="#F15A24" stroke="#FFFFFF" stroke-width="1.5" />
+          <circle cx="162.6" cy="122" r="5" fill="#F15A24" stroke="#FFFFFF" stroke-width="1.5" />
+          <circle cx="93.4" cy="122" r="5" fill="#F15A24" stroke="#FFFFFF" stroke-width="1.5" />
+          <circle cx="162.6" cy="162" r="4" fill="#2B7242" stroke="#FFFFFF" stroke-width="1.4" />
+          <circle cx="93.4" cy="162" r="4" fill="#2B7242" stroke="#FFFFFF" stroke-width="1.4" />
+          <circle cx="128" cy="182" r="4" fill="#2B7242" stroke="#FFFFFF" stroke-width="1.4" />
+          <!-- Peripheral 1,2,3-Vicinal Methyl Spheres -->
+          <circle cx="63.9" cy="105" r="14" fill="url(#vc-orange-glow-tolu)" stroke="#FFFFFF" stroke-width="2.8" />
+          <circle cx="128" cy="64" r="17" fill="url(#vc-orange-glow-tolu)" stroke="#FFFFFF" stroke-width="3.0" />
+          <circle cx="192.1" cy="105" r="14" fill="url(#vc-orange-glow-tolu)" stroke="#FFFFFF" stroke-width="2.8" />
+        </svg>
+        <div>
+          <div class="brand-title">Sovereign Study Dossier</div>
+          <div class="brand-sub">VonCasper G-Flow &middot; Offline MIT</div>
+        </div>
+      </div>
+
+      <input id="search-input" class="search-box" type="search" placeholder="Search visits, forms, items, checks..." aria-label="Search dossier pages">
+
+      <div id="sidebar-nav"></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-meta">
+          <div id="topbar-title" class="topbar-title">Loading Sovereign Study Dossier...</div>
+          <div id="topbar-sub" class="topbar-sub">Zero-Egress Air-Gapped Workspace</div>
+        </div>
+        <div class="topbar-actions">
+          <span id="lock-badge" class="pill">DRAFT</span>
+          <span class="pill" title="Static 21 CFR Part 11 Read-Only Report">READ-ONLY REPORT</span>
+          <button id="theme-toggle" class="btn" type="button">Dark Mode</button>
+        </div>
+      </header>
+
+      <main id="view-root" class="content"></main>
+    </div>
+  </div>
+
+  <script type="application/offidia+json" id="offidia-data">{"backlinks":{"form:FORM.AE":["visit:SE.App Usage/Engagement","visit:SE.End of Study Interview","visit:SE.Screening Visit"],"form:FORM.BS":["visit:SE.App Usage/Engagement","visit:SE.End of Study Interview"],"form:FORM.CM":["visit:SE.App Usage/Engagement","visit:SE.End of Study Interview","visit:SE.Screening Visit"],"form:FORM.DEMO":["visit:SE.Screening Visit"],"form:FORM.DS":["visit:SE.End of Study Interview"],"form:FORM.EG":["visit:SE.End of Study Interview","visit:SE.Screening Visit"],"form:FORM.IC":["visit:SE.Screening Visit"],"form:FORM.IE":["visit:SE.Screening Visit"],"form:FORM.LB":["visit:SE.App Usage/Engagement","visit:SE.End of Study Interview","visit:SE.Screening Visit"],"form:FORM.MH":["visit:SE.Screening Visit"],"form:FORM.PE":["visit:SE.End of Study Interview","visit:SE.Screening Visit"],"form:FORM.PK":["visit:SE.App Usage/Engagement","visit:SE.End of Study Interview"],"form:FORM.PR":["visit:SE.App Usage/Engagement","visit:SE.End of Study Interview"],"form:FORM.VS":["visit:SE.App Usage/Engagement","visit:SE.End of Study Interview","visit:SE.Screening Visit"],"item:ITEM.AE Monitoring Framework":["form:FORM.AE","prov:GROUND-ITEM.AE Monitoring Framework-P018"],"item:ITEM.AGE":["form:FORM.DEMO","prov:GROUND-ITEM.AGE-P011"],"item:ITEM.Age":["form:FORM.DEMO","form:FORM.IE","prov:GROUND-ITEM.Age-P011"],"item:ITEM.App Engagement":["form:FORM.PR","prov:GROUND-ITEM.App Engagement-P016"],"item:ITEM.CYP3A4 Interaction Restrictions":["form:FORM.CM","prov:GROUND-ITEM.CYP3A4 Interaction Restrictions-P011"],"item:ITEM.CancerRiskStatus":["form:FORM.MH","prov:GROUND-ITEM.CancerRiskStatus-P011"],"item:ITEM.ConsentType":["form:FORM.IC","prov:GROUND-ITEM.ConsentType-P009"],"item:ITEM.Corticosteroid Restrictions":["form:FORM.CM","prov:GROUND-ITEM.Corticosteroid Restrictions-P011"],"item:ITEM.Digital Support Engagement":["form:FORM.EX","prov:GROUND-ITEM.Digital Support Engagement-P016"],"item:ITEM.ETHNIC":["form:FORM.DEMO","prov:GROUND-ITEM.ETHNIC-P018"],"item:ITEM.Loss of Capacity":["form:FORM.DS","prov:GROUND-ITEM.Loss of Capacity-P014"],"item:ITEM.Mobile App Usage":["form:FORM.EX","prov:GROUND-ITEM.Mobile App Usage-P016"],"item:ITEM.Permitted Concomitant Medications":["form:FORM.CM","prov:GROUND-ITEM.Permitted Concomitant Medications-P011"],"item:ITEM.Prohibited Concomitant Medications":["form:FORM.CM","prov:GROUND-ITEM.Prohibited Concomitant Medications-P012"],"item:ITEM.Qualitative Interview":["form:FORM.PR","prov:GROUND-ITEM.Qualitative Interview-P015"],"item:ITEM.Quantitative Feedback":["form:FORM.PR","prov:GROUND-ITEM.Quantitative Feedback-P015"],"item:ITEM.RDI":["form:FORM.EX","prov:GROUND-ITEM.RDI-P016"],"item:ITEM.Recruitment Contact":["form:FORM.EX","prov:GROUND-ITEM.Recruitment Contact-P016"],"item:ITEM.Recruitment Data Collection":["form:FORM.PR","prov:GROUND-ITEM.Recruitment Data Collection-P016"],"item:ITEM.Residency":["form:FORM.IE","prov:GROUND-ITEM.Residency-P011"],"item:ITEM.RiskProfile":["form:FORM.IE","prov:GROUND-ITEM.RiskProfile-P012"],"item:ITEM.STUDYDY":["form:FORM.DS","prov:GROUND-ITEM.STUDYDY-P009"],"item:ITEM.Safety Data Storage":["form:FORM.AE","prov:GROUND-ITEM.Safety Data Storage-P016"],"item:ITEM.Sex":["form:FORM.DEMO","prov:GROUND-ITEM.Sex-P011"],"item:ITEM.Sex/Gender":["form:FORM.IE","prov:GROUND-ITEM.Sex/Gender-P005"],"item:ITEM.Social Media Engagement":["form:FORM.PR","prov:GROUND-ITEM.Social Media Engagement-P010"],"item:ITEM.SocioeconomicStatus":["form:FORM.DEMO","prov:GROUND-ITEM.SocioeconomicStatus-P018"],"item:ITEM.Study Completion":["form:FORM.DS","prov:GROUND-ITEM.Study Completion-P011"],"item:ITEM.Washout Requirements":["form:FORM.CM","prov:GROUND-ITEM.Washout Requirements-P011"],"item:ITEM.Withdrawal of Consent":["form:FORM.DS","prov:GROUND-ITEM.Withdrawal of Consent-P014"]},"bundled_artifacts":[],"databases":{"assessments":[{"data_type":"integer","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"AE Monitoring Framework","oid":"ITEM.AE Monitoring Framework","unit":"grade"},{"data_type":"text","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Subject Age at Informed Consent (Years)","oid":"ITEM.AGE","unit":""},{"data_type":"integer","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO","FORM.IE"],"name":"Age","oid":"ITEM.Age","unit":"years"},{"data_type":"integer","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"App Engagement","oid":"ITEM.App Engagement","unit":"count"},{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"CYP3A4 Interaction Restrictions","oid":"ITEM.CYP3A4 Interaction Restrictions","unit":""},{"data_type":"text","form_oid":"FORM.MH","form_oids":["FORM.MH"],"name":"Cancer Risk Status","oid":"ITEM.CancerRiskStatus","unit":""},{"data_type":"text","form_oid":"FORM.IC","form_oids":["FORM.IC"],"name":"Consent Type","oid":"ITEM.ConsentType","unit":""},{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Corticosteroid Restrictions","oid":"ITEM.Corticosteroid Restrictions","unit":""},{"data_type":"integer","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Engagement via private Facebook group and email support","oid":"ITEM.Digital Support Engagement","unit":"mg"},{"data_type":"text","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Ethnicity","oid":"ITEM.ETHNIC","unit":""},{"data_type":"integer","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"Loss of Capacity","oid":"ITEM.Loss of Capacity","unit":"days"},{"data_type":"integer","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Use of the multibehavioural mobile application","oid":"ITEM.Mobile App Usage","unit":"mg"},{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Permitted Concomitant Medications","oid":"ITEM.Permitted Concomitant Medications","unit":""},{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Prohibited Concomitant Medications","oid":"ITEM.Prohibited Concomitant Medications","unit":""},{"data_type":"integer","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Qualitative Interview","oid":"ITEM.Qualitative Interview","unit":"count"},{"data_type":"integer","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Quantitative Feedback","oid":"ITEM.Quantitative Feedback","unit":"count"},{"data_type":"float","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Relative Dose Intensity (%)","oid":"ITEM.RDI","unit":"%"},{"data_type":"text","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Recruitment via secure email","oid":"ITEM.Recruitment Contact","unit":""},{"data_type":"text","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Recruitment Data Collection","oid":"ITEM.Recruitment Data Collection","unit":""},{"data_type":"text","form_oid":"FORM.IE","form_oids":["FORM.IE"],"name":"Residency","oid":"ITEM.Residency","unit":""},{"data_type":"text","form_oid":"FORM.IE","form_oids":["FORM.IE"],"name":"Risk Profile","oid":"ITEM.RiskProfile","unit":""},{"data_type":"integer","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"CDISC Study Day (--DY)","oid":"ITEM.STUDYDY","unit":"days"},{"data_type":"integer","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"Safety Data Storage","oid":"ITEM.Safety Data Storage","unit":"grade"},{"data_type":"text","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Sex","oid":"ITEM.Sex","unit":""},{"data_type":"text","form_oid":"FORM.IE","form_oids":["FORM.IE"],"name":"Sex/Gender","oid":"ITEM.Sex/Gender","unit":""},{"data_type":"integer","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Social Media Engagement","oid":"ITEM.Social Media Engagement","unit":"count"},{"data_type":"text","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Socioeconomic Status","oid":"ITEM.SocioeconomicStatus","unit":""},{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"End of Study","oid":"ITEM.Study Completion","unit":""},{"data_type":"integer","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Washout Requirements","oid":"ITEM.Washout Requirements","unit":"days"},{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"Participant Withdrawal","oid":"ITEM.Withdrawal of Consent","unit":""}],"ecrf_forms":[{"domain":"AE","item_count":2,"item_oids":["ITEM.AE Monitoring Framework","ITEM.Safety Data Storage"],"name":"Adverse Events","oid":"FORM.AE"},{"domain":"BS","item_count":0,"item_oids":[],"name":"Biomarkers","oid":"FORM.BS"},{"domain":"CM","item_count":5,"item_oids":["ITEM.CYP3A4 Interaction Restrictions","ITEM.Corticosteroid Restrictions","ITEM.Permitted Concomitant Medications","ITEM.Prohibited Concomitant Medications","ITEM.Washout Requirements"],"name":"Concomitant Medications","oid":"FORM.CM"},{"domain":"DEMO","item_count":5,"item_oids":["ITEM.AGE","ITEM.Age","ITEM.ETHNIC","ITEM.Sex","ITEM.SocioeconomicStatus"],"name":"Demographics","oid":"FORM.DEMO"},{"domain":"DS","item_count":4,"item_oids":["ITEM.Loss of Capacity","ITEM.STUDYDY","ITEM.Study Completion","ITEM.Withdrawal of Consent"],"name":"Disposition","oid":"FORM.DS"},{"domain":"EG","item_count":0,"item_oids":[],"name":"Electrocardiogram","oid":"FORM.EG"},{"domain":"EX","item_count":4,"item_oids":["ITEM.Digital Support Engagement","ITEM.Mobile App Usage","ITEM.RDI","ITEM.Recruitment Contact"],"name":"Exposure","oid":"FORM.EX"},{"domain":"IC","item_count":1,"item_oids":["ITEM.ConsentType"],"name":"Informed Consent","oid":"FORM.IC"},{"domain":"IE","item_count":4,"item_oids":["ITEM.Age","ITEM.Residency","ITEM.RiskProfile","ITEM.Sex/Gender"],"name":"Inclusion/Exclusion Criteria","oid":"FORM.IE"},{"domain":"LB","item_count":0,"item_oids":[],"name":"Laboratory Findings","oid":"FORM.LB"},{"domain":"MH","item_count":1,"item_oids":["ITEM.CancerRiskStatus"],"name":"Medical History","oid":"FORM.MH"},{"domain":"PE","item_count":0,"item_oids":[],"name":"Physical Examination","oid":"FORM.PE"},{"domain":"PK","item_count":0,"item_oids":[],"name":"Pharmacokinetics","oid":"FORM.PK"},{"domain":"PR","item_count":5,"item_oids":["ITEM.App Engagement","ITEM.Qualitative Interview","ITEM.Quantitative Feedback","ITEM.Recruitment Data Collection","ITEM.Social Media Engagement"],"name":"Procedures","oid":"FORM.PR"},{"domain":"VS","item_count":0,"item_oids":[],"name":"Vital Signs","oid":"FORM.VS"}],"edit_checks":[{"expression":"","form_oid":"","kind":"edit_check","name":"Age — Adult Clinical Trial Age Plausibility Bounds","oid":"EC.EXTREME.AGE.AGE","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Relative Dose Intensity (%) — Dosing & Exposure Quantitative Plausibility Bounds","oid":"EC.EXTREME.DOSE.RDI","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Adverse Event Concomitant Medication Reconciliation","oid":"EC.RECON.AE_CONMED_LINK","query_message":"","severity":"Warning","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Eligibility Confirmation Prior to Study Dosing","oid":"EC.RECON.ELIGIBILITY_DOSE_RELEASE","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Informed Consent Prior to Study Procedures (BIMO Chronology)","oid":"EC.TIME.IC_BEFORE_PROCEDURES","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Post-Discontinuation / Death Chronology Guard","oid":"EC.TIME.NO_EVENTS_AFTER_DISPOSITION","query_message":"","severity":"Error","target_item_oid":""}],"judge_critiques":[],"provenance_citations":[{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 785.5,18.9,727.2,156.5] \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` -->","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 702.2,243.1,693.1,370.0] RESEARCH PROTOCOL","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 579.8,93.2,552.7,519.0] Evaluation of acceptance and usability of an app promoting healthy behaviours amongst young women at increased risk of breast cancer","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":9001,"excerpt":"[Pg 1 | Cusp 1->2] le. Please use `PdfPipelineOptions(generate_picture_images=True)` --> RESEARCH PROTOCOL Evaluation of acceptance and usability of an app promoting healthy behaviours amongst young women at increased risk of breast cancer \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` --> Contents | 1) | RESEARCH TEAM & KEY CONTACTS | 3 | |-------|----","id":"CHUNK-P001-9001","page_number":1,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 785.5,18.8,727.5,156.4] \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` -->","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 686.4,85.7,677.2,137.1] Contents","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 645.0,106.2,393.0,527.0] | 1) | RESEARCH TEAM & KEY CONTACTS | 3 | |-------|--------------------------------------------------|-----| | 2) | INTRODUCTION | 5 | | 3) | BACKGROUND | 5 | | 4) | STUDY OBJECTIVES | 7 | | 5) | STUDY DESIGN & PROTOCOL | 7 | | 6) | STUDY PARTICIPANTS | 11 | | 7) | OUTCOME MEASURES","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":1,"excerpt":"[Pg 2 | Box: 645.0,106.2,393.0,527.0] | | 6) | STUDY PARTICIPANTS | 11 | | 7) | OUTCOME MEASURES | 15 | | 8) | DATA COLLECTION, SOURCE DATA AND CONFIDENTIALITY | 16 | | 9) | STATISTICAL CONSIDERATIONS | 17 | | 10) | DATA MONITORING AND QUALITY ASSURANCE | 18 | | 11) | SAFETY CONSIDERATIONS AND ADVERSE EVENTS | 19 | | 12) | PPI INVOLEMENT | 19 | | 15) | PANDEMIC CONTINGENC","id":"CHUNK-P002-001","page_number":2,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":2,"excerpt":"[Pg 2 | Box: 645.0,106.2,393.0,527.0] 9 | | 12) | PPI INVOLEMENT | 19 | | 15) | PANDEMIC CONTINGENCY PLAN | 20 | | 16) | PEER REVIEW | 20 | | 17) | ETHICAL AND REGULATORY CONSIDERATIONS | 21 | | 18) | STATEMENT OF INDEMNITY | 21 | | 19) | FUNDING and RESOURCES | 21 | | 20) | PUBLICATION POLICY | 21 | | 21) | REFERENCES","id":"CHUNK-P002-002","page_number":2,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":3,"excerpt":"[Pg 2 | Box: 645.0,106.2,393.0,527.0] 21 | | 20) | PUBLICATION POLICY | 21 | | 21) | REFERENCES | 21 |","id":"CHUNK-P002-003","page_number":2,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":9002,"excerpt":"[Pg 2 | Cusp 2->3] 20 | | 16) | PEER REVIEW | 20 | | 17) | ETHICAL AND REGULATORY CONSIDERATIONS | 21 | | 18) | STATEMENT OF INDEMNITY | 21 | | 19) | FUNDING and RESOURCES | 21 | | 20) | PUBLICATION POLICY | 21 | | 21) | REFERENCES | 21 | \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` --> 1) RESEARCH TEAM & KEY CONTACTS Chief Investigator: Name: Mary Pe","id":"CHUNK-P002-9002","page_number":2,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 785.4,19.0,727.3,156.3] \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` -->","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 703.8,85.9,694.2,261.4] 1) RESEARCH TEAM & KEY CONTACTS","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 689.7,91.3,680.2,174.4] Chief Investigator:","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 665.3,91.5,659.5,114.2] Name:","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 665.5,125.8,658.0,182.5] Mary Pegington","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 643.8,90.8,614.4,268.8] Address: The Nightingale Centre, Wythenshawe Hospital, Manchester University NHS Foundation Trust, M23 9LT","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 599.9,91.5,592.1,245.8] Email: mary.pegington@manchester.ac.uk","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 577.8,90.8,570.1,185.6] Telephone: 0161 2914412","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 167.8,90.7,158.4,214.6] Study Management Group:","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 155.1,91.4,136.2,485.7] Mary Pegington, Michelle Harvie , Alan Davies , Julia Mueller , David French , Anthony Howell , Emily Smith (PPI participant).","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 689.5,296.6,680.2,373.2] Co - investigators:","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 665.3,296.8,659.5,319.6] Name:","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 665.7,331.2,659.5,397.7] Dr Michelle Harvie","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 654.7,296.2,625.6,508.3] Address: The Nightingale Centre, Wythenshawe Hospital, Manchester University NHS Foundation Trust, M23 9LT Email: michelle.harvie@manchester.ac.uk","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 610.8,296.8,604.6,381.0] Name: Dr Alan Davies","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 599.9,296.2,559.5,511.0] Address: Division of Informatics, Imaging & Data Sciences, School of Health Sciences, Faculty of Biology, Medicine & Health, The University of Manchester, Vaughan House, Portsmouth St, M13 9GB","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 555.8,296.8,548.6,441.5] Email: alan.davies - 2@manchester.ac.uk","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 533.8,296.8,527.6,385.6] Name: Dr Julia Mueller","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 522.9,296.2,494.0,515.7] Address: Prevention of Diabetes and Related Metabolic Disorders, MRC Epidemiology Unit , University of Cambridge, CB2 0QQ","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 489.9,296.8,482.2,447.3] Email: Julia.Mueller@mrc - epid.cam.ac.uk","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 456.9,296.2,427.2,517.7] Address: Division of Psychology and Mental Health, School of Health Sciences , Manchester Centre of Health Psychology, University of Manchester, Coupland 1 Building , Oxford Road,","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 468.0,296.8,416.6,414.1] Name: Professor David French Manchester, M13 9PL","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 413.0,296.8,405.8,439.1] Email: david.french@manchester.ac.uk","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 391.1,296.8,383.3,425.1] Name: Professor Anthony Howell","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 380.0,296.2,328.3,518.5] Address: Division of Cancer Sciences, School of Medical Sciences, University of Manchester, Manchester Cancer Research Centre/Oglesby Cancer Research Building, The Christie NHS Foundation Trust, 555 Wilmslow Road, M20 4GJ Email: anthony.howell@manchester.ac.uk","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 311.7,296.2,249.0,505.5] Name: Professor D Gareth Evans Address: Division of Evolution, Infection and Genomics, School of Biological Sciences University of Manchester, St Mary's Hospital, Manchester University NHS Foundation Trust, Oxford Road, Manchester, M13 9WL Email: gareth.evans@mft.nhs.uk","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 234.3,296.8,228.6,319.6] Name:","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 234.8,331.2,228.6,389.1] Dr Sacha Howell","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 223.8,296.2,216.0,501.9] Address: Medical Oncology, Division of Cancer Sciences,","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},{"bounding_box":[0.4525,0.3286,0.5096,0.3476],"chunk_index":0,"excerpt":"Breast cancer (BC) is the most frequent female malignancy worldwide, with over two million","id":"GROUND-ITEM.Sex/Gender-P005","page_number":5,"source_type":"item_source_grounding","target_oid":"ITEM.Sex/Gender"},{"bounding_box":[0.1382,0.1235,0.9167,0.9155],"chunk_index":0,"excerpt":"Completion of online consent","id":"GROUND-ITEM.ConsentType-P009","page_number":9,"source_type":"item_source_grounding","target_oid":"ITEM.ConsentType"},{"bounding_box":[0.1382,0.1235,0.9167,0.9155],"chunk_index":0,"excerpt":"Completion of online consent","id":"GROUND-ITEM.STUDYDY-P009","page_number":9,"source_type":"item_source_grounding","target_oid":"ITEM.STUDYDY"},{"bounding_box":[0.1394,0.7755,0.8652,0.8212],"chunk_index":0,"excerpt":"A post about the weekly educational topic will be added to the Facebook group once a week.","id":"GROUND-ITEM.Social Media Engagement-P010","page_number":10,"source_type":"item_source_grounding","target_oid":"ITEM.Social Media Engagement"},{"bounding_box":[0.1694,0.8597,0.3142,0.8711],"chunk_index":0,"excerpt":"Age 18-35 years","id":"GROUND-ITEM.AGE-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.AGE"},{"bounding_box":[0.1694,0.8597,0.3142,0.8711],"chunk_index":0,"excerpt":"Age 18-35 years","id":"GROUND-ITEM.Age-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Age"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No specific CYP3A4 interaction restrictions mentioned in provided text.","id":"GROUND-ITEM.CYP3A4 Interaction Restrictions-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.CYP3A4 Interaction Restrictions"},{"bounding_box":[0.1694,0.8944,0.5642,0.9066],"chunk_index":0,"excerpt":"Moderate or high risk of BC","id":"GROUND-ITEM.CancerRiskStatus-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.CancerRiskStatus"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No specific corticosteroid restrictions mentioned in provided text.","id":"GROUND-ITEM.Corticosteroid Restrictions-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Corticosteroid Restrictions"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Not explicitly listed in provided text.","id":"GROUND-ITEM.Permitted Concomitant Medications-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Permitted Concomitant Medications"},{"bounding_box":[0.1694,0.8769,0.2974,0.8865],"chunk_index":0,"excerpt":"Live in the UK","id":"GROUND-ITEM.Residency-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Residency"},{"bounding_box":[0.1694,0.8414,0.2505,0.851],"chunk_index":0,"excerpt":"Female","id":"GROUND-ITEM.Sex-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Sex"},{"bounding_box":[0.1392,0.5524,0.8033,0.5644],"chunk_index":0,"excerpt":"The end of the study is defined as when the last participant has completed their interview.","id":"GROUND-ITEM.Study Completion-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Study Completion"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No explicit washout period requirements defined in the provided text.","id":"GROUND-ITEM.Washout Requirements-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Washout Requirements"},{"bounding_box":[0.1694,0.2521,0.865,0.2813],"chunk_index":0,"excerpt":"Currently taking weight loss medication, prescribed (for example orlistat, liraglutide, Naltrexone/Bupropion [Mysimba]) or other","id":"GROUND-ITEM.Prohibited Concomitant Medications-P012","page_number":12,"source_type":"item_source_grounding","target_oid":"ITEM.Prohibited Concomitant Medications"},{"bounding_box":[0.2452,0.4215,0.4513,0.4405],"chunk_index":0,"excerpt":"moderate or high risk of BC","id":"GROUND-ITEM.RiskProfile-P012","page_number":12,"source_type":"item_source_grounding","target_oid":"ITEM.RiskProfile"},{"bounding_box":[0.1399,0.7063,0.6489,0.7184],"chunk_index":0,"excerpt":"6.9 Participants who withdraw consent (or lose capacity to consent)","id":"GROUND-ITEM.Loss of Capacity-P014","page_number":14,"source_type":"item_source_grounding","target_oid":"ITEM.Loss of Capacity"},{"bounding_box":[0.1399,0.7063,0.6489,0.7184],"chunk_index":0,"excerpt":"6.9 Participants who withdraw consent (or lose capacity to consent)","id":"GROUND-ITEM.Withdrawal of Consent-P014","page_number":14,"source_type":"item_source_grounding","target_oid":"ITEM.Withdrawal of Consent"},{"bounding_box":[0.1384,0.1576,0.9616,0.8587],"chunk_index":0,"excerpt":"Interviews | Acceptability of consent procedure | Analysis of qualitative interviews","id":"GROUND-ITEM.Qualitative Interview-P015","page_number":15,"source_type":"item_source_grounding","target_oid":"ITEM.Qualitative Interview"},{"bounding_box":[0.1384,0.1576,0.9616,0.8587],"chunk_index":0,"excerpt":"App feedback questionnaires to measure user experience.","id":"GROUND-ITEM.Quantitative Feedback-P015","page_number":15,"source_type":"item_source_grounding","target_oid":"ITEM.Quantitative Feedback"},{"bounding_box":[0.1381,0.4456,0.9626,0.908],"chunk_index":0,"excerpt":"Information completed by participants on app, e.g. health logs, entered onto app by participants","id":"GROUND-ITEM.App Engagement-P016","page_number":16,"source_type":"item_source_grounding","target_oid":"ITEM.App Engagement"},{"bounding_box":[0.1382,0.1063,0.9616,0.3823],"chunk_index":0,"excerpt":"HCP time required for moderating Facebook chat group, and through e-mail/pr","id":"GROUND-ITEM.Digital Support Engagement-P016","page_number":16,"source_type":"item_source_grounding","target_oid":"ITEM.Digital Support Engagement"},{"bounding_box":[0.1381,0.4456,0.9626,0.908],"chunk_index":0,"excerpt":"When participants enter data into the app it is stored on the University of Manchester secure ‘Storage Connect’ drive","id":"GROUND-ITEM.Mobile App Usage-P016","page_number":16,"source_type":"item_source_grounding","target_oid":"ITEM.Mobile App Usage"},{"bounding_box":[0.1381,0.4456,0.9626,0.908],"chunk_index":0,"excerpt":"When participants enter data into the app it is stored on the University of Manchester secure ‘Storage Connect’ drive","id":"GROUND-ITEM.RDI-P016","page_number":16,"source_type":"item_source_grounding","target_oid":"ITEM.RDI"},{"bounding_box":[0.1381,0.4456,0.9626,0.908],"chunk_index":0,"excerpt":"Screening Proforma E - mails from interested participants to secure nhs.net e - mail address","id":"GROUND-ITEM.Recruitment Contact-P016","page_number":16,"source_type":"item_source_grounding","target_oid":"ITEM.Recruitment Contact"},{"bounding_box":[0.1381,0.4456,0.9626,0.908],"chunk_index":0,"excerpt":"Screening Proformas E - mails from interested participants to secure nhs.net e - mail address","id":"GROUND-ITEM.Recruitment Data Collection-P016","page_number":16,"source_type":"item_source_grounding","target_oid":"ITEM.Recruitment Data Collection"},{"bounding_box":[0.1381,0.4456,0.9626,0.908],"chunk_index":0,"excerpt":"Information completed by participants on app, e.g. health logs, entered onto app by participants (see separate document: “App screen","id":"GROUND-ITEM.Safety Data Storage-P016","page_number":16,"source_type":"item_source_grounding","target_oid":"ITEM.Safety Data Storage"},{"bounding_box":[0.1392,0.8545,0.8652,0.9005],"chunk_index":0,"excerpt":"The Study Management Group (Section 1) is responsible for ensuring the appropriate, effective and timely implementation of the study including monitoring adherence to protocol.","id":"GROUND-ITEM.AE Monitoring Framework-P018","page_number":18,"source_type":"item_source_grounding","target_oid":"ITEM.AE Monitoring Framework"},{"bounding_box":[0.1397,0.1116,0.865,0.1914],"chunk_index":0,"excerpt":"ethnicity","id":"GROUND-ITEM.ETHNIC-P018","page_number":18,"source_type":"item_source_grounding","target_oid":"ITEM.ETHNIC"},{"bounding_box":[0.1397,0.1116,0.865,0.1914],"chunk_index":0,"excerpt":"sociodemographic status (deprivation score: English Indices of Multiple Deprivation [EIMD] derived from full postcodes 21)","id":"GROUND-ITEM.SocioeconomicStatus-P018","page_number":18,"source_type":"item_source_grounding","target_oid":"ITEM.SocioeconomicStatus"}],"soa_visits":[{"form_oids":["FORM.AE","FORM.BS","FORM.CM","FORM.LB","FORM.PK","FORM.PR","FORM.VS"],"name":"App Usage/Engagement","oid":"SE.App Usage/Engagement","repeating":false,"type":"Scheduled"},{"form_oids":["FORM.AE","FORM.BS","FORM.CM","FORM.DS","FORM.EG","FORM.LB","FORM.PE","FORM.PK","FORM.PR","FORM.VS"],"name":"End of Study Interview","oid":"SE.End of Study Interview","repeating":false,"type":"Scheduled"},{"form_oids":["FORM.AE","FORM.CM","FORM.DEMO","FORM.EG","FORM.IC","FORM.IE","FORM.LB","FORM.MH","FORM.PE","FORM.VS"],"name":"Screening Visit","oid":"SE.Screening Visit","repeating":false,"type":"Scheduled"}]},"format":"offidia-sovereign-study-dossier","generator":"G-Flow Makoto Sovereign Study Dossier Exporter","license":"MIT","links":{"form:FORM.AE":["item:ITEM.AE Monitoring Framework","item:ITEM.Safety Data Storage"],"form:FORM.CM":["item:ITEM.CYP3A4 Interaction Restrictions","item:ITEM.Corticosteroid Restrictions","item:ITEM.Permitted Concomitant Medications","item:ITEM.Prohibited Concomitant Medications","item:ITEM.Washout Requirements"],"form:FORM.DEMO":["item:ITEM.AGE","item:ITEM.Age","item:ITEM.ETHNIC","item:ITEM.Sex","item:ITEM.SocioeconomicStatus"],"form:FORM.DS":["item:ITEM.Loss of Capacity","item:ITEM.STUDYDY","item:ITEM.Study Completion","item:ITEM.Withdrawal of Consent"],"form:FORM.EX":["item:ITEM.Digital Support Engagement","item:ITEM.Mobile App Usage","item:ITEM.RDI","item:ITEM.Recruitment Contact"],"form:FORM.IC":["item:ITEM.ConsentType"],"form:FORM.IE":["item:ITEM.Age","item:ITEM.Residency","item:ITEM.RiskProfile","item:ITEM.Sex/Gender"],"form:FORM.MH":["item:ITEM.CancerRiskStatus"],"form:FORM.PR":["item:ITEM.App Engagement","item:ITEM.Qualitative Interview","item:ITEM.Quantitative Feedback","item:ITEM.Recruitment Data Collection","item:ITEM.Social Media Engagement"],"prov:GROUND-ITEM.AE Monitoring Framework-P018":["item:ITEM.AE Monitoring Framework"],"prov:GROUND-ITEM.AGE-P011":["item:ITEM.AGE"],"prov:GROUND-ITEM.Age-P011":["item:ITEM.Age"],"prov:GROUND-ITEM.App Engagement-P016":["item:ITEM.App Engagement"],"prov:GROUND-ITEM.CYP3A4 Interaction Restrictions-P011":["item:ITEM.CYP3A4 Interaction Restrictions"],"prov:GROUND-ITEM.CancerRiskStatus-P011":["item:ITEM.CancerRiskStatus"],"prov:GROUND-ITEM.ConsentType-P009":["item:ITEM.ConsentType"],"prov:GROUND-ITEM.Corticosteroid Restrictions-P011":["item:ITEM.Corticosteroid Restrictions"],"prov:GROUND-ITEM.Digital Support Engagement-P016":["item:ITEM.Digital Support Engagement"],"prov:GROUND-ITEM.ETHNIC-P018":["item:ITEM.ETHNIC"],"prov:GROUND-ITEM.Loss of Capacity-P014":["item:ITEM.Loss of Capacity"],"prov:GROUND-ITEM.Mobile App Usage-P016":["item:ITEM.Mobile App Usage"],"prov:GROUND-ITEM.Permitted Concomitant Medications-P011":["item:ITEM.Permitted Concomitant Medications"],"prov:GROUND-ITEM.Prohibited Concomitant Medications-P012":["item:ITEM.Prohibited Concomitant Medications"],"prov:GROUND-ITEM.Qualitative Interview-P015":["item:ITEM.Qualitative Interview"],"prov:GROUND-ITEM.Quantitative Feedback-P015":["item:ITEM.Quantitative Feedback"],"prov:GROUND-ITEM.RDI-P016":["item:ITEM.RDI"],"prov:GROUND-ITEM.Recruitment Contact-P016":["item:ITEM.Recruitment Contact"],"prov:GROUND-ITEM.Recruitment Data Collection-P016":["item:ITEM.Recruitment Data Collection"],"prov:GROUND-ITEM.Residency-P011":["item:ITEM.Residency"],"prov:GROUND-ITEM.RiskProfile-P012":["item:ITEM.RiskProfile"],"prov:GROUND-ITEM.STUDYDY-P009":["item:ITEM.STUDYDY"],"prov:GROUND-ITEM.Safety Data Storage-P016":["item:ITEM.Safety Data Storage"],"prov:GROUND-ITEM.Sex-P011":["item:ITEM.Sex"],"prov:GROUND-ITEM.Sex/Gender-P005":["item:ITEM.Sex/Gender"],"prov:GROUND-ITEM.Social Media Engagement-P010":["item:ITEM.Social Media Engagement"],"prov:GROUND-ITEM.SocioeconomicStatus-P018":["item:ITEM.SocioeconomicStatus"],"prov:GROUND-ITEM.Study Completion-P011":["item:ITEM.Study Completion"],"prov:GROUND-ITEM.Washout Requirements-P011":["item:ITEM.Washout Requirements"],"prov:GROUND-ITEM.Withdrawal of Consent-P014":["item:ITEM.Withdrawal of Consent"],"visit:SE.App Usage/Engagement":["form:FORM.AE","form:FORM.BS","form:FORM.CM","form:FORM.LB","form:FORM.PK","form:FORM.PR","form:FORM.VS"],"visit:SE.End of Study Interview":["form:FORM.AE","form:FORM.BS","form:FORM.CM","form:FORM.DS","form:FORM.EG","form:FORM.LB","form:FORM.PE","form:FORM.PK","form:FORM.PR","form:FORM.VS"],"visit:SE.Screening Visit":["form:FORM.AE","form:FORM.CM","form:FORM.DEMO","form:FORM.EG","form:FORM.IC","form:FORM.IE","form:FORM.LB","form:FORM.MH","form:FORM.PE","form:FORM.VS"]},"metrics":{"assessment_count":30,"edit_check_count":6,"form_count":15,"judge_critique_count":0,"link_count":88,"page_count":125,"provenance_count":70,"visit_count":3},"pages":[{"backlinks":[],"id":"page:overview","links":["visit:SE.App Usage/Engagement","visit:SE.End of Study Interview","visit:SE.Screening Visit"],"properties":{"design_id":"NCT05460650_v2","lock_status":"LOCKED_FOR_INSPECTION","protocol_id":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"NCT05460650_v2 / e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0","summary":"Compiled GFlow study design for NCT05460650 Benchmark.","title":"NCT05460650 Benchmark","type":"overview"},{"backlinks":[],"id":"check:EC.EXTREME.AGE.AGE","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Age — Adult Clinical Trial Age Plausibility Bounds","oid":"EC.EXTREME.AGE.AGE","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.AGE.AGE [Error]","summary":"","title":"Age — Adult Clinical Trial Age Plausibility Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.DOSE.RDI","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Relative Dose Intensity (%) — Dosing & Exposure Quantitative Plausibility Bounds","oid":"EC.EXTREME.DOSE.RDI","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.DOSE.RDI [Error]","summary":"","title":"Relative Dose Intensity (%) — Dosing & Exposure Quantitative Plausibility Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.RECON.AE_CONMED_LINK","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Adverse Event Concomitant Medication Reconciliation","oid":"EC.RECON.AE_CONMED_LINK","query_message":"","severity":"Warning","target_item_oid":""},"subtitle":"EC.RECON.AE_CONMED_LINK [Warning]","summary":"","title":"Adverse Event Concomitant Medication Reconciliation","type":"edit_check"},{"backlinks":[],"id":"check:EC.RECON.ELIGIBILITY_DOSE_RELEASE","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Eligibility Confirmation Prior to Study Dosing","oid":"EC.RECON.ELIGIBILITY_DOSE_RELEASE","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.RECON.ELIGIBILITY_DOSE_RELEASE [Error]","summary":"","title":"Eligibility Confirmation Prior to Study Dosing","type":"edit_check"},{"backlinks":[],"id":"check:EC.TIME.IC_BEFORE_PROCEDURES","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Informed Consent Prior to Study Procedures (BIMO Chronology)","oid":"EC.TIME.IC_BEFORE_PROCEDURES","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.TIME.IC_BEFORE_PROCEDURES [Error]","summary":"","title":"Informed Consent Prior to Study Procedures (BIMO Chronology)","type":"edit_check"},{"backlinks":[],"id":"check:EC.TIME.NO_EVENTS_AFTER_DISPOSITION","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Post-Discontinuation / Death Chronology Guard","oid":"EC.TIME.NO_EVENTS_AFTER_DISPOSITION","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.TIME.NO_EVENTS_AFTER_DISPOSITION [Error]","summary":"","title":"Post-Discontinuation / Death Chronology Guard","type":"edit_check"},{"backlinks":["visit:SE.App Usage/Engagement","visit:SE.End of Study Interview","visit:SE.Screening Visit"],"id":"form:FORM.AE","links":["item:ITEM.AE Monitoring Framework","item:ITEM.Safety Data Storage"],"properties":{"domain":"AE","item_count":2,"item_oids":["ITEM.AE Monitoring Framework","ITEM.Safety Data Storage"],"name":"Adverse Events","oid":"FORM.AE"},"subtitle":"FORM.AE (AE)","summary":"SDTM domain AE eCRF form containing 2 assessments.","title":"Adverse Events","type":"form"},{"backlinks":["visit:SE.App Usage/Engagement","visit:SE.End of Study Interview"],"id":"form:FORM.BS","links":[],"properties":{"domain":"BS","item_count":0,"item_oids":[],"name":"Biomarkers","oid":"FORM.BS"},"subtitle":"FORM.BS (BS)","summary":"SDTM domain BS eCRF form containing 0 assessments.","title":"Biomarkers","type":"form"},{"backlinks":["visit:SE.App Usage/Engagement","visit:SE.End of Study Interview","visit:SE.Screening Visit"],"id":"form:FORM.CM","links":["item:ITEM.CYP3A4 Interaction Restrictions","item:ITEM.Corticosteroid Restrictions","item:ITEM.Permitted Concomitant Medications","item:ITEM.Prohibited Concomitant Medications","item:ITEM.Washout Requirements"],"properties":{"domain":"CM","item_count":5,"item_oids":["ITEM.CYP3A4 Interaction Restrictions","ITEM.Corticosteroid Restrictions","ITEM.Permitted Concomitant Medications","ITEM.Prohibited Concomitant Medications","ITEM.Washout Requirements"],"name":"Concomitant Medications","oid":"FORM.CM"},"subtitle":"FORM.CM (CM)","summary":"SDTM domain CM eCRF form containing 5 assessments.","title":"Concomitant Medications","type":"form"},{"backlinks":["visit:SE.Screening Visit"],"id":"form:FORM.DEMO","links":["item:ITEM.AGE","item:ITEM.Age","item:ITEM.ETHNIC","item:ITEM.Sex","item:ITEM.SocioeconomicStatus"],"properties":{"domain":"DEMO","item_count":5,"item_oids":["ITEM.AGE","ITEM.Age","ITEM.ETHNIC","ITEM.Sex","ITEM.SocioeconomicStatus"],"name":"Demographics","oid":"FORM.DEMO"},"subtitle":"FORM.DEMO (DEMO)","summary":"SDTM domain DEMO eCRF form containing 5 assessments.","title":"Demographics","type":"form"},{"backlinks":["visit:SE.End of Study Interview"],"id":"form:FORM.DS","links":["item:ITEM.Loss of Capacity","item:ITEM.STUDYDY","item:ITEM.Study Completion","item:ITEM.Withdrawal of Consent"],"properties":{"domain":"DS","item_count":4,"item_oids":["ITEM.Loss of Capacity","ITEM.STUDYDY","ITEM.Study Completion","ITEM.Withdrawal of Consent"],"name":"Disposition","oid":"FORM.DS"},"subtitle":"FORM.DS (DS)","summary":"SDTM domain DS eCRF form containing 4 assessments.","title":"Disposition","type":"form"},{"backlinks":["visit:SE.End of Study Interview","visit:SE.Screening Visit"],"id":"form:FORM.EG","links":[],"properties":{"domain":"EG","item_count":0,"item_oids":[],"name":"Electrocardiogram","oid":"FORM.EG"},"subtitle":"FORM.EG (EG)","summary":"SDTM domain EG eCRF form containing 0 assessments.","title":"Electrocardiogram","type":"form"},{"backlinks":[],"id":"form:FORM.EX","links":["item:ITEM.Digital Support Engagement","item:ITEM.Mobile App Usage","item:ITEM.RDI","item:ITEM.Recruitment Contact"],"properties":{"domain":"EX","item_count":4,"item_oids":["ITEM.Digital Support Engagement","ITEM.Mobile App Usage","ITEM.RDI","ITEM.Recruitment Contact"],"name":"Exposure","oid":"FORM.EX"},"subtitle":"FORM.EX (EX)","summary":"SDTM domain EX eCRF form containing 4 assessments.","title":"Exposure","type":"form"},{"backlinks":["visit:SE.Screening Visit"],"id":"form:FORM.IC","links":["item:ITEM.ConsentType"],"properties":{"domain":"IC","item_count":1,"item_oids":["ITEM.ConsentType"],"name":"Informed Consent","oid":"FORM.IC"},"subtitle":"FORM.IC (IC)","summary":"SDTM domain IC eCRF form containing 1 assessments.","title":"Informed Consent","type":"form"},{"backlinks":["visit:SE.Screening Visit"],"id":"form:FORM.IE","links":["item:ITEM.Age","item:ITEM.Residency","item:ITEM.RiskProfile","item:ITEM.Sex/Gender"],"properties":{"domain":"IE","item_count":4,"item_oids":["ITEM.Age","ITEM.Residency","ITEM.RiskProfile","ITEM.Sex/Gender"],"name":"Inclusion/Exclusion Criteria","oid":"FORM.IE"},"subtitle":"FORM.IE (IE)","summary":"SDTM domain IE eCRF form containing 4 assessments.","title":"Inclusion/Exclusion Criteria","type":"form"},{"backlinks":["visit:SE.App Usage/Engagement","visit:SE.End of Study Interview","visit:SE.Screening Visit"],"id":"form:FORM.LB","links":[],"properties":{"domain":"LB","item_count":0,"item_oids":[],"name":"Laboratory Findings","oid":"FORM.LB"},"subtitle":"FORM.LB (LB)","summary":"SDTM domain LB eCRF form containing 0 assessments.","title":"Laboratory Findings","type":"form"},{"backlinks":["visit:SE.Screening Visit"],"id":"form:FORM.MH","links":["item:ITEM.CancerRiskStatus"],"properties":{"domain":"MH","item_count":1,"item_oids":["ITEM.CancerRiskStatus"],"name":"Medical History","oid":"FORM.MH"},"subtitle":"FORM.MH (MH)","summary":"SDTM domain MH eCRF form containing 1 assessments.","title":"Medical History","type":"form"},{"backlinks":["visit:SE.End of Study Interview","visit:SE.Screening Visit"],"id":"form:FORM.PE","links":[],"properties":{"domain":"PE","item_count":0,"item_oids":[],"name":"Physical Examination","oid":"FORM.PE"},"subtitle":"FORM.PE (PE)","summary":"SDTM domain PE eCRF form containing 0 assessments.","title":"Physical Examination","type":"form"},{"backlinks":["visit:SE.App Usage/Engagement","visit:SE.End of Study Interview"],"id":"form:FORM.PK","links":[],"properties":{"domain":"PK","item_count":0,"item_oids":[],"name":"Pharmacokinetics","oid":"FORM.PK"},"subtitle":"FORM.PK (PK)","summary":"SDTM domain PK eCRF form containing 0 assessments.","title":"Pharmacokinetics","type":"form"},{"backlinks":["visit:SE.App Usage/Engagement","visit:SE.End of Study Interview"],"id":"form:FORM.PR","links":["item:ITEM.App Engagement","item:ITEM.Qualitative Interview","item:ITEM.Quantitative Feedback","item:ITEM.Recruitment Data Collection","item:ITEM.Social Media Engagement"],"properties":{"domain":"PR","item_count":5,"item_oids":["ITEM.App Engagement","ITEM.Qualitative Interview","ITEM.Quantitative Feedback","ITEM.Recruitment Data Collection","ITEM.Social Media Engagement"],"name":"Procedures","oid":"FORM.PR"},"subtitle":"FORM.PR (PR)","summary":"SDTM domain PR eCRF form containing 5 assessments.","title":"Procedures","type":"form"},{"backlinks":["visit:SE.App Usage/Engagement","visit:SE.End of Study Interview","visit:SE.Screening Visit"],"id":"form:FORM.VS","links":[],"properties":{"domain":"VS","item_count":0,"item_oids":[],"name":"Vital Signs","oid":"FORM.VS"},"subtitle":"FORM.VS (VS)","summary":"SDTM domain VS eCRF form containing 0 assessments.","title":"Vital Signs","type":"form"},{"backlinks":["form:FORM.AE","prov:GROUND-ITEM.AE Monitoring Framework-P018"],"id":"item:ITEM.AE Monitoring Framework","links":[],"properties":{"data_type":"integer","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"AE Monitoring Framework","oid":"ITEM.AE Monitoring Framework","unit":"grade"},"subtitle":"ITEM.AE Monitoring Framework (integer)","summary":"Assessment item (integer, unit: grade).","title":"AE Monitoring Framework","type":"assessment"},{"backlinks":["form:FORM.DEMO","prov:GROUND-ITEM.AGE-P011"],"id":"item:ITEM.AGE","links":[],"properties":{"data_type":"text","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Subject Age at Informed Consent (Years)","oid":"ITEM.AGE","unit":""},"subtitle":"ITEM.AGE (text)","summary":"Assessment item (text).","title":"Subject Age at Informed Consent (Years)","type":"assessment"},{"backlinks":["form:FORM.DEMO","form:FORM.IE","prov:GROUND-ITEM.Age-P011"],"id":"item:ITEM.Age","links":[],"properties":{"data_type":"integer","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO","FORM.IE"],"name":"Age","oid":"ITEM.Age","unit":"years"},"subtitle":"ITEM.Age (integer)","summary":"Assessment item (integer, unit: years).","title":"Age","type":"assessment"},{"backlinks":["form:FORM.PR","prov:GROUND-ITEM.App Engagement-P016"],"id":"item:ITEM.App Engagement","links":[],"properties":{"data_type":"integer","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"App Engagement","oid":"ITEM.App Engagement","unit":"count"},"subtitle":"ITEM.App Engagement (integer)","summary":"Assessment item (integer, unit: count).","title":"App Engagement","type":"assessment"},{"backlinks":["form:FORM.CM","prov:GROUND-ITEM.CYP3A4 Interaction Restrictions-P011"],"id":"item:ITEM.CYP3A4 Interaction Restrictions","links":[],"properties":{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"CYP3A4 Interaction Restrictions","oid":"ITEM.CYP3A4 Interaction Restrictions","unit":""},"subtitle":"ITEM.CYP3A4 Interaction Restrictions (text)","summary":"Assessment item (text).","title":"CYP3A4 Interaction Restrictions","type":"assessment"},{"backlinks":["form:FORM.MH","prov:GROUND-ITEM.CancerRiskStatus-P011"],"id":"item:ITEM.CancerRiskStatus","links":[],"properties":{"data_type":"text","form_oid":"FORM.MH","form_oids":["FORM.MH"],"name":"Cancer Risk Status","oid":"ITEM.CancerRiskStatus","unit":""},"subtitle":"ITEM.CancerRiskStatus (text)","summary":"Assessment item (text).","title":"Cancer Risk Status","type":"assessment"},{"backlinks":["form:FORM.IC","prov:GROUND-ITEM.ConsentType-P009"],"id":"item:ITEM.ConsentType","links":[],"properties":{"data_type":"text","form_oid":"FORM.IC","form_oids":["FORM.IC"],"name":"Consent Type","oid":"ITEM.ConsentType","unit":""},"subtitle":"ITEM.ConsentType (text)","summary":"Assessment item (text).","title":"Consent Type","type":"assessment"},{"backlinks":["form:FORM.CM","prov:GROUND-ITEM.Corticosteroid Restrictions-P011"],"id":"item:ITEM.Corticosteroid Restrictions","links":[],"properties":{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Corticosteroid Restrictions","oid":"ITEM.Corticosteroid Restrictions","unit":""},"subtitle":"ITEM.Corticosteroid Restrictions (text)","summary":"Assessment item (text).","title":"Corticosteroid Restrictions","type":"assessment"},{"backlinks":["form:FORM.EX","prov:GROUND-ITEM.Digital Support Engagement-P016"],"id":"item:ITEM.Digital Support Engagement","links":[],"properties":{"data_type":"integer","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Engagement via private Facebook group and email support","oid":"ITEM.Digital Support Engagement","unit":"mg"},"subtitle":"ITEM.Digital Support Engagement (integer)","summary":"Assessment item (integer, unit: mg).","title":"Engagement via private Facebook group and email support","type":"assessment"},{"backlinks":["form:FORM.DEMO","prov:GROUND-ITEM.ETHNIC-P018"],"id":"item:ITEM.ETHNIC","links":[],"properties":{"data_type":"text","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Ethnicity","oid":"ITEM.ETHNIC","unit":""},"subtitle":"ITEM.ETHNIC (text)","summary":"Assessment item (text).","title":"Ethnicity","type":"assessment"},{"backlinks":["form:FORM.DS","prov:GROUND-ITEM.Loss of Capacity-P014"],"id":"item:ITEM.Loss of Capacity","links":[],"properties":{"data_type":"integer","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"Loss of Capacity","oid":"ITEM.Loss of Capacity","unit":"days"},"subtitle":"ITEM.Loss of Capacity (integer)","summary":"Assessment item (integer, unit: days).","title":"Loss of Capacity","type":"assessment"},{"backlinks":["form:FORM.EX","prov:GROUND-ITEM.Mobile App Usage-P016"],"id":"item:ITEM.Mobile App Usage","links":[],"properties":{"data_type":"integer","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Use of the multibehavioural mobile application","oid":"ITEM.Mobile App Usage","unit":"mg"},"subtitle":"ITEM.Mobile App Usage (integer)","summary":"Assessment item (integer, unit: mg).","title":"Use of the multibehavioural mobile application","type":"assessment"},{"backlinks":["form:FORM.CM","prov:GROUND-ITEM.Permitted Concomitant Medications-P011"],"id":"item:ITEM.Permitted Concomitant Medications","links":[],"properties":{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Permitted Concomitant Medications","oid":"ITEM.Permitted Concomitant Medications","unit":""},"subtitle":"ITEM.Permitted Concomitant Medications (text)","summary":"Assessment item (text).","title":"Permitted Concomitant Medications","type":"assessment"},{"backlinks":["form:FORM.CM","prov:GROUND-ITEM.Prohibited Concomitant Medications-P012"],"id":"item:ITEM.Prohibited Concomitant Medications","links":[],"properties":{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Prohibited Concomitant Medications","oid":"ITEM.Prohibited Concomitant Medications","unit":""},"subtitle":"ITEM.Prohibited Concomitant Medications (text)","summary":"Assessment item (text).","title":"Prohibited Concomitant Medications","type":"assessment"},{"backlinks":["form:FORM.PR","prov:GROUND-ITEM.Qualitative Interview-P015"],"id":"item:ITEM.Qualitative Interview","links":[],"properties":{"data_type":"integer","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Qualitative Interview","oid":"ITEM.Qualitative Interview","unit":"count"},"subtitle":"ITEM.Qualitative Interview (integer)","summary":"Assessment item (integer, unit: count).","title":"Qualitative Interview","type":"assessment"},{"backlinks":["form:FORM.PR","prov:GROUND-ITEM.Quantitative Feedback-P015"],"id":"item:ITEM.Quantitative Feedback","links":[],"properties":{"data_type":"integer","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Quantitative Feedback","oid":"ITEM.Quantitative Feedback","unit":"count"},"subtitle":"ITEM.Quantitative Feedback (integer)","summary":"Assessment item (integer, unit: count).","title":"Quantitative Feedback","type":"assessment"},{"backlinks":["form:FORM.EX","prov:GROUND-ITEM.RDI-P016"],"id":"item:ITEM.RDI","links":[],"properties":{"data_type":"float","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Relative Dose Intensity (%)","oid":"ITEM.RDI","unit":"%"},"subtitle":"ITEM.RDI (float)","summary":"Assessment item (float, unit: %).","title":"Relative Dose Intensity (%)","type":"assessment"},{"backlinks":["form:FORM.EX","prov:GROUND-ITEM.Recruitment Contact-P016"],"id":"item:ITEM.Recruitment Contact","links":[],"properties":{"data_type":"text","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Recruitment via secure email","oid":"ITEM.Recruitment Contact","unit":""},"subtitle":"ITEM.Recruitment Contact (text)","summary":"Assessment item (text).","title":"Recruitment via secure email","type":"assessment"},{"backlinks":["form:FORM.PR","prov:GROUND-ITEM.Recruitment Data Collection-P016"],"id":"item:ITEM.Recruitment Data Collection","links":[],"properties":{"data_type":"text","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Recruitment Data Collection","oid":"ITEM.Recruitment Data Collection","unit":""},"subtitle":"ITEM.Recruitment Data Collection (text)","summary":"Assessment item (text).","title":"Recruitment Data Collection","type":"assessment"},{"backlinks":["form:FORM.IE","prov:GROUND-ITEM.Residency-P011"],"id":"item:ITEM.Residency","links":[],"properties":{"data_type":"text","form_oid":"FORM.IE","form_oids":["FORM.IE"],"name":"Residency","oid":"ITEM.Residency","unit":""},"subtitle":"ITEM.Residency (text)","summary":"Assessment item (text).","title":"Residency","type":"assessment"},{"backlinks":["form:FORM.IE","prov:GROUND-ITEM.RiskProfile-P012"],"id":"item:ITEM.RiskProfile","links":[],"properties":{"data_type":"text","form_oid":"FORM.IE","form_oids":["FORM.IE"],"name":"Risk Profile","oid":"ITEM.RiskProfile","unit":""},"subtitle":"ITEM.RiskProfile (text)","summary":"Assessment item (text).","title":"Risk Profile","type":"assessment"},{"backlinks":["form:FORM.DS","prov:GROUND-ITEM.STUDYDY-P009"],"id":"item:ITEM.STUDYDY","links":[],"properties":{"data_type":"integer","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"CDISC Study Day (--DY)","oid":"ITEM.STUDYDY","unit":"days"},"subtitle":"ITEM.STUDYDY (integer)","summary":"Assessment item (integer, unit: days).","title":"CDISC Study Day (--DY)","type":"assessment"},{"backlinks":["form:FORM.AE","prov:GROUND-ITEM.Safety Data Storage-P016"],"id":"item:ITEM.Safety Data Storage","links":[],"properties":{"data_type":"integer","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"Safety Data Storage","oid":"ITEM.Safety Data Storage","unit":"grade"},"subtitle":"ITEM.Safety Data Storage (integer)","summary":"Assessment item (integer, unit: grade).","title":"Safety Data Storage","type":"assessment"},{"backlinks":["form:FORM.DEMO","prov:GROUND-ITEM.Sex-P011"],"id":"item:ITEM.Sex","links":[],"properties":{"data_type":"text","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Sex","oid":"ITEM.Sex","unit":""},"subtitle":"ITEM.Sex (text)","summary":"Assessment item (text).","title":"Sex","type":"assessment"},{"backlinks":["form:FORM.IE","prov:GROUND-ITEM.Sex/Gender-P005"],"id":"item:ITEM.Sex/Gender","links":[],"properties":{"data_type":"text","form_oid":"FORM.IE","form_oids":["FORM.IE"],"name":"Sex/Gender","oid":"ITEM.Sex/Gender","unit":""},"subtitle":"ITEM.Sex/Gender (text)","summary":"Assessment item (text).","title":"Sex/Gender","type":"assessment"},{"backlinks":["form:FORM.PR","prov:GROUND-ITEM.Social Media Engagement-P010"],"id":"item:ITEM.Social Media Engagement","links":[],"properties":{"data_type":"integer","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Social Media Engagement","oid":"ITEM.Social Media Engagement","unit":"count"},"subtitle":"ITEM.Social Media Engagement (integer)","summary":"Assessment item (integer, unit: count).","title":"Social Media Engagement","type":"assessment"},{"backlinks":["form:FORM.DEMO","prov:GROUND-ITEM.SocioeconomicStatus-P018"],"id":"item:ITEM.SocioeconomicStatus","links":[],"properties":{"data_type":"text","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Socioeconomic Status","oid":"ITEM.SocioeconomicStatus","unit":""},"subtitle":"ITEM.SocioeconomicStatus (text)","summary":"Assessment item (text).","title":"Socioeconomic Status","type":"assessment"},{"backlinks":["form:FORM.DS","prov:GROUND-ITEM.Study Completion-P011"],"id":"item:ITEM.Study Completion","links":[],"properties":{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"End of Study","oid":"ITEM.Study Completion","unit":""},"subtitle":"ITEM.Study Completion (text)","summary":"Assessment item (text).","title":"End of Study","type":"assessment"},{"backlinks":["form:FORM.CM","prov:GROUND-ITEM.Washout Requirements-P011"],"id":"item:ITEM.Washout Requirements","links":[],"properties":{"data_type":"integer","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Washout Requirements","oid":"ITEM.Washout Requirements","unit":"days"},"subtitle":"ITEM.Washout Requirements (integer)","summary":"Assessment item (integer, unit: days).","title":"Washout Requirements","type":"assessment"},{"backlinks":["form:FORM.DS","prov:GROUND-ITEM.Withdrawal of Consent-P014"],"id":"item:ITEM.Withdrawal of Consent","links":[],"properties":{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"Participant Withdrawal","oid":"ITEM.Withdrawal of Consent","unit":""},"subtitle":"ITEM.Withdrawal of Consent (text)","summary":"Assessment item (text).","title":"Participant Withdrawal","type":"assessment"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 785.5,18.9,727.2,156.5] \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` -->","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 785.5,18.9,727.2,156.5] \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` -->","title":"PDF Page 1 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 702.2,243.1,693.1,370.0] RESEARCH PROTOCOL","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 702.2,243.1,693.1,370.0] RESEARCH PROTOCOL","title":"PDF Page 1 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 579.8,93.2,552.7,519.0] Evaluation of acceptance and usability of an app promoting healthy behaviours amongst young women at increased risk of breast cancer","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 579.8,93.2,552.7,519.0] Evaluation of acceptance and usability of an app promoting healthy behaviours amongst young women at increased risk of breast cancer","title":"PDF Page 1 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-9001","links":[],"properties":{"bounding_box":null,"chunk_index":9001,"excerpt":"[Pg 1 | Cusp 1->2] le. Please use `PdfPipelineOptions(generate_picture_images=True)` --> RESEARCH PROTOCOL Evaluation of acceptance and usability of an app promoting healthy behaviours amongst young women at increased risk of breast cancer \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` --> Contents | 1) | RESEARCH TEAM & KEY CONTACTS | 3 | |-------|----","id":"CHUNK-P001-9001","page_number":1,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P001-9001","summary":"[Pg 1 | Cusp 1->2] le. Please use `PdfPipelineOptions(generate_picture_images=True)` --> RESEARCH PROTOCOL Evaluation of acceptance and usability of an app promoting healthy behaviours amongst young women at increased risk of breast cancer \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` --> Contents | 1) | RESEARCH TEAM & KEY CONTACTS | 3 | |-------|----","title":"PDF Page 1 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 785.5,18.8,727.5,156.4] \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` -->","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P002-000","summary":"[Pg 2 | Box: 785.5,18.8,727.5,156.4] \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` -->","title":"PDF Page 2 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 686.4,85.7,677.2,137.1] Contents","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P002-000","summary":"[Pg 2 | Box: 686.4,85.7,677.2,137.1] Contents","title":"PDF Page 2 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 645.0,106.2,393.0,527.0] | 1) | RESEARCH TEAM & KEY CONTACTS | 3 | |-------|--------------------------------------------------|-----| | 2) | INTRODUCTION | 5 | | 3) | BACKGROUND | 5 | | 4) | STUDY OBJECTIVES | 7 | | 5) | STUDY DESIGN & PROTOCOL | 7 | | 6) | STUDY PARTICIPANTS | 11 | | 7) | OUTCOME MEASURES","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P002-000","summary":"[Pg 2 | Box: 645.0,106.2,393.0,527.0] | 1) | RESEARCH TEAM & KEY CONTACTS | 3 | |-------|--------------------------------------------------|-----| | 2) | INTRODUCTION | 5 | | 3) | BACKGROUND | 5 | | 4) | STUDY OBJECTIVES | 7 | | 5) | STUDY DESIGN & PROTOCOL | 7 | | 6) | STUDY PARTICIPANTS | 11 | | 7) | OUTCOME MEASURES","title":"PDF Page 2 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-001","links":[],"properties":{"bounding_box":null,"chunk_index":1,"excerpt":"[Pg 2 | Box: 645.0,106.2,393.0,527.0] | | 6) | STUDY PARTICIPANTS | 11 | | 7) | OUTCOME MEASURES | 15 | | 8) | DATA COLLECTION, SOURCE DATA AND CONFIDENTIALITY | 16 | | 9) | STATISTICAL CONSIDERATIONS | 17 | | 10) | DATA MONITORING AND QUALITY ASSURANCE | 18 | | 11) | SAFETY CONSIDERATIONS AND ADVERSE EVENTS | 19 | | 12) | PPI INVOLEMENT | 19 | | 15) | PANDEMIC CONTINGENC","id":"CHUNK-P002-001","page_number":2,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P002-001","summary":"[Pg 2 | Box: 645.0,106.2,393.0,527.0] | | 6) | STUDY PARTICIPANTS | 11 | | 7) | OUTCOME MEASURES | 15 | | 8) | DATA COLLECTION, SOURCE DATA AND CONFIDENTIALITY | 16 | | 9) | STATISTICAL CONSIDERATIONS | 17 | | 10) | DATA MONITORING AND QUALITY ASSURANCE | 18 | | 11) | SAFETY CONSIDERATIONS AND ADVERSE EVENTS | 19 | | 12) | PPI INVOLEMENT | 19 | | 15) | PANDEMIC CONTINGENC","title":"PDF Page 2 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-002","links":[],"properties":{"bounding_box":null,"chunk_index":2,"excerpt":"[Pg 2 | Box: 645.0,106.2,393.0,527.0] 9 | | 12) | PPI INVOLEMENT | 19 | | 15) | PANDEMIC CONTINGENCY PLAN | 20 | | 16) | PEER REVIEW | 20 | | 17) | ETHICAL AND REGULATORY CONSIDERATIONS | 21 | | 18) | STATEMENT OF INDEMNITY | 21 | | 19) | FUNDING and RESOURCES | 21 | | 20) | PUBLICATION POLICY | 21 | | 21) | REFERENCES","id":"CHUNK-P002-002","page_number":2,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P002-002","summary":"[Pg 2 | Box: 645.0,106.2,393.0,527.0] 9 | | 12) | PPI INVOLEMENT | 19 | | 15) | PANDEMIC CONTINGENCY PLAN | 20 | | 16) | PEER REVIEW | 20 | | 17) | ETHICAL AND REGULATORY CONSIDERATIONS | 21 | | 18) | STATEMENT OF INDEMNITY | 21 | | 19) | FUNDING and RESOURCES | 21 | | 20) | PUBLICATION POLICY | 21 | | 21) | REFERENCES","title":"PDF Page 2 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-003","links":[],"properties":{"bounding_box":null,"chunk_index":3,"excerpt":"[Pg 2 | Box: 645.0,106.2,393.0,527.0] 21 | | 20) | PUBLICATION POLICY | 21 | | 21) | REFERENCES | 21 |","id":"CHUNK-P002-003","page_number":2,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P002-003","summary":"[Pg 2 | Box: 645.0,106.2,393.0,527.0] 21 | | 20) | PUBLICATION POLICY | 21 | | 21) | REFERENCES | 21 |","title":"PDF Page 2 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-9002","links":[],"properties":{"bounding_box":null,"chunk_index":9002,"excerpt":"[Pg 2 | Cusp 2->3] 20 | | 16) | PEER REVIEW | 20 | | 17) | ETHICAL AND REGULATORY CONSIDERATIONS | 21 | | 18) | STATEMENT OF INDEMNITY | 21 | | 19) | FUNDING and RESOURCES | 21 | | 20) | PUBLICATION POLICY | 21 | | 21) | REFERENCES | 21 | \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` --> 1) RESEARCH TEAM & KEY CONTACTS Chief Investigator: Name: Mary Pe","id":"CHUNK-P002-9002","page_number":2,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P002-9002","summary":"[Pg 2 | Cusp 2->3] 20 | | 16) | PEER REVIEW | 20 | | 17) | ETHICAL AND REGULATORY CONSIDERATIONS | 21 | | 18) | STATEMENT OF INDEMNITY | 21 | | 19) | FUNDING and RESOURCES | 21 | | 20) | PUBLICATION POLICY | 21 | | 21) | REFERENCES | 21 | \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` --> 1) RESEARCH TEAM & KEY CONTACTS Chief Investigator: Name: Mary Pe","title":"PDF Page 2 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 785.4,19.0,727.3,156.3] \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` -->","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 785.4,19.0,727.3,156.3] \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` -->","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 703.8,85.9,694.2,261.4] 1) RESEARCH TEAM & KEY CONTACTS","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 703.8,85.9,694.2,261.4] 1) RESEARCH TEAM & KEY CONTACTS","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 689.7,91.3,680.2,174.4] Chief Investigator:","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 689.7,91.3,680.2,174.4] Chief Investigator:","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 665.3,91.5,659.5,114.2] Name:","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 665.3,91.5,659.5,114.2] Name:","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 665.5,125.8,658.0,182.5] Mary Pegington","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 665.5,125.8,658.0,182.5] Mary Pegington","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 643.8,90.8,614.4,268.8] Address: The Nightingale Centre, Wythenshawe Hospital, Manchester University NHS Foundation Trust, M23 9LT","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 643.8,90.8,614.4,268.8] Address: The Nightingale Centre, Wythenshawe Hospital, Manchester University NHS Foundation Trust, M23 9LT","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 599.9,91.5,592.1,245.8] Email: mary.pegington@manchester.ac.uk","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 599.9,91.5,592.1,245.8] Email: mary.pegington@manchester.ac.uk","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 577.8,90.8,570.1,185.6] Telephone: 0161 2914412","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 577.8,90.8,570.1,185.6] Telephone: 0161 2914412","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 167.8,90.7,158.4,214.6] Study Management Group:","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 167.8,90.7,158.4,214.6] Study Management Group:","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 155.1,91.4,136.2,485.7] Mary Pegington, Michelle Harvie , Alan Davies , Julia Mueller , David French , Anthony Howell , Emily Smith (PPI participant).","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 155.1,91.4,136.2,485.7] Mary Pegington, Michelle Harvie , Alan Davies , Julia Mueller , David French , Anthony Howell , Emily Smith (PPI participant).","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 689.5,296.6,680.2,373.2] Co - investigators:","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 689.5,296.6,680.2,373.2] Co - investigators:","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 665.3,296.8,659.5,319.6] Name:","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 665.3,296.8,659.5,319.6] Name:","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 665.7,331.2,659.5,397.7] Dr Michelle Harvie","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 665.7,331.2,659.5,397.7] Dr Michelle Harvie","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 654.7,296.2,625.6,508.3] Address: The Nightingale Centre, Wythenshawe Hospital, Manchester University NHS Foundation Trust, M23 9LT Email: michelle.harvie@manchester.ac.uk","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 654.7,296.2,625.6,508.3] Address: The Nightingale Centre, Wythenshawe Hospital, Manchester University NHS Foundation Trust, M23 9LT Email: michelle.harvie@manchester.ac.uk","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 610.8,296.8,604.6,381.0] Name: Dr Alan Davies","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 610.8,296.8,604.6,381.0] Name: Dr Alan Davies","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 599.9,296.2,559.5,511.0] Address: Division of Informatics, Imaging & Data Sciences, School of Health Sciences, Faculty of Biology, Medicine & Health, The University of Manchester, Vaughan House, Portsmouth St, M13 9GB","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 599.9,296.2,559.5,511.0] Address: Division of Informatics, Imaging & Data Sciences, School of Health Sciences, Faculty of Biology, Medicine & Health, The University of Manchester, Vaughan House, Portsmouth St, M13 9GB","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 555.8,296.8,548.6,441.5] Email: alan.davies - 2@manchester.ac.uk","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 555.8,296.8,548.6,441.5] Email: alan.davies - 2@manchester.ac.uk","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 533.8,296.8,527.6,385.6] Name: Dr Julia Mueller","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 533.8,296.8,527.6,385.6] Name: Dr Julia Mueller","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 522.9,296.2,494.0,515.7] Address: Prevention of Diabetes and Related Metabolic Disorders, MRC Epidemiology Unit , University of Cambridge, CB2 0QQ","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 522.9,296.2,494.0,515.7] Address: Prevention of Diabetes and Related Metabolic Disorders, MRC Epidemiology Unit , University of Cambridge, CB2 0QQ","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 489.9,296.8,482.2,447.3] Email: Julia.Mueller@mrc - epid.cam.ac.uk","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 489.9,296.8,482.2,447.3] Email: Julia.Mueller@mrc - epid.cam.ac.uk","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 456.9,296.2,427.2,517.7] Address: Division of Psychology and Mental Health, School of Health Sciences , Manchester Centre of Health Psychology, University of Manchester, Coupland 1 Building , Oxford Road,","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 456.9,296.2,427.2,517.7] Address: Division of Psychology and Mental Health, School of Health Sciences , Manchester Centre of Health Psychology, University of Manchester, Coupland 1 Building , Oxford Road,","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 468.0,296.8,416.6,414.1] Name: Professor David French Manchester, M13 9PL","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 468.0,296.8,416.6,414.1] Name: Professor David French Manchester, M13 9PL","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 413.0,296.8,405.8,439.1] Email: david.french@manchester.ac.uk","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 413.0,296.8,405.8,439.1] Email: david.french@manchester.ac.uk","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 391.1,296.8,383.3,425.1] Name: Professor Anthony Howell","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 391.1,296.8,383.3,425.1] Name: Professor Anthony Howell","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 380.0,296.2,328.3,518.5] Address: Division of Cancer Sciences, School of Medical Sciences, University of Manchester, Manchester Cancer Research Centre/Oglesby Cancer Research Building, The Christie NHS Foundation Trust, 555 Wilmslow Road, M20 4GJ Email: anthony.howell@manchester.ac.uk","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 380.0,296.2,328.3,518.5] Address: Division of Cancer Sciences, School of Medical Sciences, University of Manchester, Manchester Cancer Research Centre/Oglesby Cancer Research Building, The Christie NHS Foundation Trust, 555 Wilmslow Road, M20 4GJ Email: anthony.howell@manchester.ac.uk","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 311.7,296.2,249.0,505.5] Name: Professor D Gareth Evans Address: Division of Evolution, Infection and Genomics, School of Biological Sciences University of Manchester, St Mary's Hospital, Manchester University NHS Foundation Trust, Oxford Road, Manchester, M13 9WL Email: gareth.evans@mft.nhs.uk","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 311.7,296.2,249.0,505.5] Name: Professor D Gareth Evans Address: Division of Evolution, Infection and Genomics, School of Biological Sciences University of Manchester, St Mary's Hospital, Manchester University NHS Foundation Trust, Oxford Road, Manchester, M13 9WL Email: gareth.evans@mft.nhs.uk","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 234.3,296.8,228.6,319.6] Name:","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 234.3,296.8,228.6,319.6] Name:","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 234.8,331.2,228.6,389.1] Dr Sacha Howell","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 234.8,331.2,228.6,389.1] Dr Sacha Howell","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 223.8,296.2,216.0,501.9] Address: Medical Oncology, Division of Cancer Sciences,","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 223.8,296.2,216.0,501.9] Address: Medical Oncology, Division of Cancer Sciences,","title":"PDF Page 3 (e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.AE Monitoring Framework-P018","links":["item:ITEM.AE Monitoring Framework"],"properties":{"bounding_box":[0.1392,0.8545,0.8652,0.9005],"chunk_index":0,"excerpt":"The Study Management Group (Section 1) is responsible for ensuring the appropriate, effective and timely implementation of the study including monitoring adherence to protocol.","id":"GROUND-ITEM.AE Monitoring Framework-P018","page_number":18,"source_type":"item_source_grounding","target_oid":"ITEM.AE Monitoring Framework"},"subtitle":"GROUND-ITEM.AE Monitoring Framework-P018","summary":"The Study Management Group (Section 1) is responsible for ensuring the appropriate, effective and timely implementation of the study including monitoring adherence to protocol.","title":"PDF Page 18 (ITEM.AE Monitoring Framework)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.AGE-P011","links":["item:ITEM.AGE"],"properties":{"bounding_box":[0.1694,0.8597,0.3142,0.8711],"chunk_index":0,"excerpt":"Age 18-35 years","id":"GROUND-ITEM.AGE-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.AGE"},"subtitle":"GROUND-ITEM.AGE-P011","summary":"Age 18-35 years","title":"PDF Page 11 (ITEM.AGE)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Age-P011","links":["item:ITEM.Age"],"properties":{"bounding_box":[0.1694,0.8597,0.3142,0.8711],"chunk_index":0,"excerpt":"Age 18-35 years","id":"GROUND-ITEM.Age-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Age"},"subtitle":"GROUND-ITEM.Age-P011","summary":"Age 18-35 years","title":"PDF Page 11 (ITEM.Age)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.App Engagement-P016","links":["item:ITEM.App Engagement"],"properties":{"bounding_box":[0.1381,0.4456,0.9626,0.908],"chunk_index":0,"excerpt":"Information completed by participants on app, e.g. health logs, entered onto app by participants","id":"GROUND-ITEM.App Engagement-P016","page_number":16,"source_type":"item_source_grounding","target_oid":"ITEM.App Engagement"},"subtitle":"GROUND-ITEM.App Engagement-P016","summary":"Information completed by participants on app, e.g. health logs, entered onto app by participants","title":"PDF Page 16 (ITEM.App Engagement)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.CYP3A4 Interaction Restrictions-P011","links":["item:ITEM.CYP3A4 Interaction Restrictions"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No specific CYP3A4 interaction restrictions mentioned in provided text.","id":"GROUND-ITEM.CYP3A4 Interaction Restrictions-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.CYP3A4 Interaction Restrictions"},"subtitle":"GROUND-ITEM.CYP3A4 Interaction Restrictions-P011","summary":"No specific CYP3A4 interaction restrictions mentioned in provided text.","title":"PDF Page 11 (ITEM.CYP3A4 Interaction Restrictions)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.CancerRiskStatus-P011","links":["item:ITEM.CancerRiskStatus"],"properties":{"bounding_box":[0.1694,0.8944,0.5642,0.9066],"chunk_index":0,"excerpt":"Moderate or high risk of BC","id":"GROUND-ITEM.CancerRiskStatus-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.CancerRiskStatus"},"subtitle":"GROUND-ITEM.CancerRiskStatus-P011","summary":"Moderate or high risk of BC","title":"PDF Page 11 (ITEM.CancerRiskStatus)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.ConsentType-P009","links":["item:ITEM.ConsentType"],"properties":{"bounding_box":[0.1382,0.1235,0.9167,0.9155],"chunk_index":0,"excerpt":"Completion of online consent","id":"GROUND-ITEM.ConsentType-P009","page_number":9,"source_type":"item_source_grounding","target_oid":"ITEM.ConsentType"},"subtitle":"GROUND-ITEM.ConsentType-P009","summary":"Completion of online consent","title":"PDF Page 9 (ITEM.ConsentType)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Corticosteroid Restrictions-P011","links":["item:ITEM.Corticosteroid Restrictions"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No specific corticosteroid restrictions mentioned in provided text.","id":"GROUND-ITEM.Corticosteroid Restrictions-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Corticosteroid Restrictions"},"subtitle":"GROUND-ITEM.Corticosteroid Restrictions-P011","summary":"No specific corticosteroid restrictions mentioned in provided text.","title":"PDF Page 11 (ITEM.Corticosteroid Restrictions)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Digital Support Engagement-P016","links":["item:ITEM.Digital Support Engagement"],"properties":{"bounding_box":[0.1382,0.1063,0.9616,0.3823],"chunk_index":0,"excerpt":"HCP time required for moderating Facebook chat group, and through e-mail/pr","id":"GROUND-ITEM.Digital Support Engagement-P016","page_number":16,"source_type":"item_source_grounding","target_oid":"ITEM.Digital Support Engagement"},"subtitle":"GROUND-ITEM.Digital Support Engagement-P016","summary":"HCP time required for moderating Facebook chat group, and through e-mail/pr","title":"PDF Page 16 (ITEM.Digital Support Engagement)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.ETHNIC-P018","links":["item:ITEM.ETHNIC"],"properties":{"bounding_box":[0.1397,0.1116,0.865,0.1914],"chunk_index":0,"excerpt":"ethnicity","id":"GROUND-ITEM.ETHNIC-P018","page_number":18,"source_type":"item_source_grounding","target_oid":"ITEM.ETHNIC"},"subtitle":"GROUND-ITEM.ETHNIC-P018","summary":"ethnicity","title":"PDF Page 18 (ITEM.ETHNIC)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Loss of Capacity-P014","links":["item:ITEM.Loss of Capacity"],"properties":{"bounding_box":[0.1399,0.7063,0.6489,0.7184],"chunk_index":0,"excerpt":"6.9 Participants who withdraw consent (or lose capacity to consent)","id":"GROUND-ITEM.Loss of Capacity-P014","page_number":14,"source_type":"item_source_grounding","target_oid":"ITEM.Loss of Capacity"},"subtitle":"GROUND-ITEM.Loss of Capacity-P014","summary":"6.9 Participants who withdraw consent (or lose capacity to consent)","title":"PDF Page 14 (ITEM.Loss of Capacity)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Mobile App Usage-P016","links":["item:ITEM.Mobile App Usage"],"properties":{"bounding_box":[0.1381,0.4456,0.9626,0.908],"chunk_index":0,"excerpt":"When participants enter data into the app it is stored on the University of Manchester secure ‘Storage Connect’ drive","id":"GROUND-ITEM.Mobile App Usage-P016","page_number":16,"source_type":"item_source_grounding","target_oid":"ITEM.Mobile App Usage"},"subtitle":"GROUND-ITEM.Mobile App Usage-P016","summary":"When participants enter data into the app it is stored on the University of Manchester secure ‘Storage Connect’ drive","title":"PDF Page 16 (ITEM.Mobile App Usage)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Permitted Concomitant Medications-P011","links":["item:ITEM.Permitted Concomitant Medications"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Not explicitly listed in provided text.","id":"GROUND-ITEM.Permitted Concomitant Medications-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Permitted Concomitant Medications"},"subtitle":"GROUND-ITEM.Permitted Concomitant Medications-P011","summary":"Not explicitly listed in provided text.","title":"PDF Page 11 (ITEM.Permitted Concomitant Medications)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Prohibited Concomitant Medications-P012","links":["item:ITEM.Prohibited Concomitant Medications"],"properties":{"bounding_box":[0.1694,0.2521,0.865,0.2813],"chunk_index":0,"excerpt":"Currently taking weight loss medication, prescribed (for example orlistat, liraglutide, Naltrexone/Bupropion [Mysimba]) or other","id":"GROUND-ITEM.Prohibited Concomitant Medications-P012","page_number":12,"source_type":"item_source_grounding","target_oid":"ITEM.Prohibited Concomitant Medications"},"subtitle":"GROUND-ITEM.Prohibited Concomitant Medications-P012","summary":"Currently taking weight loss medication, prescribed (for example orlistat, liraglutide, Naltrexone/Bupropion [Mysimba]) or other","title":"PDF Page 12 (ITEM.Prohibited Concomitant Medications)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Qualitative Interview-P015","links":["item:ITEM.Qualitative Interview"],"properties":{"bounding_box":[0.1384,0.1576,0.9616,0.8587],"chunk_index":0,"excerpt":"Interviews | Acceptability of consent procedure | Analysis of qualitative interviews","id":"GROUND-ITEM.Qualitative Interview-P015","page_number":15,"source_type":"item_source_grounding","target_oid":"ITEM.Qualitative Interview"},"subtitle":"GROUND-ITEM.Qualitative Interview-P015","summary":"Interviews | Acceptability of consent procedure | Analysis of qualitative interviews","title":"PDF Page 15 (ITEM.Qualitative Interview)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Quantitative Feedback-P015","links":["item:ITEM.Quantitative Feedback"],"properties":{"bounding_box":[0.1384,0.1576,0.9616,0.8587],"chunk_index":0,"excerpt":"App feedback questionnaires to measure user experience.","id":"GROUND-ITEM.Quantitative Feedback-P015","page_number":15,"source_type":"item_source_grounding","target_oid":"ITEM.Quantitative Feedback"},"subtitle":"GROUND-ITEM.Quantitative Feedback-P015","summary":"App feedback questionnaires to measure user experience.","title":"PDF Page 15 (ITEM.Quantitative Feedback)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.RDI-P016","links":["item:ITEM.RDI"],"properties":{"bounding_box":[0.1381,0.4456,0.9626,0.908],"chunk_index":0,"excerpt":"When participants enter data into the app it is stored on the University of Manchester secure ‘Storage Connect’ drive","id":"GROUND-ITEM.RDI-P016","page_number":16,"source_type":"item_source_grounding","target_oid":"ITEM.RDI"},"subtitle":"GROUND-ITEM.RDI-P016","summary":"When participants enter data into the app it is stored on the University of Manchester secure ‘Storage Connect’ drive","title":"PDF Page 16 (ITEM.RDI)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Recruitment Contact-P016","links":["item:ITEM.Recruitment Contact"],"properties":{"bounding_box":[0.1381,0.4456,0.9626,0.908],"chunk_index":0,"excerpt":"Screening Proforma E - mails from interested participants to secure nhs.net e - mail address","id":"GROUND-ITEM.Recruitment Contact-P016","page_number":16,"source_type":"item_source_grounding","target_oid":"ITEM.Recruitment Contact"},"subtitle":"GROUND-ITEM.Recruitment Contact-P016","summary":"Screening Proforma E - mails from interested participants to secure nhs.net e - mail address","title":"PDF Page 16 (ITEM.Recruitment Contact)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Recruitment Data Collection-P016","links":["item:ITEM.Recruitment Data Collection"],"properties":{"bounding_box":[0.1381,0.4456,0.9626,0.908],"chunk_index":0,"excerpt":"Screening Proformas E - mails from interested participants to secure nhs.net e - mail address","id":"GROUND-ITEM.Recruitment Data Collection-P016","page_number":16,"source_type":"item_source_grounding","target_oid":"ITEM.Recruitment Data Collection"},"subtitle":"GROUND-ITEM.Recruitment Data Collection-P016","summary":"Screening Proformas E - mails from interested participants to secure nhs.net e - mail address","title":"PDF Page 16 (ITEM.Recruitment Data Collection)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Residency-P011","links":["item:ITEM.Residency"],"properties":{"bounding_box":[0.1694,0.8769,0.2974,0.8865],"chunk_index":0,"excerpt":"Live in the UK","id":"GROUND-ITEM.Residency-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Residency"},"subtitle":"GROUND-ITEM.Residency-P011","summary":"Live in the UK","title":"PDF Page 11 (ITEM.Residency)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.RiskProfile-P012","links":["item:ITEM.RiskProfile"],"properties":{"bounding_box":[0.2452,0.4215,0.4513,0.4405],"chunk_index":0,"excerpt":"moderate or high risk of BC","id":"GROUND-ITEM.RiskProfile-P012","page_number":12,"source_type":"item_source_grounding","target_oid":"ITEM.RiskProfile"},"subtitle":"GROUND-ITEM.RiskProfile-P012","summary":"moderate or high risk of BC","title":"PDF Page 12 (ITEM.RiskProfile)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.STUDYDY-P009","links":["item:ITEM.STUDYDY"],"properties":{"bounding_box":[0.1382,0.1235,0.9167,0.9155],"chunk_index":0,"excerpt":"Completion of online consent","id":"GROUND-ITEM.STUDYDY-P009","page_number":9,"source_type":"item_source_grounding","target_oid":"ITEM.STUDYDY"},"subtitle":"GROUND-ITEM.STUDYDY-P009","summary":"Completion of online consent","title":"PDF Page 9 (ITEM.STUDYDY)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Safety Data Storage-P016","links":["item:ITEM.Safety Data Storage"],"properties":{"bounding_box":[0.1381,0.4456,0.9626,0.908],"chunk_index":0,"excerpt":"Information completed by participants on app, e.g. health logs, entered onto app by participants (see separate document: “App screen","id":"GROUND-ITEM.Safety Data Storage-P016","page_number":16,"source_type":"item_source_grounding","target_oid":"ITEM.Safety Data Storage"},"subtitle":"GROUND-ITEM.Safety Data Storage-P016","summary":"Information completed by participants on app, e.g. health logs, entered onto app by participants (see separate document: “App screen","title":"PDF Page 16 (ITEM.Safety Data Storage)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Sex-P011","links":["item:ITEM.Sex"],"properties":{"bounding_box":[0.1694,0.8414,0.2505,0.851],"chunk_index":0,"excerpt":"Female","id":"GROUND-ITEM.Sex-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Sex"},"subtitle":"GROUND-ITEM.Sex-P011","summary":"Female","title":"PDF Page 11 (ITEM.Sex)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Sex/Gender-P005","links":["item:ITEM.Sex/Gender"],"properties":{"bounding_box":[0.4525,0.3286,0.5096,0.3476],"chunk_index":0,"excerpt":"Breast cancer (BC) is the most frequent female malignancy worldwide, with over two million","id":"GROUND-ITEM.Sex/Gender-P005","page_number":5,"source_type":"item_source_grounding","target_oid":"ITEM.Sex/Gender"},"subtitle":"GROUND-ITEM.Sex/Gender-P005","summary":"Breast cancer (BC) is the most frequent female malignancy worldwide, with over two million","title":"PDF Page 5 (ITEM.Sex/Gender)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Social Media Engagement-P010","links":["item:ITEM.Social Media Engagement"],"properties":{"bounding_box":[0.1394,0.7755,0.8652,0.8212],"chunk_index":0,"excerpt":"A post about the weekly educational topic will be added to the Facebook group once a week.","id":"GROUND-ITEM.Social Media Engagement-P010","page_number":10,"source_type":"item_source_grounding","target_oid":"ITEM.Social Media Engagement"},"subtitle":"GROUND-ITEM.Social Media Engagement-P010","summary":"A post about the weekly educational topic will be added to the Facebook group once a week.","title":"PDF Page 10 (ITEM.Social Media Engagement)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.SocioeconomicStatus-P018","links":["item:ITEM.SocioeconomicStatus"],"properties":{"bounding_box":[0.1397,0.1116,0.865,0.1914],"chunk_index":0,"excerpt":"sociodemographic status (deprivation score: English Indices of Multiple Deprivation [EIMD] derived from full postcodes 21)","id":"GROUND-ITEM.SocioeconomicStatus-P018","page_number":18,"source_type":"item_source_grounding","target_oid":"ITEM.SocioeconomicStatus"},"subtitle":"GROUND-ITEM.SocioeconomicStatus-P018","summary":"sociodemographic status (deprivation score: English Indices of Multiple Deprivation [EIMD] derived from full postcodes 21)","title":"PDF Page 18 (ITEM.SocioeconomicStatus)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Study Completion-P011","links":["item:ITEM.Study Completion"],"properties":{"bounding_box":[0.1392,0.5524,0.8033,0.5644],"chunk_index":0,"excerpt":"The end of the study is defined as when the last participant has completed their interview.","id":"GROUND-ITEM.Study Completion-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Study Completion"},"subtitle":"GROUND-ITEM.Study Completion-P011","summary":"The end of the study is defined as when the last participant has completed their interview.","title":"PDF Page 11 (ITEM.Study Completion)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Washout Requirements-P011","links":["item:ITEM.Washout Requirements"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No explicit washout period requirements defined in the provided text.","id":"GROUND-ITEM.Washout Requirements-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Washout Requirements"},"subtitle":"GROUND-ITEM.Washout Requirements-P011","summary":"No explicit washout period requirements defined in the provided text.","title":"PDF Page 11 (ITEM.Washout Requirements)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Withdrawal of Consent-P014","links":["item:ITEM.Withdrawal of Consent"],"properties":{"bounding_box":[0.1399,0.7063,0.6489,0.7184],"chunk_index":0,"excerpt":"6.9 Participants who withdraw consent (or lose capacity to consent)","id":"GROUND-ITEM.Withdrawal of Consent-P014","page_number":14,"source_type":"item_source_grounding","target_oid":"ITEM.Withdrawal of Consent"},"subtitle":"GROUND-ITEM.Withdrawal of Consent-P014","summary":"6.9 Participants who withdraw consent (or lose capacity to consent)","title":"PDF Page 14 (ITEM.Withdrawal of Consent)","type":"provenance"},{"backlinks":[],"id":"visit:SE.App Usage/Engagement","links":["form:FORM.AE","form:FORM.BS","form:FORM.CM","form:FORM.LB","form:FORM.PK","form:FORM.PR","form:FORM.VS"],"properties":{"form_oids":["FORM.AE","FORM.BS","FORM.CM","FORM.LB","FORM.PK","FORM.PR","FORM.VS"],"name":"App Usage/Engagement","oid":"SE.App Usage/Engagement","repeating":false,"type":"Scheduled"},"subtitle":"SE.App Usage/Engagement","summary":"Scheduled visit (Single) with 7 linked forms.","title":"App Usage/Engagement","type":"visit"},{"backlinks":[],"id":"visit:SE.End of Study Interview","links":["form:FORM.AE","form:FORM.BS","form:FORM.CM","form:FORM.DS","form:FORM.EG","form:FORM.LB","form:FORM.PE","form:FORM.PK","form:FORM.PR","form:FORM.VS"],"properties":{"form_oids":["FORM.AE","FORM.BS","FORM.CM","FORM.DS","FORM.EG","FORM.LB","FORM.PE","FORM.PK","FORM.PR","FORM.VS"],"name":"End of Study Interview","oid":"SE.End of Study Interview","repeating":false,"type":"Scheduled"},"subtitle":"SE.End of Study Interview","summary":"Scheduled visit (Single) with 10 linked forms.","title":"End of Study Interview","type":"visit"},{"backlinks":[],"id":"visit:SE.Screening Visit","links":["form:FORM.AE","form:FORM.CM","form:FORM.DEMO","form:FORM.EG","form:FORM.IC","form:FORM.IE","form:FORM.LB","form:FORM.MH","form:FORM.PE","form:FORM.VS"],"properties":{"form_oids":["FORM.AE","FORM.CM","FORM.DEMO","FORM.EG","FORM.IC","FORM.IE","FORM.LB","FORM.MH","FORM.PE","FORM.VS"],"name":"Screening Visit","oid":"SE.Screening Visit","repeating":false,"type":"Scheduled"},"subtitle":"SE.Screening Visit","summary":"Scheduled visit (Single) with 10 linked forms.","title":"Screening Visit","type":"visit"}],"read_only":true,"schema_version":"1.0.0","seal":{"algorithm":"SHA-256","canonical_sha256":"ddff61a9f051e632e6f6ef4380b4c304f0f26a7d332ce17aa49de9345cb757cd","zero_egress":true},"study":{"design_id":"NCT05460650_v2","export_locked":true,"exported_at":"2026-12-22T18:03:51Z","exported_by":"corpus.designer@cro.com","lock_status":"LOCKED_FOR_INSPECTION","protocol_id":"e87816cb09fc41f416c4fd5e559616a1464177181e49dead3586df53802568b0","signatures":[{"persona":"Biostatistician","timestamp":"2026-12-22 18:03:50 UTC","user_email":"corpus.biostat@cro.com","user_id":"bench_stat_01"},{"persona":"Clinical Data Manager","timestamp":"2026-12-22 18:03:50 UTC","user_email":"corpus.cdm@cro.com","user_id":"bench_cdm_01"},{"persona":"Sponsor Reviewer","timestamp":"2026-12-22 18:03:50 UTC","user_email":"corpus.sponsor@cro.com","user_id":"bench_spon_01"},{"persona":"Study Designer","timestamp":"2026-12-22 18:03:50 UTC","user_email":"corpus.designer@cro.com","user_id":"bench_sd_01"}],"study_description":"Compiled GFlow study design for NCT05460650 Benchmark.","study_name":"NCT05460650 Benchmark"},"vendor":"VonCasper Solutions"}</script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const dataEl = document.getElementById("offidia-data");
+      let dossier = null;
+      try {
+        dossier = JSON.parse(dataEl.textContent || "{}");
+      } catch (err) {
+        document.getElementById("view-root").textContent = "Failed to parse embedded Offidia JSON payload: " + String(err);
+        return;
+      }
+
+      const pageById = new Map();
+      (dossier.pages || []).forEach(function (p) {
+        pageById.set(p.id, p);
+      });
+
+      const state = {
+        activeView: "overview",
+        soaMode: "table",
+        searchQuery: "",
+        pagesExpanded: false,
+        expandedGroups: {},
+        sealCheckStatus: null,
+        sealCheckMessage: ""
+      };
+
+      function el(tag, attrs, text) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            if (k === "className") {
+              node.className = attrs[k];
+            } else if (k === "onclick") {
+              node.addEventListener("click", attrs[k]);
+            } else {
+              node.setAttribute(k, String(attrs[k]));
+            }
+          });
+        }
+        if (text !== undefined && text !== null) {
+          node.textContent = String(text);
+        }
+        return node;
+      }
+
+      function clearNode(node) {
+        while (node.firstChild) {
+          node.removeChild(node.firstChild);
+        }
+      }
+
+      function canonicalStringify(value) {
+        if (value === null || typeof value !== "object") {
+          return JSON.stringify(value);
+        }
+        if (Array.isArray(value)) {
+          return "[" + value.map(canonicalStringify).join(",") + "]";
+        }
+        const keys = Object.keys(value).sort();
+        return "{" + keys.map(function (k) {
+          return JSON.stringify(k) + ":" + canonicalStringify(value[k]);
+        }).join(",") + "}";
+      }
+
+      function navigate(viewId) {
+        state.activeView = viewId;
+        renderSidebar();
+        renderView();
+      }
+
+      function makeLinkChip(pageId) {
+        const target = pageById.get(pageId);
+        const label = target ? (target.title + " (" + target.type + ")") : pageId;
+        return el("button", {
+          type: "button",
+          className: "link-chip",
+          onclick: function () { navigate("page:" + pageId); }
+        }, label);
+      }
+
+      function renderHeader() {
+        const study = dossier.study || {};
+        document.getElementById("topbar-title").textContent = study.study_name || study.design_id || "Sovereign Study Dossier";
+        document.getElementById("topbar-sub").textContent =
+          "Design: " + (study.design_id || "N/A") +
+          " | Protocol: " + (study.protocol_id || "N/A") +
+          " | Exported: " + (study.exported_at || "N/A");
+
+        const badge = document.getElementById("lock-badge");
+        badge.textContent = study.export_locked ? "LOCKED FOR INSPECTION" : "DRAFT IN REVIEW";
+        badge.className = "pill " + (study.export_locked ? "ok" : "warn");
+      }
+
+      function renderSidebar() {
+        const navRoot = document.getElementById("sidebar-nav");
+        clearNode(navRoot);
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const metrics = dossier.metrics || {};
+
+        const bundledArtifacts = Array.isArray(dossier.bundled_artifacts) ? dossier.bundled_artifacts : [];
+
+        const coreViews = [
+          { id: "overview", label: "Overview & KPIs", count: null },
+          { id: "soa", label: "Schedule of Activities", count: metrics.visit_count || 0 },
+          { id: "forms", label: "eCRF Forms", count: metrics.form_count || 0 },
+          { id: "assessments", label: "Assessments & Items", count: metrics.assessment_count || 0 },
+          { id: "checks", label: "Edit Checks & Derivations", count: metrics.edit_check_count || 0 },
+          { id: "provenance", label: "21 CFR Part 11 Provenance", count: metrics.provenance_count || 0 },
+          { id: "judge", label: "Judge Critiques & Overrides", count: metrics.judge_critique_count || 0 },
+          { id: "seal", label: "Cryptographic Seal", count: null }
+        ];
+        if (bundledArtifacts.length > 0) {
+          coreViews.splice(coreViews.length - 1, 0, {
+            id: "artifacts",
+            label: "Bundled Package Documents",
+            count: bundledArtifacts.length
+          });
+        }
+
+        navRoot.appendChild(el("div", { className: "nav-section-label" }, "Workspace Views"));
+        const coreList = el("div", { className: "nav-list" });
+        coreViews.forEach(function (item) {
+          const btn = el("button", {
+            type: "button",
+            className: "nav-btn" + (state.activeView === item.id ? " active" : ""),
+            onclick: function () { navigate(item.id); }
+          });
+          btn.appendChild(el("span", null, item.label));
+          if (item.count !== null) {
+            btn.appendChild(el("span", { className: "pill" }, item.count));
+          }
+          coreList.appendChild(btn);
+        });
+        navRoot.appendChild(coreList);
+
+        const pages = (dossier.pages || []).filter(function (p) {
+          if (p.type === "overview") return false;
+          if (!q) return true;
+          const hay = (p.title + " " + (p.subtitle || "") + " " + (p.summary || "") + " " + p.id).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        const isSearching = q.length > 0;
+        const sectionOpen = isSearching || state.pagesExpanded;
+
+        const sectionToggle = el("button", {
+          type: "button",
+          className: "accordion-toggle",
+          "aria-expanded": sectionOpen ? "true" : "false",
+          onclick: function () {
+            state.pagesExpanded = !state.pagesExpanded;
+            renderSidebar();
+          }
+        });
+        sectionToggle.appendChild(el("span", null, "Linked Study Pages (" + pages.length + ")"));
+        sectionToggle.appendChild(el("span", null, sectionOpen ? "▾" : "▸"));
+        navRoot.appendChild(sectionToggle);
+
+        if (sectionOpen) {
+          const groupMeta = [
+            { type: "visit", label: "Visits" },
+            { type: "form", label: "eCRF Forms" },
+            { type: "assessment", label: "Assessments" },
+            { type: "edit_check", label: "Edit Checks" },
+            { type: "provenance", label: "Provenance" },
+            { type: "judge_critique", label: "Judge Critiques" }
+          ];
+          const grouped = new Map();
+          pages.forEach(function (p) {
+            const t = p.type || "other";
+            if (!grouped.has(t)) grouped.set(t, []);
+            grouped.get(t).push(p);
+          });
+
+          const pageList = el("div", { className: "nav-list" });
+          groupMeta.forEach(function (gm) {
+            const items = grouped.get(gm.type) || [];
+            if (!items.length) return;
+            const groupOpen = isSearching || Boolean(state.expandedGroups[gm.type]);
+            const subToggle = el("button", {
+              type: "button",
+              className: "sub-accordion-toggle",
+              "aria-expanded": groupOpen ? "true" : "false",
+              onclick: function () {
+                state.expandedGroups[gm.type] = !state.expandedGroups[gm.type];
+                renderSidebar();
+              }
+            });
+            subToggle.appendChild(el("span", null, (groupOpen ? "▾ " : "▸ ") + gm.label));
+            subToggle.appendChild(el("span", { className: "pill" }, items.length));
+            pageList.appendChild(subToggle);
+
+            if (groupOpen) {
+              const subBody = el("div", { className: "sub-accordion-body" });
+              items.forEach(function (p) {
+                const viewKey = "page:" + p.id;
+                const btn = el("button", {
+                  type: "button",
+                  className: "nav-btn" + (state.activeView === viewKey ? " active" : ""),
+                  onclick: function () { navigate(viewKey); }
+                });
+                btn.appendChild(el("span", null, p.title));
+                subBody.appendChild(btn);
+              });
+              pageList.appendChild(subBody);
+            }
+          });
+          navRoot.appendChild(pageList);
+        }
+      }
+
+      function renderOverview(root) {
+        const m = dossier.metrics || {};
+        const study = dossier.study || {};
+        const seal = dossier.seal || {};
+
+        const kpiGrid = el("div", { className: "kpi-grid" });
+        [
+          ["Visits", m.visit_count || 0],
+          ["eCRF Forms", m.form_count || 0],
+          ["Assessments", m.assessment_count || 0],
+          ["Edit Checks", m.edit_check_count || 0],
+          ["Provenance", m.provenance_count || 0],
+          ["Judge / Overrides", m.judge_critique_count || 0]
+        ].forEach(function (pair) {
+          const card = el("div", { className: "card" });
+          card.appendChild(el("div", { className: "kpi-label" }, pair[0]));
+          card.appendChild(el("div", { className: "kpi-value" }, pair[1]));
+          kpiGrid.appendChild(card);
+        });
+        root.appendChild(kpiGrid);
+
+        const summaryCard = el("div", { className: "card" });
+        summaryCard.appendChild(el("h2", { className: "section-title" }, "Study Governance & Zero-Egress Seal"));
+        summaryCard.appendChild(el("p", { className: "muted" }, study.study_description || "Compiled sovereign study dossier."));
+        const metaTable = el("table");
+        const tbody = el("tbody");
+        [
+          ["Design ID", study.design_id || ""],
+          ["Protocol ID", study.protocol_id || ""],
+          ["Lock Status", study.lock_status || "DRAFT_IN_REVIEW"],
+          ["Exported By", study.exported_by || "system"],
+          ["Exported At", study.exported_at || ""],
+          ["Canonical SHA-256", seal.canonical_sha256 || ""],
+          ["Zero-Egress Air-Gap", seal.zero_egress ? "Verified (default-src 'none')" : "Unknown"]
+        ].forEach(function (row) {
+          const tr = el("tr");
+          tr.appendChild(el("th", null, row[0]));
+          tr.appendChild(el("td", { className: row[0].indexOf("SHA") !== -1 ? "mono" : "" }, row[1]));
+          tbody.appendChild(tr);
+        });
+        metaTable.appendChild(tbody);
+        summaryCard.appendChild(metaTable);
+        root.appendChild(summaryCard);
+      }
+
+      function renderSoA(root) {
+        const dbs = dossier.databases || {};
+        const visits = dbs.soa_visits || [];
+        const forms = dbs.ecrf_forms || [];
+
+        const card = el("div", { className: "card" });
+        card.appendChild(el("h2", { className: "section-title" }, "Schedule of Activities (SoA)"));
+
+        const toggle = el("div", { className: "soa-toggle" });
+        toggle.appendChild(el("button", {
+          type: "button",
+          className: "btn" + (state.soaMode === "table" ? " primary" : ""),
+          onclick: function () { state.soaMode = "table"; renderView(); }
+        }, "Table View"));
+        toggle.appendChild(el("button", {
+          type: "button",
+          className: "btn" + (state.soaMode === "timeline" ? " primary" : ""),
+          onclick: function () { state.soaMode = "timeline"; renderView(); }
+        }, "Timeline View"));
+        card.appendChild(toggle);
+
+        if (state.soaMode === "table") {
+          const wrap = el("div", { className: "table-wrap" });
+          const tbl = el("table");
+          const thead = el("thead");
+          const htr = el("tr");
+          htr.appendChild(el("th", null, "eCRF Form / Domain"));
+          visits.forEach(function (v) {
+            const th = el("th");
+            th.appendChild(makeLinkChip("visit:" + v.oid));
+            htr.appendChild(th);
+          });
+          thead.appendChild(htr);
+          tbl.appendChild(thead);
+
+          const tbody = el("tbody");
+          forms.forEach(function (f) {
+            const tr = el("tr");
+            const tdName = el("td");
+            tdName.appendChild(makeLinkChip("form:" + f.oid));
+            tr.appendChild(tdName);
+            visits.forEach(function (v) {
+              const linked = (v.form_oids || []).indexOf(f.oid) !== -1;
+              tr.appendChild(el("td", null, linked ? "X" : "-"));
+            });
+            tbody.appendChild(tr);
+          });
+          tbl.appendChild(tbody);
+          wrap.appendChild(tbl);
+          card.appendChild(wrap);
+        } else {
+          const count = Math.max(visits.length, 1);
+          visits.forEach(function (v, idx) {
+            const row = el("div", { className: "timeline-row" });
+            const labelCol = el("div");
+            labelCol.appendChild(makeLinkChip("visit:" + v.oid));
+            labelCol.appendChild(el("div", { className: "muted" }, (v.window || v.type || "Scheduled") + (v.repeating ? " (Repeating)" : "")));
+            row.appendChild(labelCol);
+
+            const track = el("div", { className: "timeline-track" });
+            const leftPct = Math.round((idx / count) * 85);
+            const widthPct = Math.max(15, Math.round(85 / count));
+            const bar = el("div", { className: "timeline-bar" }, (v.form_oids || []).length + " forms");
+            bar.style.left = leftPct + "%";
+            bar.style.width = widthPct + "%";
+            track.appendChild(bar);
+            row.appendChild(track);
+            card.appendChild(row);
+          });
+        }
+        root.appendChild(card);
+      }
+
+      function renderSimpleTable(root, title, columns, rows, linkPrefix, idField) {
+        const card = el("div", { className: "card" });
+        card.appendChild(el("h2", { className: "section-title" }, title));
+        if (!rows.length) {
+          card.appendChild(el("p", { className: "muted" }, "No records in this section."));
+          root.appendChild(card);
+          return;
+        }
+        const wrap = el("div", { className: "table-wrap" });
+        const tbl = el("table");
+        const thead = el("thead");
+        const htr = el("tr");
+        columns.forEach(function (c) { htr.appendChild(el("th", null, c.label)); });
+        thead.appendChild(htr);
+        tbl.appendChild(thead);
+
+        const tbody = el("tbody");
+        rows.forEach(function (r) {
+          const tr = el("tr");
+          columns.forEach(function (c, idx) {
+            const td = el("td", { className: c.mono ? "mono" : "" });
+            const val = r[c.key];
+            if (idx === 0 && linkPrefix && r[idField]) {
+              td.appendChild(makeLinkChip(linkPrefix + r[idField]));
+            } else if (Array.isArray(val)) {
+              td.textContent = val.join(", ");
+            } else {
+              td.textContent = val !== undefined && val !== null ? String(val) : "";
+            }
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        tbl.appendChild(tbody);
+        wrap.appendChild(tbl);
+        card.appendChild(wrap);
+        root.appendChild(card);
+      }
+
+      function renderPageDetail(root, pageId) {
+        const page = pageById.get(pageId);
+        if (!page) {
+          root.appendChild(el("div", { className: "card" }, "Page not found: " + pageId));
+          return;
+        }
+        const card = el("div", { className: "card" });
+        card.appendChild(el("span", { className: "pill brand" }, page.type));
+        card.appendChild(el("h2", { className: "section-title" }, page.title));
+        if (page.summary) {
+          card.appendChild(el("p", { className: "muted" }, page.summary));
+        }
+
+        const props = page.properties || {};
+        const propKeys = Object.keys(props);
+        if (propKeys.length) {
+          const tbl = el("table");
+          const tbody = el("tbody");
+          propKeys.forEach(function (k) {
+            const tr = el("tr");
+            tr.appendChild(el("th", null, k));
+            const v = props[k];
+            tr.appendChild(el("td", null, typeof v === "object" ? JSON.stringify(v) : String(v)));
+            tbody.appendChild(tr);
+          });
+          tbl.appendChild(tbody);
+          card.appendChild(tbl);
+        }
+        root.appendChild(card);
+
+        const linksCard = el("div", { className: "card" });
+        linksCard.appendChild(el("h3", { className: "section-title" }, "Forward Links (" + (page.links || []).length + ")"));
+        if ((page.links || []).length) {
+          page.links.forEach(function (targetId) { linksCard.appendChild(makeLinkChip(targetId)); });
+        } else {
+          linksCard.appendChild(el("p", { className: "muted" }, "No outgoing links."));
+        }
+
+        linksCard.appendChild(el("h3", { className: "section-title" }, "Backlinks (" + (page.backlinks || []).length + ")"));
+        if ((page.backlinks || []).length) {
+          page.backlinks.forEach(function (srcId) { linksCard.appendChild(makeLinkChip(srcId)); });
+        } else {
+          linksCard.appendChild(el("p", { className: "muted" }, "No incoming backlinks."));
+        }
+        root.appendChild(linksCard);
+      }
+
+      function formatBytes(n) {
+        if (!n || n <= 0) return "-";
+        if (n < 1024) return n + " B";
+        if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+        return (n / 1048576).toFixed(2) + " MB";
+      }
+
+      function renderBundledArtifacts(root) {
+        const artifacts = Array.isArray(dossier.bundled_artifacts) ? dossier.bundled_artifacts : [];
+        const card = el("div", { className: "card" });
+        card.appendChild(el("h2", { className: "section-title" }, "Bundled Compliance Package Documents (" + artifacts.length + ")"));
+        card.appendChild(el("p", { className: "muted" }, "Offline relative links to companion regulatory PDFs, EDC build workbooks, and the SHA-256 manifest extracted alongside this dossier in the same folder."));
+        const wrap = el("div", { className: "table-wrap" });
+        const tbl = el("table");
+        const thead = el("thead");
+        const htr = el("tr");
+        ["Document", "Category", "File", "Size", "SHA-256"].forEach(function (h) {
+          htr.appendChild(el("th", null, h));
+        });
+        thead.appendChild(htr);
+        tbl.appendChild(thead);
+
+        const tbody = el("tbody");
+        artifacts.forEach(function (art) {
+          const tr = el("tr");
+          const tdDoc = el("td");
+          if (art.filename && /^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(art.filename) && art.filename.indexOf("..") === -1) {
+            tdDoc.appendChild(el("a", {
+              className: "artifact-link",
+              href: "./" + art.filename,
+              target: "_blank",
+              rel: "noopener"
+            }, art.label || art.filename));
+          } else {
+            tdDoc.textContent = art.label || art.filename || "";
+          }
+          tr.appendChild(tdDoc);
+          tr.appendChild(el("td", null, art.category || "Package Artifact"));
+          tr.appendChild(el("td", { className: "mono" }, art.filename || ""));
+          tr.appendChild(el("td", null, formatBytes(art.size_bytes)));
+          tr.appendChild(el("td", { className: "mono" }, art.sha256 || "See manifest.json"));
+          tbody.appendChild(tr);
+        });
+        tbl.appendChild(tbody);
+        wrap.appendChild(tbl);
+        card.appendChild(wrap);
+        root.appendChild(card);
+      }
+
+      function renderSealAndNotes(root) {
+        const seal = dossier.seal || {};
+        const sealCard = el("div", { className: "card" });
+        sealCard.appendChild(el("h2", { className: "section-title" }, "Cryptographic SHA-256 Seal Verification"));
+        sealCard.appendChild(el("p", { className: "mono" }, "Expected SHA-256: " + (seal.canonical_sha256 || "N/A")));
+        sealCard.appendChild(el("button", {
+          type: "button",
+          className: "btn primary",
+          onclick: verifySealOffline
+        }, "Verify SHA-256 Seal Offline"));
+
+        if (state.sealCheckStatus) {
+          sealCard.appendChild(el("div", {
+            className: "status-banner " + state.sealCheckStatus
+          }, state.sealCheckMessage));
+        }
+        root.appendChild(sealCard);
+      }
+
+      async function verifySealOffline() {
+        const expected = (dossier.seal || {}).canonical_sha256 || "";
+        if (!window.crypto || !window.crypto.subtle) {
+          state.sealCheckStatus = "warn";
+          state.sealCheckMessage = "WebCrypto subtle.digest is unavailable in this insecure file:// browser context; verify externally using sha256 over canonical JSON without 'seal'.";
+          renderView();
+          return;
+        }
+        try {
+          const clone = JSON.parse(JSON.stringify(dossier));
+          delete clone.seal;
+          const canonical = canonicalStringify(clone);
+          const bytes = new TextEncoder().encode(canonical);
+          const digestBuf = await window.crypto.subtle.digest("SHA-256", bytes);
+          const hex = Array.from(new Uint8Array(digestBuf)).map(function (b) {
+            return b.toString(16).padStart(2, "0");
+          }).join("");
+          if (hex === expected) {
+            state.sealCheckStatus = "ok";
+            state.sealCheckMessage = "SEAL VERIFIED: Computed SHA-256 matches canonical export seal (" + hex + ").";
+          } else {
+            state.sealCheckStatus = "err";
+            state.sealCheckMessage = "SEAL MISMATCH (tampered dossier): computed " + hex;
+          }
+        } catch (err) {
+          state.sealCheckStatus = "err";
+          state.sealCheckMessage = "Verification error: " + String(err);
+        }
+        renderView();
+      }
+
+      function renderView() {
+        const root = document.getElementById("view-root");
+        clearNode(root);
+        const dbs = dossier.databases || {};
+
+        if (state.activeView === "overview") {
+          renderOverview(root);
+        } else if (state.activeView === "soa") {
+          renderSoA(root);
+        } else if (state.activeView === "forms") {
+          renderSimpleTable(root, "eCRF Forms", [
+            { key: "oid", label: "Form OID" },
+            { key: "name", label: "Form Name" },
+            { key: "domain", label: "SDTM Domain" },
+            { key: "item_count", label: "Items" }
+          ], dbs.ecrf_forms || [], "form:", "oid");
+        } else if (state.activeView === "assessments") {
+          renderSimpleTable(root, "Assessments & eCRF Items", [
+            { key: "oid", label: "Item OID" },
+            { key: "name", label: "Assessment Label" },
+            { key: "data_type", label: "Data Type" },
+            { key: "unit", label: "Unit" },
+            { key: "form_oid", label: "Form OID" }
+          ], dbs.assessments || [], "item:", "oid");
+        } else if (state.activeView === "checks") {
+          renderSimpleTable(root, "Edit Checks & Clinical Derivations", [
+            { key: "oid", label: "Check OID" },
+            { key: "name", label: "Name" },
+            { key: "severity", label: "Severity" },
+            { key: "expression", label: "Formal Expression", mono: true },
+            { key: "query_message", label: "Query Message" }
+          ], dbs.edit_checks || [], "check:", "oid");
+        } else if (state.activeView === "provenance") {
+          renderSimpleTable(root, "21 CFR Part 11 PDF Provenance Citations", [
+            { key: "id", label: "Citation ID" },
+            { key: "page_number", label: "PDF Page" },
+            { key: "target_oid", label: "Linked Entity" },
+            { key: "excerpt", label: "Verbatim Protocol Excerpt" }
+          ], dbs.provenance_citations || [], "prov:", "id");
+        } else if (state.activeView === "judge") {
+          renderSimpleTable(root, "Consensus Gate Judge Critiques & AI Overrides", [
+            { key: "id", label: "Record ID" },
+            { key: "source", label: "Source" },
+            { key: "severity", label: "Severity / SLA" },
+            { key: "domain", label: "Domain / Node" },
+            { key: "summary", label: "Summary / Rationale" }
+          ], dbs.judge_critiques || [], "judge:", "id");
+        } else if (state.activeView === "artifacts") {
+          renderBundledArtifacts(root);
+        } else if (state.activeView === "seal") {
+          renderSealAndNotes(root);
+        } else if (state.activeView.indexOf("page:") === 0) {
+          renderPageDetail(root, state.activeView.slice(5));
+        } else {
+          renderOverview(root);
+        }
+      }
+
+      document.getElementById("search-input").addEventListener("input", function (e) {
+        state.searchQuery = e.target.value || "";
+        renderSidebar();
+      });
+
+      document.getElementById("theme-toggle").addEventListener("click", function () {
+        const htmlEl = document.documentElement;
+        const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", next);
+        this.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+      });
+
+      renderHeader();
+      renderSidebar();
+      renderView();
+    })();
+  </script>
+</body>
+</html>

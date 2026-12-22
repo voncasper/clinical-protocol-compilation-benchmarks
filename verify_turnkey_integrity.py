@@ -27,17 +27,27 @@ import zipfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-REQUIRED_9_ARTIFACTS: Tuple[str, ...] = (
+CORE_5_BACKEND_ARTIFACTS: Tuple[str, ...] = (
     "exports/rave_als.xlsx",
     "exports/veeva_cdms.xml",
     "exports/cdisc_odm_v1.3.2.xml",
     "exports/transcelerate_usdm_v3.0.json",
     "metadata/provenance_matrix_21cfr11.xlsx",
+)
+
+EXTENDED_V2_ARTIFACTS: Tuple[str, ...] = (
+    "exports/define_v2_1.xml",
+    "_Dossier.html",
+)
+
+DUAL_CANVAS_VISUAL_ARTIFACTS: Tuple[str, ...] = (
     "visuals/canvas_standard.svg",
     "visuals/canvas_standard.pdf",
     "visuals/canvas_mindmap.svg",
     "visuals/canvas_mindmap.pdf",
 )
+
+REQUIRED_9_ARTIFACTS: Tuple[str, ...] = CORE_5_BACKEND_ARTIFACTS + DUAL_CANVAS_VISUAL_ARTIFACTS
 
 REQUIRED_11_STUDY_FILES: Tuple[str, ...] = REQUIRED_9_ARTIFACTS + (
     "metadata/compilation_manifest.json",
@@ -1178,6 +1188,37 @@ def _check_usdm_json(json_path: Path, nct_id: str, errors: List[str]) -> None:
         )
 
 
+def _check_define_xml(xml_path: Path, nct_id: str, errors: List[str]) -> None:
+    try:
+        root = ET.fromstring(xml_path.read_bytes())
+    except Exception as exc:
+        errors.append(f"[{nct_id}] Invalid Define-XML in '{xml_path.name}': {exc}")
+        return
+    if local_name(root.tag) != "ODM":
+        errors.append(f"[{nct_id}] '{xml_path.name}' root tag must be 'ODM', got '{local_name(root.tag)}'.")
+    found_tags = {local_name(el.tag) for el in root.iter()}
+    for req_tag in ("MetaDataVersion", "ItemGroupDef", "ItemDef"):
+        if req_tag not in found_tags:
+            errors.append(f"[{nct_id}] '{xml_path.name}' missing required Define-XML element '<{req_tag}>'.")
+
+
+def _check_offidia_dossier_html(html_path: Path, nct_id: str, errors: List[str]) -> None:
+    try:
+        raw = html_path.read_bytes()
+    except Exception as exc:
+        errors.append(f"[{nct_id}] Could not read '{html_path.name}': {exc}")
+        return
+    if len(raw) < 1024:
+        errors.append(f"[{nct_id}] '{html_path.name}' is unexpectedly small ({len(raw)} bytes < 1024).")
+        return
+    head = raw[:512].decode("utf-8", errors="ignore").lower()
+    tail = raw[-512:].decode("utf-8", errors="ignore").lower()
+    if "<html" not in head:
+        errors.append(f"[{nct_id}] '{html_path.name}' missing '<html' opening tag.")
+    if "</html>" not in tail:
+        errors.append(f"[{nct_id}] '{html_path.name}' missing '</html>' closing tag.")
+
+
 def _check_dual_canvas_visuals(study_dir: Path, nct_id: str, errors: List[str]) -> None:
     std_svg = study_dir / "visuals" / "canvas_standard.svg"
     mm_svg = study_dir / "visuals" / "canvas_mindmap.svg"
@@ -1209,7 +1250,12 @@ def _check_dual_canvas_visuals(study_dir: Path, nct_id: str, errors: List[str]) 
             errors.append(f"[{nct_id}] '{pdf_p.name}' missing '%PDF-' magic header.")
 
 
-def _check_zero_ip_sanitization(repo_dir: Path, expected_study_ids: Set[str], errors: List[str]) -> None:
+def _check_zero_ip_sanitization(
+    repo_dir: Path,
+    expected_study_ids: Set[str],
+    errors: List[str],
+    expected_files_by_study: Optional[Dict[str, Set[str]]] = None,
+) -> None:
     text_suffixes = {".md", ".json", ".xml", ".svg", ".txt", ".csv", ".yaml", ".yml", ".html"}
     for path in sorted(repo_dir.rglob("*")):
         rel_parts = path.relative_to(repo_dir).parts
@@ -1240,7 +1286,12 @@ def _check_zero_ip_sanitization(repo_dir: Path, expected_study_ids: Set[str], er
             if study_id not in expected_study_ids:
                 errors.append(f"[ZERO-IP VIOLATION] Unindexed study directory file: '{rel_str}'.")
                 continue
-            if study_rel not in REQUIRED_11_STUDY_FILES:
+            allowed_for_study = (
+                expected_files_by_study.get(study_id)
+                if expected_files_by_study is not None
+                else set(REQUIRED_11_STUDY_FILES)
+            )
+            if not allowed_for_study or study_rel not in allowed_for_study:
                 errors.append(f"[ZERO-IP VIOLATION] Unexpected file inside study folder: '{rel_str}'.")
                 continue
 
@@ -1282,6 +1333,7 @@ def verify_repository(
         return False, errors
 
     expected_study_ids: Set[str] = set()
+    expected_files_by_study: Dict[str, Set[str]] = {}
     for st in studies:
         nct_id = str(st.get("nct_id") or "")
         expected_study_ids.add(nct_id)
@@ -1290,13 +1342,33 @@ def verify_repository(
             errors.append(f"[{nct_id}] Missing study directory: {study_dir}")
             continue
 
-        # 1a. Verify 11 study files in root benchmark_manifest.json
+        has_visuals = bool(st.get("has_dual_canvas_visuals", True))
+        raw_indexed = st.get("indexed_artifacts")
+        if isinstance(raw_indexed, list) and len(raw_indexed) > 0:
+            expected_artifacts: List[str] = [str(x) for x in raw_indexed]
+        else:
+            expected_artifacts = list(REQUIRED_9_ARTIFACTS)
+
+        expected_artifacts_set = set(expected_artifacts)
+        for core_rel in CORE_5_BACKEND_ARTIFACTS:
+            if core_rel not in expected_artifacts_set:
+                errors.append(f"[{nct_id}] Missing mandatory core artifact '{core_rel}' in manifest.")
+        if has_visuals:
+            for vis_rel in DUAL_CANVAS_VISUAL_ARTIFACTS:
+                if vis_rel not in expected_artifacts_set:
+                    errors.append(f"[{nct_id}] Missing Dual-Canvas visual '{vis_rel}' for featured study.")
+
+        expected_study_files = set(expected_artifacts) | {"metadata/compilation_manifest.json", "README.md"}
+        expected_files_by_study[nct_id] = expected_study_files
+
+        # 1a. Verify indexed study files in root benchmark_manifest.json
         st_files: Dict[str, Any] = st.get("files", {})
-        if set(st_files.keys()) != set(REQUIRED_11_STUDY_FILES):
+        if set(st_files.keys()) != expected_study_files:
             errors.append(
-                f"[{nct_id}] benchmark_manifest.json must index exact 11 study files, got {sorted(st_files.keys())}."
+                f"[{nct_id}] benchmark_manifest.json must index exact {len(expected_study_files)} study files, "
+                f"got {sorted(st_files.keys())}."
             )
-        for rel_f in REQUIRED_11_STUDY_FILES:
+        for rel_f in sorted(expected_study_files):
             fpath = study_dir / rel_f
             if not fpath.is_file() or fpath.stat().st_size == 0:
                 errors.append(f"[{nct_id}] Missing or empty study file: '{rel_f}'.")
@@ -1309,7 +1381,7 @@ def verify_repository(
                     f"expected {expected_sha}, got {actual_sha}."
                 )
 
-        # 1b. Verify 9 sibling artifacts & non-zero EditCheck telemetry in studies/<NCT_ID>/metadata/compilation_manifest.json
+        # 1b. Verify sibling artifacts & non-zero EditCheck telemetry in studies/<NCT_ID>/metadata/compilation_manifest.json
         st_ec_count = int((st.get("telemetry") or {}).get("edit_check_count") or 0)
         if st_ec_count <= 0:
             errors.append(
@@ -1327,12 +1399,12 @@ def verify_repository(
                 cm_artifacts: Dict[str, Any] = cm.get("artifacts", {})
                 if "metadata/compilation_manifest.json" in cm_artifacts:
                     errors.append(f"[{nct_id}] Circular self-hash forbidden in compilation_manifest.json.")
-                if set(cm_artifacts.keys()) != set(REQUIRED_9_ARTIFACTS):
+                if set(cm_artifacts.keys()) != expected_artifacts_set:
                     errors.append(
-                        f"[{nct_id}] compilation_manifest.json must index exact 9 sibling artifacts, "
-                        f"got {sorted(cm_artifacts.keys())}."
+                        f"[{nct_id}] compilation_manifest.json must index exact {len(expected_artifacts_set)} "
+                        f"sibling artifacts, got {sorted(cm_artifacts.keys())}."
                     )
-                for rel_a in REQUIRED_9_ARTIFACTS:
+                for rel_a in expected_artifacts:
                     apath = study_dir / rel_a
                     if apath.is_file():
                         exp_a_sha = (cm_artifacts.get(rel_a) or {}).get("sha256")
@@ -1345,7 +1417,7 @@ def verify_repository(
             except Exception as exc:
                 errors.append(f"[{nct_id}] Malformed compilation_manifest.json: {exc}")
 
-        # 2. Structural checks across XML, JSON, OpenXML XLSX, and Dual-Canvas SVG/PDF
+        # 2. Structural checks across XML, JSON, Define-XML, Offidia HTML, OpenXML XLSX, and Dual-Canvas SVG/PDF
         odm_xml = study_dir / "exports" / "cdisc_odm_v1.3.2.xml"
         if odm_xml.is_file():
             _check_cdisc_odm_xml(odm_xml, nct_id, errors)
@@ -1357,6 +1429,16 @@ def verify_repository(
         usdm_json = study_dir / "exports" / "transcelerate_usdm_v3.0.json"
         if usdm_json.is_file():
             _check_usdm_json(usdm_json, nct_id, errors)
+
+        if "exports/define_v2_1.xml" in expected_artifacts_set:
+            define_xml = study_dir / "exports" / "define_v2_1.xml"
+            if define_xml.is_file():
+                _check_define_xml(define_xml, nct_id, errors)
+
+        if "_Dossier.html" in expected_artifacts_set:
+            dossier_html = study_dir / "_Dossier.html"
+            if dossier_html.is_file():
+                _check_offidia_dossier_html(dossier_html, nct_id, errors)
 
         rave_xlsx = study_dir / "exports" / "rave_als.xlsx"
         if rave_xlsx.is_file():
@@ -1383,10 +1465,11 @@ def verify_repository(
                 required_non_empty_sheets=("EditCheck_Provenance",),
             )
 
-        _check_dual_canvas_visuals(study_dir, nct_id, errors)
+        if has_visuals:
+            _check_dual_canvas_visuals(study_dir, nct_id, errors)
 
     # 3. Zero-IP repository-wide scan
-    _check_zero_ip_sanitization(repo_dir, expected_study_ids, errors)
+    _check_zero_ip_sanitization(repo_dir, expected_study_ids, errors, expected_files_by_study=expected_files_by_study)
 
     return len(errors) == 0, errors
 
@@ -1453,9 +1536,11 @@ def main(argv: List[str] | None = None) -> int:
     if passed:
         bm = json.loads((Path(args.repo_dir).resolve() / "benchmark_manifest.json").read_text("utf-8"))
         n_studies = len(bm.get("studies", []))
+        n_files = int(bm.get("total_indexed_study_files") or (n_studies * 11))
         print(
-            f"[PASS] Verified 100% cryptographic, structural, 5-Pass Rave ALS & RPN Stack, Dual-Canvas SVG/PDF, "
-            f"Dual-Layer OpenXML Watermark, and Zero-IP integrity across {n_studies} studies ({n_studies * 11} study files)."
+            f"[PASS] Verified 100% cryptographic, structural, Define-XML v2.1 / Offidia Dossier, "
+            f"5-Pass Rave ALS & RPN Stack, Dual-Canvas SVG/PDF (featured studies), "
+            f"Dual-Layer OpenXML Watermark, and Zero-IP integrity across {n_studies} studies ({n_files} study files)."
         )
         return 0
 

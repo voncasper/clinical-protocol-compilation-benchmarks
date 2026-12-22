@@ -1,0 +1,2410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" xmlns:def="http://www.cdisc.org/ns/def/v2.1" xmlns:xlink="http://www.w3.org/1999/xlink" FileOID="DEFINE.NCT03606408_v2" FileType="Snapshot" CreationDateTime="2026-12-22T18:20:46Z" ODMVersion="1.3.2" Originator="VonCasper Solutions G-Flow">
+  <Study OID="NCT03606408_v2">
+    <GlobalVariables>
+      <StudyName>NCT03606408 Benchmark</StudyName>
+      <StudyDescription>Compiled GFlow study design for NCT03606408 Benchmark.</StudyDescription>
+      <ProtocolName>a7bb1e1dc43dd0b8925769f29a8db6e358948e033011e4f4469e66a201d2e105</ProtocolName>
+    </GlobalVariables>
+    <MetaDataVersion OID="MDV.DEFINE.2.1" Name="NCT03606408 Benchmark Define-XML v2.1 Metadata" def:DefineVersion="2.1.0">
+      <def:Standards>
+        <def:Standard OID="STD.SDTMIG.3.4" Name="SDTMIG" Type="IG" Version="3.4" Status="Final" />
+        <def:Standard OID="STD.CT.NCI" Name="CDISC/NCI CT" Type="CT" Version="2026-09-25" Status="Final" />
+      </def:Standards>
+      <ItemGroupDef OID="IG.IE" Name="Inclusion/Exclusion Criteria Group" Domain="IE" Repeating="No" SASDatasetName="IE" def:Class="FINDINGS" def:Structure="One record per subject per visit" def:Purpose="Tabulation" def:StandardOID="STD.SDTMIG.3.4">
+        <Description>
+          <TranslatedText xml:lang="en">SDTM IE (Inclusion/Exclusion Criteria Group) dataset specification.</TranslatedText>
+        </Description>
+        <ItemRef ItemOID="ITEM.Inclusion Status" OrderNumber="1" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Exclusion Status" OrderNumber="2" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.SOD" OrderNumber="3" Mandatory="No" MethodOID="MT.RECIST_SOD" />
+        <ItemRef ItemOID="ITEM.PCT_NADIR" OrderNumber="4" Mandatory="No" MethodOID="MT.RECIST_PCT_NADIR" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.IC" Name="Informed Consent Group" Domain="IC" Repeating="No" SASDatasetName="IC" def:Class="FINDINGS" def:Structure="One record per subject per visit" def:Purpose="Tabulation" def:StandardOID="STD.SDTMIG.3.4">
+        <Description>
+          <TranslatedText xml:lang="en">SDTM IC (Informed Consent Group) dataset specification.</TranslatedText>
+        </Description>
+        <ItemRef ItemOID="ITEM.Informed Consent Status" OrderNumber="1" Mandatory="No" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.DEMO" Name="Demographics Group" Domain="DEMO" Repeating="No" SASDatasetName="DEMO" def:Class="FINDINGS" def:Structure="One record per subject per visit" def:Purpose="Tabulation" def:StandardOID="STD.SDTMIG.3.4">
+        <Description>
+          <TranslatedText xml:lang="en">SDTM DEMO (Demographics Group) dataset specification.</TranslatedText>
+        </Description>
+        <ItemRef ItemOID="ITEM.Age" OrderNumber="1" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Sex" OrderNumber="2" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.AGE" OrderNumber="3" Mandatory="No" MethodOID="MT.AGE_DERIVED" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.MH" Name="Medical History Group" Domain="MH" Repeating="Yes" SASDatasetName="MH" def:Class="EVENTS" def:Structure="One record per medical history event per subject" def:Purpose="Tabulation" def:StandardOID="STD.SDTMIG.3.4">
+        <Description>
+          <TranslatedText xml:lang="en">SDTM MH (Medical History Group) dataset specification.</TranslatedText>
+        </Description>
+        <ItemRef ItemOID="ITEM.Prior Medication" OrderNumber="1" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Concomitant Therapy" OrderNumber="2" Mandatory="No" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.EX" Name="Exposure Group" Domain="EX" Repeating="Yes" SASDatasetName="EX" def:Class="INTERVENTIONS" def:Structure="One record per constant-dosing interval per subject" def:Purpose="Tabulation" def:StandardOID="STD.SDTMIG.3.4">
+        <Description>
+          <TranslatedText xml:lang="en">SDTM EX (Exposure Group) dataset specification.</TranslatedText>
+        </Description>
+        <ItemRef ItemOID="ITEM.Drug Administration Record" OrderNumber="1" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Dose Modification" OrderNumber="2" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Dose Interruption" OrderNumber="3" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Missed Dose Definition" OrderNumber="4" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.DOSE_CALC" OrderNumber="5" Mandatory="No" MethodOID="MT.DOSE_CALC" />
+        <ItemRef ItemOID="ITEM.RDI" OrderNumber="6" Mandatory="No" MethodOID="MT.DOSE_INTENSITY" />
+        <ItemRef ItemOID="ITEM.CUM_DOSE" OrderNumber="7" Mandatory="No" MethodOID="MT.CUM_DOSE" />
+        <ItemRef ItemOID="ITEM.COMPLIANCE_PCT" OrderNumber="8" Mandatory="No" MethodOID="MT.TREATMENT_COMPLIANCE" />
+        <ItemRef ItemOID="ITEM.TRTDURD" OrderNumber="9" Mandatory="No" MethodOID="MT.TRTDURD" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.CM" Name="Concomitant Medications Group" Domain="CM" Repeating="Yes" SASDatasetName="CM" def:Class="INTERVENTIONS" def:Structure="One record per recorded medication occurrence or constant-dosing interval per subject" def:Purpose="Tabulation" def:StandardOID="STD.SDTMIG.3.4">
+        <Description>
+          <TranslatedText xml:lang="en">SDTM CM (Concomitant Medications Group) dataset specification.</TranslatedText>
+        </Description>
+        <ItemRef ItemOID="ITEM.Prohibited Medication List" OrderNumber="1" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Permitted Concomitant Therapy List" OrderNumber="2" Mandatory="No" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.PR" Name="Procedures Group" Domain="PR" Repeating="Yes" SASDatasetName="PR" def:Class="INTERVENTIONS" def:Structure="One record per subject per visit" def:Purpose="Tabulation" def:StandardOID="STD.SDTMIG.3.4">
+        <Description>
+          <TranslatedText xml:lang="en">SDTM PR (Procedures Group) dataset specification.</TranslatedText>
+        </Description>
+        <ItemRef ItemOID="ITEM.Pituitary MRI" OrderNumber="1" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.ECG" OrderNumber="2" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Physical Examination" OrderNumber="3" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Vital Signs Monitoring" OrderNumber="4" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Laboratory Testing" OrderNumber="5" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Adverse Event Assessment" OrderNumber="6" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Medication Administration" OrderNumber="7" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Medication Return" OrderNumber="8" Mandatory="No" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.VS" Name="Vital Signs Group" Domain="VS" Repeating="Yes" SASDatasetName="VS" def:Class="FINDINGS" def:Structure="One record per subject per visit" def:Purpose="Tabulation" def:StandardOID="STD.SDTMIG.3.4">
+        <Description>
+          <TranslatedText xml:lang="en">SDTM VS (Vital Signs Group) dataset specification.</TranslatedText>
+        </Description>
+        <ItemRef ItemOID="ITEM.Weight" OrderNumber="1" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.SYSBP" OrderNumber="2" Mandatory="Yes" />
+        <ItemRef ItemOID="ITEM.DIABP" OrderNumber="3" Mandatory="Yes" />
+        <ItemRef ItemOID="ITEM.Vital Signs Monitoring" OrderNumber="4" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.ECG Assessment" OrderNumber="5" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.HR" OrderNumber="6" Mandatory="Yes" />
+        <ItemRef ItemOID="ITEM.TEMP" OrderNumber="7" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.RESP" OrderNumber="8" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.BMI" OrderNumber="9" Mandatory="No" MethodOID="MT.BMI" />
+        <ItemRef ItemOID="ITEM.BSA" OrderNumber="10" Mandatory="No" MethodOID="MT.BSA" />
+        <ItemRef ItemOID="ITEM.BSA_DUBOIS" OrderNumber="11" Mandatory="No" MethodOID="MT.BSA_DUBOIS" />
+        <ItemRef ItemOID="ITEM.IBW" OrderNumber="12" Mandatory="No" MethodOID="MT.IBW" />
+        <ItemRef ItemOID="ITEM.ABW" OrderNumber="13" Mandatory="No" MethodOID="MT.ABW" />
+        <ItemRef ItemOID="ITEM.MAP" OrderNumber="14" Mandatory="No" MethodOID="MT.MAP" />
+        <ItemRef ItemOID="ITEM.PP" OrderNumber="15" Mandatory="No" MethodOID="MT.PP" />
+        <ItemRef ItemOID="ITEM.PCHG" OrderNumber="16" Mandatory="No" MethodOID="MT.CHG_BASELINE" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.EG" Name="Electrocardiogram Group" Domain="EG" Repeating="Yes" SASDatasetName="EG" def:Class="FINDINGS" def:Structure="One record per subject per visit" def:Purpose="Tabulation" def:StandardOID="STD.SDTMIG.3.4">
+        <Description>
+          <TranslatedText xml:lang="en">SDTM EG (Electrocardiogram Group) dataset specification.</TranslatedText>
+        </Description>
+        <ItemRef ItemOID="ITEM.ECG_12Lead" OrderNumber="1" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.QTC" OrderNumber="2" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.VentricularRate" OrderNumber="3" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.ECG_Interpretation" OrderNumber="4" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.QTCF" OrderNumber="5" Mandatory="No" MethodOID="MT.QTCF" />
+        <ItemRef ItemOID="ITEM.QTCB" OrderNumber="6" Mandatory="No" MethodOID="MT.QTCB" />
+        <ItemRef ItemOID="ITEM.QTCF_CHG" OrderNumber="7" Mandatory="No" MethodOID="MT.QTCF_CHG" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.PE" Name="Physical Examination Group" Domain="PE" Repeating="No" SASDatasetName="PE" def:Class="FINDINGS" def:Structure="One record per subject per visit" def:Purpose="Tabulation" def:StandardOID="STD.SDTMIG.3.4">
+        <Description>
+          <TranslatedText xml:lang="en">SDTM PE (Physical Examination Group) dataset specification.</TranslatedText>
+        </Description>
+        <ItemRef ItemOID="ITEM.CompletePhysicalExam" OrderNumber="1" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.ECOG_PS" OrderNumber="2" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.HEIGHT" OrderNumber="3" Mandatory="Yes" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.LB" Name="Laboratory Findings Group" Domain="LB" Repeating="Yes" SASDatasetName="LB" def:Class="FINDINGS" def:Structure="One record per subject per visit" def:Purpose="Tabulation" def:StandardOID="STD.SDTMIG.3.4">
+        <Description>
+          <TranslatedText xml:lang="en">SDTM LB (Laboratory Findings Group) dataset specification.</TranslatedText>
+        </Description>
+        <ItemRef ItemOID="ITEM.Hematology" OrderNumber="1" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.ALT" OrderNumber="2" Mandatory="Yes" />
+        <ItemRef ItemOID="ITEM.AST" OrderNumber="3" Mandatory="Yes" />
+        <ItemRef ItemOID="ITEM.ALP" OrderNumber="4" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.BILI" OrderNumber="5" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.HGB" OrderNumber="6" Mandatory="Yes" />
+        <ItemRef ItemOID="ITEM.WBC" OrderNumber="7" Mandatory="Yes" />
+        <ItemRef ItemOID="ITEM.ANC" OrderNumber="8" Mandatory="No" MethodOID="MT.ANC" />
+        <ItemRef ItemOID="ITEM.PLAT" OrderNumber="9" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.ALC" OrderNumber="10" Mandatory="No" MethodOID="MT.ALC" />
+        <ItemRef ItemOID="ITEM.NLR" OrderNumber="11" Mandatory="No" MethodOID="MT.NLR" />
+        <ItemRef ItemOID="ITEM.ULN_RATIO" OrderNumber="12" Mandatory="No" MethodOID="MT.ULN_RATIO" />
+        <ItemRef ItemOID="ITEM.AST_ALT_RATIO" OrderNumber="13" Mandatory="No" MethodOID="MT.AST_ALT_RATIO" />
+        <ItemRef ItemOID="ITEM.BILI_ULN_RATIO" OrderNumber="14" Mandatory="No" MethodOID="MT.BILI_ULN_RATIO" />
+        <ItemRef ItemOID="ITEM.HYS_LAW_FLAG" OrderNumber="15" Mandatory="No" MethodOID="MT.HYS_LAW_FLAG" />
+        <ItemRef ItemOID="ITEM.ANION_GAP" OrderNumber="16" Mandatory="No" MethodOID="MT.ANION_GAP" />
+        <ItemRef ItemOID="ITEM.FIB4" OrderNumber="17" Mandatory="No" MethodOID="MT.FIB4" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.PK" Name="Pharmacokinetics Group" Domain="PK" Repeating="No" SASDatasetName="PK" def:Class="FINDINGS" def:Structure="One record per subject per visit" def:Purpose="Tabulation" def:StandardOID="STD.SDTMIG.3.4">
+        <Description>
+          <TranslatedText xml:lang="en">SDTM PK (Pharmacokinetics Group) dataset specification.</TranslatedText>
+        </Description>
+        <ItemRef ItemOID="ITEM.Plasma ACTH" OrderNumber="1" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Serum Cortisol" OrderNumber="2" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.11-deoxycortisol" OrderNumber="3" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.11-deoxycorticosterone" OrderNumber="4" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Serum Potassium" OrderNumber="5" Mandatory="No" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.BS" Name="Biomarkers Group" Domain="BS" Repeating="No" SASDatasetName="BS" def:Class="FINDINGS" def:Structure="One record per subject per visit" def:Purpose="Tabulation" def:StandardOID="STD.SDTMIG.3.4">
+        <Description>
+          <TranslatedText xml:lang="en">SDTM BS (Biomarkers Group) dataset specification.</TranslatedText>
+        </Description>
+        <ItemRef ItemOID="ITEM.Urine Free Cortisol" OrderNumber="1" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.CBC" OrderNumber="2" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Testosterone" OrderNumber="3" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.QTC" OrderNumber="4" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Pregnancy Test" OrderNumber="5" Mandatory="No" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.AE" Name="Adverse Events Group" Domain="AE" Repeating="Yes" SASDatasetName="AE" def:Class="EVENTS" def:Structure="One record per adverse event per subject" def:Purpose="Tabulation" def:StandardOID="STD.SDTMIG.3.4">
+        <Description>
+          <TranslatedText xml:lang="en">SDTM AE (Adverse Events Group) dataset specification.</TranslatedText>
+        </Description>
+        <ItemRef ItemOID="ITEM.Adverse Event Definition" OrderNumber="1" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Serious Adverse Event Definition" OrderNumber="2" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.SAE Reporting Criteria - Medical Significance" OrderNumber="3" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.SAE Reporting Criteria - Infectious Agent" OrderNumber="4" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.SAE Reporting Criteria - Misuse/Abuse" OrderNumber="5" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.AE Collection Scope" OrderNumber="6" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.AETERM" OrderNumber="7" Mandatory="Yes" />
+        <ItemRef ItemOID="ITEM.AETOXGR" OrderNumber="8" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.AESTDAT" OrderNumber="9" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.AEENDAT" OrderNumber="10" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.AEOUT" OrderNumber="11" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.AEDUR" OrderNumber="12" Mandatory="No" MethodOID="MT.AEDUR" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.DS" Name="Disposition Group" Domain="DS" Repeating="No" SASDatasetName="DS" def:Class="EVENTS" def:Structure="One record per disposition status or protocol milestone per subject" def:Purpose="Tabulation" def:StandardOID="STD.SDTMIG.3.4">
+        <Description>
+          <TranslatedText xml:lang="en">SDTM DS (Disposition Group) dataset specification.</TranslatedText>
+        </Description>
+        <ItemRef ItemOID="ITEM.Study Completion" OrderNumber="1" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Study Discontinuation (Early)" OrderNumber="2" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Withdrawal of Informed Consent" OrderNumber="3" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Loss to Follow-Up" OrderNumber="4" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Sponsor-Initiated Study Termination" OrderNumber="5" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.Study Treatment Discontinuation" OrderNumber="6" Mandatory="No" />
+        <ItemRef ItemOID="ITEM.STUDYDY" OrderNumber="7" Mandatory="No" MethodOID="MT.STUDY_DAY" />
+      </ItemGroupDef>
+      <ItemDef OID="ITEM.Inclusion Status" Name="Inclusion Status" DataType="text" SASFieldName="INCLUSIO" Length="200" def:CommentOID="COM.ITEM.Inclusion_Status">
+        <Description>
+          <TranslatedText xml:lang="en">Inclusion Status</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.NY" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 24</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Exclusion Status" Name="Exclusion Status" DataType="text" SASFieldName="EXCLUSIO" Length="200" def:CommentOID="COM.ITEM.Exclusion_Status">
+        <Description>
+          <TranslatedText xml:lang="en">Exclusion Status</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.NY" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 24</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Informed Consent Status" Name="Informed Consent Status" DataType="text" SASFieldName="INFORMED" Length="200" def:CommentOID="COM.ITEM.Informed_Consent_Status">
+        <Description>
+          <TranslatedText xml:lang="en">Informed Consent Status</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 11</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Age" Name="Age" DataType="integer" SASFieldName="AGE" Length="8" def:CommentOID="COM.ITEM.Age">
+        <Description>
+          <TranslatedText xml:lang="en">Age</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C25150" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 38</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Sex" Name="Sex" DataType="text" SASFieldName="SEX" Length="200" def:CommentOID="COM.ITEM.Sex">
+        <Description>
+          <TranslatedText xml:lang="en">Sex</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.SEX" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 38</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Prior Medication" Name="Prior Medication" DataType="text" SASFieldName="PRIORMED" Length="200" def:CommentOID="COM.ITEM.Prior_Medication">
+        <Description>
+          <TranslatedText xml:lang="en">Prior Medication</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 3</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Concomitant Therapy" Name="Concomitant Therapy" DataType="text" SASFieldName="CONCOMIT" Length="200" def:CommentOID="COM.ITEM.Concomitant_Therapy">
+        <Description>
+          <TranslatedText xml:lang="en">Concomitant Therapy</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 3</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Drug Administration Record" Name="Drug administration record for dosing of osilodrostat" DataType="text" SASFieldName="DRUGADMI" Length="200" def:CommentOID="COM.ITEM.Drug_Administration_Record">
+        <Description>
+          <TranslatedText xml:lang="en">Drug administration record for dosing of osilodrostat</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 22</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Dose Modification" Name="Investigator can change the dose and frequency of osilodrostat administration" DataType="text" SASFieldName="DOSEMODI" Length="200" def:CommentOID="COM.ITEM.Dose_Modification">
+        <Description>
+          <TranslatedText xml:lang="en">Investigator can change the dose and frequency of osilodrostat administration</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 26</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Dose Interruption" Name="Drug interrupted/withdrawn" DataType="text" SASFieldName="DOSEINTE" Length="200" def:CommentOID="COM.ITEM.Dose_Interruption">
+        <Description>
+          <TranslatedText xml:lang="en">Drug interrupted/withdrawn</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 46</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Missed Dose Definition" Name="A missed dose is defined as a case when the dose is not taken within 4 hours after the usual dosing time" DataType="text" SASFieldName="MISSEDDO" Length="200" def:CommentOID="COM.ITEM.Missed_Dose_Definition">
+        <Description>
+          <TranslatedText xml:lang="en">A missed dose is defined as a case when the dose is not taken within 4 hours after the usual dosing time</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 26</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Prohibited Medication List" Name="Prohibited Medication List" DataType="text" SASFieldName="PROHIBIT" Length="200" def:CommentOID="COM.ITEM.Prohibited_Medication_List">
+        <Description>
+          <TranslatedText xml:lang="en">Prohibited Medication List</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 3</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Permitted Concomitant Therapy List" Name="Permitted Concomitant Therapy List" DataType="text" SASFieldName="PERMITTE" Length="200" def:CommentOID="COM.ITEM.Permitted_Concomitant_Therapy_List">
+        <Description>
+          <TranslatedText xml:lang="en">Permitted Concomitant Therapy List</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 27</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Pituitary MRI" Name="Pituitary MRI" DataType="integer" SASFieldName="PITUITAR" Length="8" def:CommentOID="COM.ITEM.Pituitary_MRI">
+        <Description>
+          <TranslatedText xml:lang="en">Pituitary MRI</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 25</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.ECG" Name="Electrocardiogram (ECG)" DataType="integer" SASFieldName="ECG" Length="8" def:CommentOID="COM.ITEM.ECG">
+        <Description>
+          <TranslatedText xml:lang="en">Electrocardiogram (ECG)</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 25</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Physical Examination" Name="Physical Examination" DataType="text" SASFieldName="PHYSICAL" Length="200" def:CommentOID="COM.ITEM.Physical_Examination">
+        <Description>
+          <TranslatedText xml:lang="en">Physical Examination</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 3</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Vital Signs Monitoring" Name="Vital Signs Monitoring" DataType="text" SASFieldName="VITALSIG" Length="200" def:CommentOID="COM.ITEM.Vital_Signs_Monitoring">
+        <Description>
+          <TranslatedText xml:lang="en">Vital Signs Monitoring</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 25</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Laboratory Testing" Name="Laboratory Testing" DataType="integer" SASFieldName="LABORATO" Length="8" def:CommentOID="COM.ITEM.Laboratory_Testing">
+        <Description>
+          <TranslatedText xml:lang="en">Laboratory Testing</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 25</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Adverse Event Assessment" Name="Adverse Event Assessment" DataType="text" SASFieldName="ADVERSEE" Length="200" def:CommentOID="COM.ITEM.Adverse_Event_Assessment">
+        <Description>
+          <TranslatedText xml:lang="en">Adverse Event Assessment</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 25</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Medication Administration" Name="Medication Administration" DataType="text" SASFieldName="MEDICATI" Length="200" def:CommentOID="COM.ITEM.Medication_Administration">
+        <Description>
+          <TranslatedText xml:lang="en">Medication Administration</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 25</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Medication Return" Name="Medication Return" DataType="integer" SASFieldName="MEDICATI" Length="8" def:CommentOID="COM.ITEM.Medication_Return">
+        <Description>
+          <TranslatedText xml:lang="en">Medication Return</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 25</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Weight" Name="Body weight" DataType="float" SASFieldName="WEIGHT" Length="8" def:CommentOID="COM.ITEM.Weight">
+        <Description>
+          <TranslatedText xml:lang="en">Body weight</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C25208" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.SYSBP" Name="Systolic Blood Pressure" DataType="integer" SASFieldName="SYSBP" Length="8" def:CommentOID="COM.ITEM.SYSBP">
+        <Description>
+          <TranslatedText xml:lang="en">Systolic Blood Pressure</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C25298" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.DIABP" Name="Diastolic Blood Pressure" DataType="integer" SASFieldName="DIABP" Length="8" def:CommentOID="COM.ITEM.DIABP">
+        <Description>
+          <TranslatedText xml:lang="en">Diastolic Blood Pressure</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C25299" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.ECG Assessment" Name="12 Lead safety ECG assessment" DataType="text" SASFieldName="ECGASSES" Length="200" def:CommentOID="COM.ITEM.ECG_Assessment">
+        <Description>
+          <TranslatedText xml:lang="en">12 Lead safety ECG assessment</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 38</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.HR" Name="Heart Rate" DataType="integer" SASFieldName="HR" Length="8" def:CommentOID="COM.ITEM.HR">
+        <Description>
+          <TranslatedText xml:lang="en">Heart Rate</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C49677" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.TEMP" Name="Body Temperature" DataType="float" SASFieldName="TEMP" Length="8" def:CommentOID="COM.ITEM.TEMP">
+        <Description>
+          <TranslatedText xml:lang="en">Body Temperature</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C25206" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.RESP" Name="Respiratory Rate" DataType="integer" SASFieldName="RESP" Length="8" def:CommentOID="COM.ITEM.RESP">
+        <Description>
+          <TranslatedText xml:lang="en">Respiratory Rate</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C49678" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.ECG_12Lead" Name="12 Lead safety ECG assessment" DataType="text" SASFieldName="ECG_12LE" Length="200" def:CommentOID="COM.ITEM.ECG_12Lead">
+        <Description>
+          <TranslatedText xml:lang="en">12 Lead safety ECG assessment</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 38</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.QTC" Name="QTcF interval" DataType="integer" SASFieldName="QTC" Length="8" def:CommentOID="COM.ITEM.QTC">
+        <Description>
+          <TranslatedText xml:lang="en">QTcF interval</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C100391" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 38</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.VentricularRate" Name="Ventricular Rate" DataType="integer" SASFieldName="VENTRICU" Length="8" def:CommentOID="COM.ITEM.VentricularRate">
+        <Description>
+          <TranslatedText xml:lang="en">Ventricular Rate</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C49677" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 38</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.ECG_Interpretation" Name="Overall Interpretation" DataType="text" SASFieldName="ECG_INTE" Length="200" def:CommentOID="COM.ITEM.ECG_Interpretation">
+        <Description>
+          <TranslatedText xml:lang="en">Overall Interpretation</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.ECGINTP" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 38</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.CompletePhysicalExam" Name="Complete Physical Examination" DataType="text" SASFieldName="COMPLETE" Length="200" def:CommentOID="COM.ITEM.CompletePhysicalExam">
+        <Description>
+          <TranslatedText xml:lang="en">Complete Physical Examination</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 3</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.ECOG_PS" Name="ECOG Performance Status" DataType="text" SASFieldName="ECOG_PS" Length="200" def:CommentOID="COM.ITEM.ECOG_PS">
+        <Description>
+          <TranslatedText xml:lang="en">ECOG Performance Status</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.ECOG" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 3</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.HEIGHT" Name="Height" DataType="float" SASFieldName="HEIGHT" Length="8" def:CommentOID="COM.ITEM.HEIGHT">
+        <Description>
+          <TranslatedText xml:lang="en">Height</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C25347" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 3</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Hematology" Name="Hematology" DataType="integer" SASFieldName="HEMATOLO" Length="8" def:CommentOID="COM.ITEM.Hematology">
+        <Description>
+          <TranslatedText xml:lang="en">Hematology</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 38</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.ALT" Name="Alanine Aminotransferase" DataType="float" SASFieldName="ALT" Length="8" def:CommentOID="COM.ITEM.ALT">
+        <Description>
+          <TranslatedText xml:lang="en">Alanine Aminotransferase</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C64433" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 32</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.AST" Name="Aspartate Aminotransferase" DataType="float" SASFieldName="AST" Length="8" def:CommentOID="COM.ITEM.AST">
+        <Description>
+          <TranslatedText xml:lang="en">Aspartate Aminotransferase</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C64467" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 32</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.ALP" Name="Alkaline Phosphatase" DataType="float" SASFieldName="ALP" Length="8" def:CommentOID="COM.ITEM.ALP">
+        <Description>
+          <TranslatedText xml:lang="en">Alkaline Phosphatase</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C64432" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 32</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.BILI" Name="Total Bilirubin" DataType="float" SASFieldName="BILI" Length="8" def:CommentOID="COM.ITEM.BILI">
+        <Description>
+          <TranslatedText xml:lang="en">Total Bilirubin</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C64483" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 32</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.HGB" Name="Hemoglobin" DataType="float" SASFieldName="HGB" Length="8" def:CommentOID="COM.ITEM.HGB">
+        <Description>
+          <TranslatedText xml:lang="en">Hemoglobin</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C64848" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 38</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.WBC" Name="White Blood Cell Count" DataType="float" SASFieldName="WBC" Length="8" def:CommentOID="COM.ITEM.WBC">
+        <Description>
+          <TranslatedText xml:lang="en">White Blood Cell Count</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C51948" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 38</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.ANC" Name="Absolute Neutrophil Count" DataType="float" SASFieldName="ANC" Length="8" MethodOID="MT.ANC" def:CommentOID="COM.ITEM.ANC">
+        <Description>
+          <TranslatedText xml:lang="en">Absolute Neutrophil Count</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C64827" />
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 38</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.PLAT" Name="Platelet Count" DataType="integer" SASFieldName="PLAT" Length="8" def:CommentOID="COM.ITEM.PLAT">
+        <Description>
+          <TranslatedText xml:lang="en">Platelet Count</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C51951" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 38</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Plasma ACTH" Name="Plasma ACTH" DataType="integer" SASFieldName="PLASMAAC" Length="8" def:CommentOID="COM.ITEM.Plasma_ACTH">
+        <Description>
+          <TranslatedText xml:lang="en">Plasma ACTH</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Serum Cortisol" Name="Serum Cortisol" DataType="integer" SASFieldName="SERUMCOR" Length="8" def:CommentOID="COM.ITEM.Serum_Cortisol">
+        <Description>
+          <TranslatedText xml:lang="en">Serum Cortisol</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.11-deoxycortisol" Name="11-deoxycortisol" DataType="integer" SASFieldName="V11DEOXY" Length="8" def:CommentOID="COM.ITEM.11-deoxycortisol">
+        <Description>
+          <TranslatedText xml:lang="en">11-deoxycortisol</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.11-deoxycorticosterone" Name="11-deoxycorticosterone" DataType="integer" SASFieldName="V11DEOXY" Length="8" def:CommentOID="COM.ITEM.11-deoxycorticosterone">
+        <Description>
+          <TranslatedText xml:lang="en">11-deoxycorticosterone</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Serum Potassium" Name="Serum Potassium" DataType="integer" SASFieldName="SERUMPOT" Length="8" def:CommentOID="COM.ITEM.Serum_Potassium">
+        <Description>
+          <TranslatedText xml:lang="en">Serum Potassium</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 43</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Urine Free Cortisol" Name="Urine Free Cortisol" DataType="integer" SASFieldName="URINEFRE" Length="8" def:CommentOID="COM.ITEM.Urine_Free_Cortisol">
+        <Description>
+          <TranslatedText xml:lang="en">Urine Free Cortisol</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.CBC" Name="Complete Blood Count" DataType="text" SASFieldName="CBC" Length="200" def:CommentOID="COM.ITEM.CBC">
+        <Description>
+          <TranslatedText xml:lang="en">Complete Blood Count</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Testosterone" Name="Testosterone" DataType="integer" SASFieldName="TESTOSTE" Length="8" def:CommentOID="COM.ITEM.Testosterone">
+        <Description>
+          <TranslatedText xml:lang="en">Testosterone</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Pregnancy Test" Name="Urine Pregnancy Test" DataType="text" SASFieldName="PREGNANC" Length="200" def:CommentOID="COM.ITEM.Pregnancy_Test">
+        <Description>
+          <TranslatedText xml:lang="en">Urine Pregnancy Test</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 38</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Adverse Event Definition" Name="Definition of adverse events and reporting requirements" DataType="text" SASFieldName="ADVERSEE" Length="200" def:CommentOID="COM.ITEM.Adverse_Event_Definition">
+        <Description>
+          <TranslatedText xml:lang="en">Definition of adverse events and reporting requirements</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 45</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Serious Adverse Event Definition" Name="Serious adverse events" DataType="text" SASFieldName="SERIOUSA" Length="200" def:CommentOID="COM.ITEM.Serious_Adverse_Event_Definition">
+        <Description>
+          <TranslatedText xml:lang="en">Serious adverse events</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.NY" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 47</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.SAE Reporting Criteria - Medical Significance" Name="Medically significant if other criteria not met" DataType="text" SASFieldName="SAEREPOR" Length="200" def:CommentOID="COM.ITEM.SAE_Reporting_Criteria_-_Medical_Significance">
+        <Description>
+          <TranslatedText xml:lang="en">Medically significant if other criteria not met</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 47</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.SAE Reporting Criteria - Infectious Agent" Name="Suspected transmission of infectious agent" DataType="text" SASFieldName="SAEREPOR" Length="200" def:CommentOID="COM.ITEM.SAE_Reporting_Criteria_-_Infectious_Agent">
+        <Description>
+          <TranslatedText xml:lang="en">Suspected transmission of infectious agent</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 47</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.SAE Reporting Criteria - Misuse/Abuse" Name="Intentional misuse and abuse" DataType="text" SASFieldName="SAEREPOR" Length="200" def:CommentOID="COM.ITEM.SAE_Reporting_Criteria_-_Misuse_Abuse">
+        <Description>
+          <TranslatedText xml:lang="en">Intentional misuse and abuse</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 47</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.AE Collection Scope" Name="All AEs including pregnancy" DataType="text" SASFieldName="AECOLLEC" Length="200" def:CommentOID="COM.ITEM.AE_Collection_Scope">
+        <Description>
+          <TranslatedText xml:lang="en">All AEs including pregnancy</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 20</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.AETERM" Name="Reported Term for the Adverse Event" DataType="text" SASFieldName="AETERM" Length="200" def:CommentOID="COM.ITEM.AETERM">
+        <Description>
+          <TranslatedText xml:lang="en">Reported Term for the Adverse Event</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C41331" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 45</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.AETOXGR" Name="NCI-CTCAE Toxicity Grade" DataType="integer" SASFieldName="AETOXGR" Length="8" def:CommentOID="COM.ITEM.AETOXGR">
+        <Description>
+          <TranslatedText xml:lang="en">NCI-CTCAE Toxicity Grade</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.CTCAE" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 45</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.AESTDAT" Name="Adverse Event Start Date" DataType="date" SASFieldName="AESTDAT" def:CommentOID="COM.ITEM.AESTDAT">
+        <Description>
+          <TranslatedText xml:lang="en">Adverse Event Start Date</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 45</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.AEENDAT" Name="Adverse Event End Date" DataType="date" SASFieldName="AEENDAT" def:CommentOID="COM.ITEM.AEENDAT">
+        <Description>
+          <TranslatedText xml:lang="en">Adverse Event End Date</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 45</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.AEOUT" Name="Adverse Event Outcome" DataType="text" SASFieldName="AEOUT" Length="200" def:CommentOID="COM.ITEM.AEOUT">
+        <Description>
+          <TranslatedText xml:lang="en">Adverse Event Outcome</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.AEOUT" />
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 45</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Study Completion" Name="Study Completion" DataType="text" SASFieldName="STUDYCOM" Length="200" def:CommentOID="COM.ITEM.Study_Completion">
+        <Description>
+          <TranslatedText xml:lang="en">Study Completion</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 3</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Study Discontinuation (Early)" Name="Study Discontinuation (Early)" DataType="integer" SASFieldName="STUDYDIS" Length="8" def:CommentOID="COM.ITEM.Study_Discontinuation_Early">
+        <Description>
+          <TranslatedText xml:lang="en">Study Discontinuation (Early)</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 32</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Withdrawal of Informed Consent" Name="Withdrawal of Informed Consent" DataType="text" SASFieldName="WITHDRAW" Length="200" def:CommentOID="COM.ITEM.Withdrawal_of_Informed_Consent">
+        <Description>
+          <TranslatedText xml:lang="en">Withdrawal of Informed Consent</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 44</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Loss to Follow-Up" Name="Loss to Follow-Up" DataType="integer" SASFieldName="LOSSTOFO" Length="8" def:CommentOID="COM.ITEM.Loss_to_Follow-Up">
+        <Description>
+          <TranslatedText xml:lang="en">Loss to Follow-Up</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 44</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Sponsor-Initiated Study Termination" Name="Sponsor-Initiated Study Termination" DataType="text" SASFieldName="SPONSORI" Length="200" def:CommentOID="COM.ITEM.Sponsor-Initiated_Study_Termination">
+        <Description>
+          <TranslatedText xml:lang="en">Sponsor-Initiated Study Termination</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 45</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.Study Treatment Discontinuation" Name="Study Treatment Discontinuation" DataType="integer" SASFieldName="STUDYTRE" Length="8" def:CommentOID="COM.ITEM.Study_Treatment_Discontinuation">
+        <Description>
+          <TranslatedText xml:lang="en">Study Treatment Discontinuation</TranslatedText>
+        </Description>
+        <def:Origin Type="CRF">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 11</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.BMI" Name="Body Mass Index (BMI, kg/m²)" DataType="float" SASFieldName="BMI" Length="8" MethodOID="MT.BMI" def:CommentOID="COM.ITEM.BMI">
+        <Description>
+          <TranslatedText xml:lang="en">Body Mass Index (BMI, kg/m²)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.BSA" Name="Body Surface Area - Mosteller (BSA, m²)" DataType="float" SASFieldName="BSA" Length="8" MethodOID="MT.BSA" def:CommentOID="COM.ITEM.BSA">
+        <Description>
+          <TranslatedText xml:lang="en">Body Surface Area - Mosteller (BSA, m²)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.BSA_DUBOIS" Name="Body Surface Area - DuBois (m²)" DataType="float" SASFieldName="BSA_DUBO" Length="8" MethodOID="MT.BSA_DUBOIS" def:CommentOID="COM.ITEM.BSA_DUBOIS">
+        <Description>
+          <TranslatedText xml:lang="en">Body Surface Area - DuBois (m²)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.IBW" Name="Ideal Body Weight - Devine (IBW, kg)" DataType="float" SASFieldName="IBW" Length="8" MethodOID="MT.IBW" def:CommentOID="COM.ITEM.IBW">
+        <Description>
+          <TranslatedText xml:lang="en">Ideal Body Weight - Devine (IBW, kg)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.ABW" Name="Adjusted Body Weight (ABW, kg)" DataType="float" SASFieldName="ABW" Length="8" MethodOID="MT.ABW" def:CommentOID="COM.ITEM.ABW">
+        <Description>
+          <TranslatedText xml:lang="en">Adjusted Body Weight (ABW, kg)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.MAP" Name="Mean Arterial Pressure (MAP, mmHg)" DataType="float" SASFieldName="MAP" Length="8" MethodOID="MT.MAP" def:CommentOID="COM.ITEM.MAP">
+        <Description>
+          <TranslatedText xml:lang="en">Mean Arterial Pressure (MAP, mmHg)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.PP" Name="Arterial Pulse Pressure (PP, mmHg)" DataType="integer" SASFieldName="PP" Length="8" MethodOID="MT.PP" def:CommentOID="COM.ITEM.PP">
+        <Description>
+          <TranslatedText xml:lang="en">Arterial Pulse Pressure (PP, mmHg)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.QTCF" Name="QTcF Interval - Fridericia (ms)" DataType="float" SASFieldName="QTCF" Length="8" MethodOID="MT.QTCF" def:CommentOID="COM.ITEM.QTCF">
+        <Description>
+          <TranslatedText xml:lang="en">QTcF Interval - Fridericia (ms)</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C100391" />
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 25</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.QTCB" Name="QTcB Interval - Bazett (ms)" DataType="float" SASFieldName="QTCB" Length="8" MethodOID="MT.QTCB" def:CommentOID="COM.ITEM.QTCB">
+        <Description>
+          <TranslatedText xml:lang="en">QTcB Interval - Bazett (ms)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 25</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.QTCF_CHG" Name="Change from Baseline in QTcF (ms)" DataType="float" SASFieldName="QTCF_CHG" Length="8" MethodOID="MT.QTCF_CHG" def:CommentOID="COM.ITEM.QTCF_CHG">
+        <Description>
+          <TranslatedText xml:lang="en">Change from Baseline in QTcF (ms)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 25</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.ALC" Name="Absolute Lymphocyte Count (ALC, 10^9/L)" DataType="float" SASFieldName="ALC" Length="8" MethodOID="MT.ALC" def:CommentOID="COM.ITEM.ALC">
+        <Description>
+          <TranslatedText xml:lang="en">Absolute Lymphocyte Count (ALC, 10^9/L)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 38</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.NLR" Name="Neutrophil-to-Lymphocyte Ratio (NLR)" DataType="float" SASFieldName="NLR" Length="8" MethodOID="MT.NLR" def:CommentOID="COM.ITEM.NLR">
+        <Description>
+          <TranslatedText xml:lang="en">Neutrophil-to-Lymphocyte Ratio (NLR)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 38</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.ULN_RATIO" Name="Hepatic Transaminase ULN Multiple (x ULN)" DataType="float" SASFieldName="ULN_RATI" Length="8" MethodOID="MT.ULN_RATIO" def:CommentOID="COM.ITEM.ULN_RATIO">
+        <Description>
+          <TranslatedText xml:lang="en">Hepatic Transaminase ULN Multiple (x ULN)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 32</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.AST_ALT_RATIO" Name="De Ritis AST/ALT Ratio" DataType="float" SASFieldName="AST_ALT_" Length="8" MethodOID="MT.AST_ALT_RATIO" def:CommentOID="COM.ITEM.AST_ALT_RATIO">
+        <Description>
+          <TranslatedText xml:lang="en">De Ritis AST/ALT Ratio</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 32</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.BILI_ULN_RATIO" Name="Total Bilirubin ULN Multiple (x ULN)" DataType="float" SASFieldName="BILI_ULN" Length="8" MethodOID="MT.BILI_ULN_RATIO" def:CommentOID="COM.ITEM.BILI_ULN_RATIO">
+        <Description>
+          <TranslatedText xml:lang="en">Total Bilirubin ULN Multiple (x ULN)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 32</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.HYS_LAW_FLAG" Name="FDA Hy's Law DILI Composite Indicator (0/1)" DataType="integer" SASFieldName="HYS_LAW_" Length="8" MethodOID="MT.HYS_LAW_FLAG" def:CommentOID="COM.ITEM.HYS_LAW_FLAG">
+        <Description>
+          <TranslatedText xml:lang="en">FDA Hy's Law DILI Composite Indicator (0/1)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 32</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.ANION_GAP" Name="Serum Anion Gap (mmol/L)" DataType="float" SASFieldName="ANION_GA" Length="8" MethodOID="MT.ANION_GAP" def:CommentOID="COM.ITEM.ANION_GAP">
+        <Description>
+          <TranslatedText xml:lang="en">Serum Anion Gap (mmol/L)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 43</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.FIB4" Name="FIB-4 Hepatic Fibrosis Index" DataType="float" SASFieldName="FIB4" Length="8" MethodOID="MT.FIB4" def:CommentOID="COM.ITEM.FIB4">
+        <Description>
+          <TranslatedText xml:lang="en">FIB-4 Hepatic Fibrosis Index</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 32</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.DOSE_CALC" Name="Protocol Calculated Target Dose (mg)" DataType="float" SASFieldName="DOSE_CAL" Length="8" MethodOID="MT.DOSE_CALC" def:CommentOID="COM.ITEM.DOSE_CALC">
+        <Description>
+          <TranslatedText xml:lang="en">Protocol Calculated Target Dose (mg)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 22</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.RDI" Name="Relative Dose Intensity (%)" DataType="float" SASFieldName="RDI" Length="8" MethodOID="MT.DOSE_INTENSITY" def:CommentOID="COM.ITEM.RDI">
+        <Description>
+          <TranslatedText xml:lang="en">Relative Dose Intensity (%)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 22</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.CUM_DOSE" Name="Cumulative Administered Dose (mg)" DataType="float" SASFieldName="CUM_DOSE" Length="8" MethodOID="MT.CUM_DOSE" def:CommentOID="COM.ITEM.CUM_DOSE">
+        <Description>
+          <TranslatedText xml:lang="en">Cumulative Administered Dose (mg)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 22</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.COMPLIANCE_PCT" Name="Treatment Dosing Compliance (%)" DataType="float" SASFieldName="COMPLIAN" Length="8" MethodOID="MT.TREATMENT_COMPLIANCE" def:CommentOID="COM.ITEM.COMPLIANCE_PCT">
+        <Description>
+          <TranslatedText xml:lang="en">Treatment Dosing Compliance (%)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 22</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.SOD" Name="RECIST 1.1 Sum of Target Lesion Diameters (mm)" DataType="float" SASFieldName="SOD" Length="8" MethodOID="MT.RECIST_SOD" def:CommentOID="COM.ITEM.SOD">
+        <Description>
+          <TranslatedText xml:lang="en">RECIST 1.1 Sum of Target Lesion Diameters (mm)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 25</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.PCT_NADIR" Name="RECIST 1.1 Percent Change from Nadir (%)" DataType="float" SASFieldName="PCT_NADI" Length="8" MethodOID="MT.RECIST_PCT_NADIR" def:CommentOID="COM.ITEM.PCT_NADIR">
+        <Description>
+          <TranslatedText xml:lang="en">RECIST 1.1 Percent Change from Nadir (%)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 25</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.AGE" Name="Subject Age at Informed Consent (Years)" DataType="text" SASFieldName="AGE" Length="200" MethodOID="MT.AGE_DERIVED" def:CommentOID="COM.ITEM.AGE">
+        <Description>
+          <TranslatedText xml:lang="en">Subject Age at Informed Consent (Years)</TranslatedText>
+        </Description>
+        <CodeListRef CodeListOID="CL.BC.C25150" />
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 11</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.STUDYDY" Name="CDISC Study Day (--DY)" DataType="integer" SASFieldName="STUDYDY" Length="8" MethodOID="MT.STUDY_DAY" def:CommentOID="COM.ITEM.STUDYDY">
+        <Description>
+          <TranslatedText xml:lang="en">CDISC Study Day (--DY)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 24</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.AEDUR" Name="Adverse Event Duration (Days)" DataType="integer" SASFieldName="AEDUR" Length="8" MethodOID="MT.AEDUR" def:CommentOID="COM.ITEM.AEDUR">
+        <Description>
+          <TranslatedText xml:lang="en">Adverse Event Duration (Days)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 25</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.TRTDURD" Name="Total Treatment Exposure Duration (Days)" DataType="integer" SASFieldName="TRTDURD" Length="8" MethodOID="MT.TRTDURD" def:CommentOID="COM.ITEM.TRTDURD">
+        <Description>
+          <TranslatedText xml:lang="en">Total Treatment Exposure Duration (Days)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 22</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <ItemDef OID="ITEM.PCHG" Name="Percent Change from Baseline (%)" DataType="float" SASFieldName="PCHG" Length="8" MethodOID="MT.CHG_BASELINE" def:CommentOID="COM.ITEM.PCHG">
+        <Description>
+          <TranslatedText xml:lang="en">Percent Change from Baseline (%)</TranslatedText>
+        </Description>
+        <def:Origin Type="Derived">
+          <Description>
+            <TranslatedText xml:lang="en">Protocol Page 41</TranslatedText>
+          </Description>
+        </def:Origin>
+      </ItemDef>
+      <CodeList OID="CL.SEX" Name="Sex Codelist" DataType="text" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="M">
+          <Decode>
+            <TranslatedText xml:lang="en">Male</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="F">
+          <Decode>
+            <TranslatedText xml:lang="en">Female</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C66731" />
+      </CodeList>
+      <CodeList OID="CL.SEVERITY" Name="Severity Codelist" DataType="text" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="1">
+          <Decode>
+            <TranslatedText xml:lang="en">Mild</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="2">
+          <Decode>
+            <TranslatedText xml:lang="en">Moderate</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="3">
+          <Decode>
+            <TranslatedText xml:lang="en">Severe</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C66769" />
+      </CodeList>
+      <CodeList OID="CL.NY" Name="No / Yes Codelist" DataType="text" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="N">
+          <Decode>
+            <TranslatedText xml:lang="en">No</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="Y">
+          <Decode>
+            <TranslatedText xml:lang="en">Yes</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C66742" />
+      </CodeList>
+      <CodeList OID="CL.AEREL" Name="Causality / Relatedness Codelist" DataType="text" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="1">
+          <Decode>
+            <TranslatedText xml:lang="en">Not Related</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="2">
+          <Decode>
+            <TranslatedText xml:lang="en">Unlikely</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="3">
+          <Decode>
+            <TranslatedText xml:lang="en">Possible</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="4">
+          <Decode>
+            <TranslatedText xml:lang="en">Probable</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="5">
+          <Decode>
+            <TranslatedText xml:lang="en">Definite</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C66767" />
+      </CodeList>
+      <CodeList OID="CL.AEOUT" Name="Adverse Event Outcome Codelist" DataType="text" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="1">
+          <Decode>
+            <TranslatedText xml:lang="en">Recovered/Resolved</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="2">
+          <Decode>
+            <TranslatedText xml:lang="en">Recovering/Resolving</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="3">
+          <Decode>
+            <TranslatedText xml:lang="en">Not Recovered/Not Resolved</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="4">
+          <Decode>
+            <TranslatedText xml:lang="en">Fatal</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="5">
+          <Decode>
+            <TranslatedText xml:lang="en">Unknown</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C66768" />
+      </CodeList>
+      <CodeList OID="CL.ETHNIC" Name="Ethnicity Codelist" DataType="text" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="HISPANIC">
+          <Decode>
+            <TranslatedText xml:lang="en">Hispanic or Latino</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="NOT_HISPANIC">
+          <Decode>
+            <TranslatedText xml:lang="en">Not Hispanic or Latino</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="NOT_REPORTED">
+          <Decode>
+            <TranslatedText xml:lang="en">Not Reported</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="UNKNOWN">
+          <Decode>
+            <TranslatedText xml:lang="en">Unknown</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C66790" />
+      </CodeList>
+      <CodeList OID="CL.RACE" Name="Race Codelist" DataType="text" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="WHITE">
+          <Decode>
+            <TranslatedText xml:lang="en">White</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="BLACK">
+          <Decode>
+            <TranslatedText xml:lang="en">Black or African American</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="ASIAN">
+          <Decode>
+            <TranslatedText xml:lang="en">Asian</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="AIAN">
+          <Decode>
+            <TranslatedText xml:lang="en">American Indian or Alaska Native</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="NHOPI">
+          <Decode>
+            <TranslatedText xml:lang="en">Native Hawaiian or Other Pacific Islander</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="OTHER">
+          <Decode>
+            <TranslatedText xml:lang="en">Other</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C74457" />
+      </CodeList>
+      <CodeList OID="CL.CTCAE" Name="NCI-CTCAE Toxicity Grade Codelist" DataType="text" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="1">
+          <Decode>
+            <TranslatedText xml:lang="en">Grade 1 - Mild</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="2">
+          <Decode>
+            <TranslatedText xml:lang="en">Grade 2 - Moderate</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="3">
+          <Decode>
+            <TranslatedText xml:lang="en">Grade 3 - Severe</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="4">
+          <Decode>
+            <TranslatedText xml:lang="en">Grade 4 - Life-threatening</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="5">
+          <Decode>
+            <TranslatedText xml:lang="en">Grade 5 - Death related to AE</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C41341" />
+      </CodeList>
+      <CodeList OID="CL.DISPOSITION" Name="Study Completion / Disposition Status Codelist" DataType="text" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="COMPLETED">
+          <Decode>
+            <TranslatedText xml:lang="en">Completed Study per Protocol</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="DISEASE_PROGRESSION">
+          <Decode>
+            <TranslatedText xml:lang="en">Progressive Disease (PD)</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="ADVERSE_EVENT">
+          <Decode>
+            <TranslatedText xml:lang="en">Adverse Event / Unacceptable Toxicity</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="WITHDRAWAL">
+          <Decode>
+            <TranslatedText xml:lang="en">Withdrawal of Consent by Subject</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="DEATH">
+          <Decode>
+            <TranslatedText xml:lang="en">Death</TranslatedText>
+          </Decode>
+        </CodeListItem>
+      </CodeList>
+      <CodeList OID="CL.AEACN" Name="Action Taken with Study Treatment Codelist" DataType="text" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="DOSE_NOT_CHANGED">
+          <Decode>
+            <TranslatedText xml:lang="en">Dose Not Changed</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="DOSE_REDUCED">
+          <Decode>
+            <TranslatedText xml:lang="en">Dose Reduced</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="DRUG_INTERRUPTED">
+          <Decode>
+            <TranslatedText xml:lang="en">Drug Interrupted / Delayed</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="DRUG_WITHDRAWN">
+          <Decode>
+            <TranslatedText xml:lang="en">Drug Permanently Withdrawn</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="NOT_APPLICABLE">
+          <Decode>
+            <TranslatedText xml:lang="en">Not Applicable</TranslatedText>
+          </Decode>
+        </CodeListItem>
+      </CodeList>
+      <CodeList OID="CL.ROUTE" Name="Route of Administration Codelist" DataType="text" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="IV">
+          <Decode>
+            <TranslatedText xml:lang="en">Intravenous</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="PO">
+          <Decode>
+            <TranslatedText xml:lang="en">Oral</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="SC">
+          <Decode>
+            <TranslatedText xml:lang="en">Subcutaneous</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="IM">
+          <Decode>
+            <TranslatedText xml:lang="en">Intramuscular</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="TOPICAL">
+          <Decode>
+            <TranslatedText xml:lang="en">Topical / Cutaneous</TranslatedText>
+          </Decode>
+        </CodeListItem>
+      </CodeList>
+      <CodeList OID="CL.FREQ" Name="Dosing Frequency Codelist" DataType="text" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="QD">
+          <Decode>
+            <TranslatedText xml:lang="en">Once Daily (QD)</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="BID">
+          <Decode>
+            <TranslatedText xml:lang="en">Twice Daily (BID)</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="QW">
+          <Decode>
+            <TranslatedText xml:lang="en">Once Weekly (QW)</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="Q2W">
+          <Decode>
+            <TranslatedText xml:lang="en">Every 2 Weeks (Q2W)</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="Q3W">
+          <Decode>
+            <TranslatedText xml:lang="en">Every 3 Weeks (Q3W)</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="PRN">
+          <Decode>
+            <TranslatedText xml:lang="en">As Needed (PRN)</TranslatedText>
+          </Decode>
+        </CodeListItem>
+      </CodeList>
+      <CodeList OID="CL.ECOG" Name="ECOG Performance Status Codelist" DataType="integer" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="0">
+          <Decode>
+            <TranslatedText xml:lang="en">0 - Fully active, able to carry on all pre-disease performance without restriction</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="1">
+          <Decode>
+            <TranslatedText xml:lang="en">1 - Restricted in physically strenuous activity but ambulatory and able to carry out light work</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="2">
+          <Decode>
+            <TranslatedText xml:lang="en">2 - Ambulatory and capable of all selfcare but unable to carry out any work activities</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="3">
+          <Decode>
+            <TranslatedText xml:lang="en">3 - Capable of only limited selfcare; confined to bed or chair &gt;50% of waking hours</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="4">
+          <Decode>
+            <TranslatedText xml:lang="en">4 - Completely disabled; cannot carry on any selfcare</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="5">
+          <Decode>
+            <TranslatedText xml:lang="en">5 - Dead</TranslatedText>
+          </Decode>
+        </CodeListItem>
+      </CodeList>
+      <CodeList OID="CL.ECGINTP" Name="ECG Overall Interpretation Codelist" DataType="text" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="NORMAL">
+          <Decode>
+            <TranslatedText xml:lang="en">Normal</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="ABNORMAL_NCS">
+          <Decode>
+            <TranslatedText xml:lang="en">Abnormal - Not Clinically Significant</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="ABNORMAL_CS">
+          <Decode>
+            <TranslatedText xml:lang="en">Abnormal - Clinically Significant</TranslatedText>
+          </Decode>
+        </CodeListItem>
+      </CodeList>
+      <CodeList OID="CL.LBCLSIG" Name="Laboratory Abnormality &amp; Clinical Significance Codelist" DataType="text" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="NORMAL">
+          <Decode>
+            <TranslatedText xml:lang="en">Within Normal Limits (WNL)</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="LOW_NCS">
+          <Decode>
+            <TranslatedText xml:lang="en">Low - Not Clinically Significant</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="LOW_CS">
+          <Decode>
+            <TranslatedText xml:lang="en">Low - Clinically Significant</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="HIGH_NCS">
+          <Decode>
+            <TranslatedText xml:lang="en">High - Not Clinically Significant</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="HIGH_CS">
+          <Decode>
+            <TranslatedText xml:lang="en">High - Clinically Significant</TranslatedText>
+          </Decode>
+        </CodeListItem>
+      </CodeList>
+      <CodeList OID="CL.VSPOS" Name="Vital Signs Subject Position Codelist" DataType="text" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="SUPINE">
+          <Decode>
+            <TranslatedText xml:lang="en">Supine</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="SITTING">
+          <Decode>
+            <TranslatedText xml:lang="en">Sitting</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="STANDING">
+          <Decode>
+            <TranslatedText xml:lang="en">Standing</TranslatedText>
+          </Decode>
+        </CodeListItem>
+      </CodeList>
+      <CodeList OID="CL.LAT" Name="Anatomical Laterality Codelist" DataType="text" def:StandardOID="STD.CT.NCI">
+        <CodeListItem CodedValue="LEFT">
+          <Decode>
+            <TranslatedText xml:lang="en">Left</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="RIGHT">
+          <Decode>
+            <TranslatedText xml:lang="en">Right</TranslatedText>
+          </Decode>
+        </CodeListItem>
+        <CodeListItem CodedValue="BILATERAL">
+          <Decode>
+            <TranslatedText xml:lang="en">Bilateral</TranslatedText>
+          </Decode>
+        </CodeListItem>
+      </CodeList>
+      <CodeList OID="CL.BC.C25150" Name="Age (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C25150">
+        <CodeListItem CodedValue="AGE">
+          <Decode>
+            <TranslatedText xml:lang="en">Age</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C25150" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C25150" />
+      </CodeList>
+      <CodeList OID="CL.BC.C28421" Name="Sex (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C28421">
+        <CodeListItem CodedValue="SEX">
+          <Decode>
+            <TranslatedText xml:lang="en">Sex</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C28421" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C28421" />
+      </CodeList>
+      <CodeList OID="CL.BC.C25208" Name="Body Weight (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C25208">
+        <CodeListItem CodedValue="WEIGHT">
+          <Decode>
+            <TranslatedText xml:lang="en">Body Weight</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C25208" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C25208" />
+      </CodeList>
+      <CodeList OID="CL.BC.C25298" Name="Systolic Blood Pressure (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C25298">
+        <CodeListItem CodedValue="SYSBP">
+          <Decode>
+            <TranslatedText xml:lang="en">Systolic Blood Pressure</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C25298" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C25298" />
+      </CodeList>
+      <CodeList OID="CL.BC.C25299" Name="Diastolic Blood Pressure (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C25299">
+        <CodeListItem CodedValue="DIABP">
+          <Decode>
+            <TranslatedText xml:lang="en">Diastolic Blood Pressure</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C25299" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C25299" />
+      </CodeList>
+      <CodeList OID="CL.BC.C49677" Name="Heart Rate (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C49677">
+        <CodeListItem CodedValue="HR">
+          <Decode>
+            <TranslatedText xml:lang="en">Heart Rate</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C49677" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C49677" />
+      </CodeList>
+      <CodeList OID="CL.BC.C25206" Name="Body Temperature (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C25206">
+        <CodeListItem CodedValue="TEMP">
+          <Decode>
+            <TranslatedText xml:lang="en">Body Temperature</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C25206" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C25206" />
+      </CodeList>
+      <CodeList OID="CL.BC.C49678" Name="Respiratory Rate (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C49678">
+        <CodeListItem CodedValue="RESP">
+          <Decode>
+            <TranslatedText xml:lang="en">Respiratory Rate</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C49678" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C49678" />
+      </CodeList>
+      <CodeList OID="CL.BC.C100391" Name="QTcF Interval (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C100391">
+        <CodeListItem CodedValue="QTCF">
+          <Decode>
+            <TranslatedText xml:lang="en">QTcF Interval</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C100391" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C100391" />
+      </CodeList>
+      <CodeList OID="CL.BC.C105721" Name="ECOG Performance Status (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C105721">
+        <CodeListItem CodedValue="ECOG">
+          <Decode>
+            <TranslatedText xml:lang="en">ECOG Performance Status</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C105721" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C105721" />
+      </CodeList>
+      <CodeList OID="CL.BC.C25347" Name="Height (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C25347">
+        <CodeListItem CodedValue="HEIGHT">
+          <Decode>
+            <TranslatedText xml:lang="en">Height</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C25347" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C25347" />
+      </CodeList>
+      <CodeList OID="CL.BC.C64433" Name="Alanine Aminotransferase Measurement (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C64433">
+        <CodeListItem CodedValue="ALT">
+          <Decode>
+            <TranslatedText xml:lang="en">Alanine Aminotransferase Measurement</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C64433" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C64433" />
+      </CodeList>
+      <CodeList OID="CL.BC.C64467" Name="Aspartate Aminotransferase Measurement (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C64467">
+        <CodeListItem CodedValue="AST">
+          <Decode>
+            <TranslatedText xml:lang="en">Aspartate Aminotransferase Measurement</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C64467" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C64467" />
+      </CodeList>
+      <CodeList OID="CL.BC.C64432" Name="Alkaline Phosphatase Measurement (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C64432">
+        <CodeListItem CodedValue="ALP">
+          <Decode>
+            <TranslatedText xml:lang="en">Alkaline Phosphatase Measurement</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C64432" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C64432" />
+      </CodeList>
+      <CodeList OID="CL.BC.C64483" Name="Total Bilirubin Measurement (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C64483">
+        <CodeListItem CodedValue="BILI">
+          <Decode>
+            <TranslatedText xml:lang="en">Total Bilirubin Measurement</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C64483" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C64483" />
+      </CodeList>
+      <CodeList OID="CL.BC.C64848" Name="Hemoglobin Measurement (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C64848">
+        <CodeListItem CodedValue="HGB">
+          <Decode>
+            <TranslatedText xml:lang="en">Hemoglobin Measurement</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C64848" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C64848" />
+      </CodeList>
+      <CodeList OID="CL.BC.C51948" Name="Leukocyte Count (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C51948">
+        <CodeListItem CodedValue="WBC">
+          <Decode>
+            <TranslatedText xml:lang="en">Leukocyte Count</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C51948" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C51948" />
+      </CodeList>
+      <CodeList OID="CL.BC.C64827" Name="Absolute Neutrophil Count (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C64827">
+        <CodeListItem CodedValue="NEUT">
+          <Decode>
+            <TranslatedText xml:lang="en">Absolute Neutrophil Count</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C64827" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C64827" />
+      </CodeList>
+      <CodeList OID="CL.BC.C51951" Name="Platelet Count (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C51951">
+        <CodeListItem CodedValue="PLAT">
+          <Decode>
+            <TranslatedText xml:lang="en">Platelet Count</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C51951" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C51951" />
+      </CodeList>
+      <CodeList OID="CL.BC.C41331" Name="Adverse Event (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C41331">
+        <CodeListItem CodedValue="AETERM">
+          <Decode>
+            <TranslatedText xml:lang="en">Adverse Event</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C41331" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C41331" />
+      </CodeList>
+      <CodeList OID="CL.BC.C41341" Name="Toxicity Grade (USDM Biomedical Concept)" DataType="text" def:StandardOID="STD.CT.NCI" def:CommentOID="COM.BC.C41341">
+        <CodeListItem CodedValue="AETOXGR">
+          <Decode>
+            <TranslatedText xml:lang="en">Toxicity Grade</TranslatedText>
+          </Decode>
+          <Alias Context="nci:ExtCodeID" Name="C41341" />
+        </CodeListItem>
+        <Alias Context="nci:ExtCodeID" Name="C41341" />
+      </CodeList>
+      <def:CommentDef OID="COM.ITEM.Inclusion_Status">
+        <Description>
+          <TranslatedText xml:lang="en">Page 24 | BBox [0.1399, 0.454, 0.3905, 0.466] | Quote "5.1 Inclusion criteria"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Exclusion_Status">
+        <Description>
+          <TranslatedText xml:lang="en">Page 24 | BBox [0.1391, 0.1316, 0.8859, 0.1802] | Quote "5.1 Exclusion criteria"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Informed_Consent_Status">
+        <Description>
+          <TranslatedText xml:lang="en">Page 11 | BBox [0.6061, 0.2641, 0.7966, 0.4854] | Quote "informed consent must be ob study , or primary location from whe taset, a spreadsheet or even a patient) ention administered to the sub of the study drug(s) prior to the eason; may or may not also be "</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Age">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c25150 (NCIt: C25150 - Age) | Page 38 | BBox [0.8133, 0.3555, 0.8379, 0.3831] | Quote "N/A"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Sex">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c28421 (NCIt: C28421 - Sex) | Page 38 | BBox [0.8133, 0.3555, 0.8379, 0.3831] | Quote "N/A"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Prior_Medication">
+        <Description>
+          <TranslatedText xml:lang="en">Page 3 | BBox [0.1355, 0.0761, 0.882, 0.9139] | Quote "6.2.1 Prohibited medication"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Concomitant_Therapy">
+        <Description>
+          <TranslatedText xml:lang="en">Page 3 | BBox [0.1355, 0.0761, 0.882, 0.9139] | Quote "6.2.2 Concomitant therapy"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Drug_Administration_Record">
+        <Description>
+          <TranslatedText xml:lang="en">Page 22 | BBox [0.1399, 0.5773, 0.8557, 0.6085] | Quote "Drug administration record for dosing of osilodrostat will be completed at baseline and during treatment visits"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Dose_Modification">
+        <Description>
+          <TranslatedText xml:lang="en">Page 26 | BBox [0.1389, 0.3996, 0.8859, 0.4308] | Quote "the investigator can change the dose and frequency of osilodrostat administration based upon the subject ' s response but should not exceed 30 mg b.i.d."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Dose_Interruption">
+        <Description>
+          <TranslatedText xml:lang="en">Page 46 | BBox [0.1747, 0.571, 0.4232, 0.5847] | Quote "Drug interrupted/withdrawn"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Missed_Dose_Definition">
+        <Description>
+          <TranslatedText xml:lang="en">Page 26 | BBox [0.1391, 0.4419, 0.8859, 0.5604] | Quote "A missed dose is defined as a case when the dose is not taken within 4 hours after the usual dosing time."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Prohibited_Medication_List">
+        <Description>
+          <TranslatedText xml:lang="en">Page 3 | BBox [0.1355, 0.0761, 0.882, 0.9139] | Quote "Prohibited medication"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Permitted_Concomitant_Therapy_List">
+        <Description>
+          <TranslatedText xml:lang="en">Page 27 | BBox [0.1397, 0.5645, 0.5096, 0.5785] | Quote "Permitted concomitant therapy"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Pituitary_MRI">
+        <Description>
+          <TranslatedText xml:lang="en">Page 25 | BBox [0.1392, 0.1316, 0.4417, 0.1453] | Quote "Pituitary MRI is used to monitor structural/functional changes."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.ECG">
+        <Description>
+          <TranslatedText xml:lang="en">Page 25 | BBox [0.1392, 0.1316, 0.4417, 0.1453] | Quote "ECG is performed as part of the safety monitoring protocol."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Physical_Examination">
+        <Description>
+          <TranslatedText xml:lang="en">Page 3 | BBox [0.1355, 0.0761, 0.882, 0.9139] | Quote "Physical examination is part of the safety monitoring protocol."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Vital_Signs_Monitoring">
+        <Description>
+          <TranslatedText xml:lang="en">Page 25 | BBox [0.1392, 0.1316, 0.4417, 0.1453] | Quote "Vital signs are monitored to assess physiological stability."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Laboratory_Testing">
+        <Description>
+          <TranslatedText xml:lang="en">Page 25 | BBox [0.1392, 0.1316, 0.4417, 0.1453] | Quote "Laboratory data collection is central to assessing drug response and safety."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Adverse_Event_Assessment">
+        <Description>
+          <TranslatedText xml:lang="en">Page 25 | BBox [0.1392, 0.1316, 0.4417, 0.1453] | Quote "Safety assessment includes non-directive questioning for AEs/SAEs."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Medication_Administration">
+        <Description>
+          <TranslatedText xml:lang="en">Page 25 | BBox [0.1392, 0.1316, 0.4417, 0.1453] | Quote "All observations, medication administration, and event occurrences must be meticulously recorded in the Case Report Form (CRF)."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Medication_Return">
+        <Description>
+          <TranslatedText xml:lang="en">Page 25 | BBox [0.1392, 0.1316, 0.4417, 0.1453] | Quote "Medication return is required at the final visit for investigational product reconciliation."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Weight">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c25208 (NCIt: C25208 - Body Weight) | Page 41 | BBox [0.1397, 0.3357, 0.5245, 0.3499] | Quote "Body weight and blood pressure"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.SYSBP">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c25298 (NCIt: C25298 - Systolic Blood Pressure) | Page 41 | BBox [0.1397, 0.3357, 0.5245, 0.3499] | Quote "Body weight and blood pressure"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.DIABP">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c25299 (NCIt: C25299 - Diastolic Blood Pressure) | Page 41 | BBox [0.1397, 0.3357, 0.5245, 0.3499] | Quote "Body weight and blood pressure"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.ECG_Assessment">
+        <Description>
+          <TranslatedText xml:lang="en">Page 38 | BBox [0.0938, 0.4218, 1.0, 0.8771] | Quote "12 Lead safety ECG assessment"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.HR">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c49677 (NCIt: C49677 - Heart Rate) | Page 41 | BBox [0.1397, 0.3357, 0.5245, 0.3499] | Quote "Body weight and blood pressure"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.TEMP">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c25206 (NCIt: C25206 - Body Temperature) | Page 41 | BBox [0.1397, 0.3357, 0.5245, 0.3499] | Quote "Body weight and blood pressure"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.RESP">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c49678 (NCIt: C49678 - Respiratory Rate) | Page 41 | BBox [0.1397, 0.3357, 0.5245, 0.3499] | Quote "Body weight and blood pressure"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.ECG_12Lead">
+        <Description>
+          <TranslatedText xml:lang="en">Page 38 | BBox [0.0938, 0.4218, 1.0, 0.8771] | Quote "12 Lead safety ECG assessment"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.QTC">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c100391 (NCIt: C100391 - QTcF Interval) | Page 38 | BBox [0.0938, 0.4218, 1.0, 0.8771] | Quote "ECG monitoring"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.VentricularRate">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c49677 (NCIt: C49677 - Heart Rate) | Page 38 | BBox [0.0938, 0.4218, 1.0, 0.8771] | Quote "ECG monitoring"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.ECG_Interpretation">
+        <Description>
+          <TranslatedText xml:lang="en">Page 38 | BBox [0.0938, 0.4218, 1.0, 0.8771] | Quote "ECG monitoring"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.CompletePhysicalExam">
+        <Description>
+          <TranslatedText xml:lang="en">Page 3 | BBox [0.1355, 0.0761, 0.882, 0.9139] | Quote "physical examinations"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.ECOG_PS">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c105721 (NCIt: C105721 - ECOG Performance Status) | Page 3 | BBox [0.1355, 0.0761, 0.882, 0.9139] | Quote "physical examinations"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.HEIGHT">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c25347 (NCIt: C25347 - Height) | Page 3 | BBox [0.1355, 0.0761, 0.882, 0.9139] | Quote "physical examinations"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Hematology">
+        <Description>
+          <TranslatedText xml:lang="en">Page 38 | BBox [0.0938, 0.4218, 1.0, 0.8771] | Quote "Hematology | D | 8.4.3 | x |"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.ALT">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c64433 (NCIt: C64433 - Alanine Aminotransferase Measurement) | Page 32 | BBox [0.1376, 0.1269, 0.8913, 0.7148] | Quote "total bilirubin increase to the defined threshold concurrently with ALT/AST increase to the defined threshold."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.AST">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c64467 (NCIt: C64467 - Aspartate Aminotransferase Measurement) | Page 32 | BBox [0.1376, 0.1269, 0.8913, 0.7148] | Quote "total bilirubin increase to the defined threshold concurrently with ALT/AST increase to the defined threshold."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.ALP">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c64432 (NCIt: C64432 - Alkaline Phosphatase Measurement) | Page 32 | BBox [0.1376, 0.1269, 0.8913, 0.7148] | Quote "ALP elevation (&gt;2xULN and R value (ALT/ALP in x ULN) &lt; 2)."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.BILI">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c64483 (NCIt: C64483 - Total Bilirubin Measurement) | Page 32 | BBox [0.1376, 0.1269, 0.8913, 0.7148] | Quote "total bilirubin increase to the defined threshold concurrently with ALT/AST increase to the defined threshold."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.HGB">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c64848 (NCIt: C64848 - Hemoglobin Measurement) | Page 38 | BBox [0.0938, 0.4218, 1.0, 0.8771] | Quote "Hematology | D | 8.4.3 | x |"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.WBC">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c51948 (NCIt: C51948 - Leukocyte Count) | Page 38 | BBox [0.0938, 0.4218, 1.0, 0.8771] | Quote "Hematology | D | 8.4.3 | x |"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.ANC">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c64827 (NCIt: C64827 - Absolute Neutrophil Count) | Page 38 | BBox [0.0938, 0.4218, 1.0, 0.8771] | Quote "Hematology | D | 8.4.3 | x |"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.PLAT">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c51951 (NCIt: C51951 - Platelet Count) | Page 38 | BBox [0.0938, 0.4218, 1.0, 0.8771] | Quote "Hematology | D | 8.4.3 | x |"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Plasma_ACTH">
+        <Description>
+          <TranslatedText xml:lang="en">Page 41 | BBox [0.1389, 0.5808, 0.8908, 0.7165] | Quote "Plasma ACTH"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Serum_Cortisol">
+        <Description>
+          <TranslatedText xml:lang="en">Page 41 | BBox [0.1389, 0.5808, 0.8908, 0.7165] | Quote "serum cortisol as clinically indicated"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.11-deoxycortisol">
+        <Description>
+          <TranslatedText xml:lang="en">Page 41 | BBox [0.1389, 0.5808, 0.8908, 0.7165] | Quote "11-deoxycortisol"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.11-deoxycorticosterone">
+        <Description>
+          <TranslatedText xml:lang="en">Page 41 | BBox [0.1389, 0.5808, 0.8908, 0.7165] | Quote "11 deoxycorticosterone"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Serum_Potassium">
+        <Description>
+          <TranslatedText xml:lang="en">Page 43 | BBox [0.1747, 0.2854, 0.5812, 0.2991] | Quote "Hyperkalemia (serum potassium &gt; 6.0 mmol/L)"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Urine_Free_Cortisol">
+        <Description>
+          <TranslatedText xml:lang="en">Page 41 | BBox [0.1389, 0.5808, 0.8908, 0.7165] | Quote "urine free cortisol (two 24-hour urine specimens collected)"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.CBC">
+        <Description>
+          <TranslatedText xml:lang="en">Page 41 | BBox [0.1389, 0.5808, 0.8908, 0.7165] | Quote "cell count with differential, (monocytes, eosinophils, basophils, neutrophils, lymphocytes), and platelet count)"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Testosterone">
+        <Description>
+          <TranslatedText xml:lang="en">Page 41 | BBox [0.1389, 0.5808, 0.8908, 0.7165] | Quote "testosterone"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Pregnancy_Test">
+        <Description>
+          <TranslatedText xml:lang="en">Page 38 | BBox [0.0938, 0.4218, 1.0, 0.8771] | Quote "Urine pregnancy testing (if positive, serum pregnancy test required) – WOCBP only"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Adverse_Event_Definition">
+        <Description>
+          <TranslatedText xml:lang="en">Page 45 | BBox [0.1405, 0.5947, 0.7869, 0.6101] | Quote "Definition of adverse events and reporting requirements"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Serious_Adverse_Event_Definition">
+        <Description>
+          <TranslatedText xml:lang="en">Page 47 | BBox [0.1405, 0.2682, 0.4395, 0.2793] | Quote "Serious adverse events"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.SAE_Reporting_Criteria_-_Medical_Significance">
+        <Description>
+          <TranslatedText xml:lang="en">Page 47 | BBox [0.1391, 0.8577, 0.8859, 0.8859] | Quote "will be assessed as serious under "medically significant" if other seriousness criteria are not met"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.SAE_Reporting_Criteria_-_Infectious_Agent">
+        <Description>
+          <TranslatedText xml:lang="en">Page 47 | BBox [0.1391, 0.8577, 0.8859, 0.8859] | Quote "Any suspected transmission via a medicinal product of an infectious agent is also considered a serious adverse reaction"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.SAE_Reporting_Criteria_-_Misuse_Abuse">
+        <Description>
+          <TranslatedText xml:lang="en">Page 47 | BBox [0.1399, 0.1326, 0.4861, 0.1463] | Quote "All reports of intentional misuse and abuse of the product are also considered serious adverse event"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.AE_Collection_Scope">
+        <Description>
+          <TranslatedText xml:lang="en">Page 20 | BBox [0.1391, 0.5726, 0.8859, 0.6037] | Quote "All adverse events and serious adverse events, including pregnancy, will be collected throughout the study"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.AETERM">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c41331 (NCIt: C41331 - Adverse Event) | Page 45 | BBox [0.1405, 0.5947, 0.7869, 0.6101] | Quote "Definition of adverse events and reporting requirements"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.AETOXGR">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c41341 (NCIt: C41341 - Toxicity Grade) | Page 45 | BBox [0.1405, 0.5947, 0.7869, 0.6101] | Quote "Definition of adverse events and reporting requirements"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.AESTDAT">
+        <Description>
+          <TranslatedText xml:lang="en">Page 45 | BBox [0.1405, 0.5947, 0.7869, 0.6101] | Quote "Definition of adverse events and reporting requirements"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.AEENDAT">
+        <Description>
+          <TranslatedText xml:lang="en">Page 45 | BBox [0.1405, 0.5947, 0.7869, 0.6101] | Quote "Definition of adverse events and reporting requirements"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.AEOUT">
+        <Description>
+          <TranslatedText xml:lang="en">Page 45 | BBox [0.1405, 0.5947, 0.7869, 0.6101] | Quote "Definition of adverse events and reporting requirements"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Study_Completion">
+        <Description>
+          <TranslatedText xml:lang="en">Page 3 | BBox [0.1355, 0.0761, 0.882, 0.9139] | Quote "Study discontinuation and completion"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Study_Discontinuation_Early">
+        <Description>
+          <TranslatedText xml:lang="en">Page 32 | BBox [0.1394, 0.7254, 0.8859, 0.7566] | Quote "If the subject has interruption of osilodrostat for more than 4 weeks, the investigator should consider early discontinuation from the study."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Withdrawal_of_Informed_Consent">
+        <Description>
+          <TranslatedText xml:lang="en">Page 44 | BBox [0.1392, 0.396, 0.8859, 0.4271] | Quote "Subjects may voluntarily withdraw consent to participate in the study for any reason at any time."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Loss_to_Follow-Up">
+        <Description>
+          <TranslatedText xml:lang="en">Page 44 | BBox [0.1392, 0.8309, 0.8859, 0.9145] | Quote "A subject should not be considered as lost to follow-up until due diligence has been completed ."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Sponsor-Initiated_Study_Termination">
+        <Description>
+          <TranslatedText xml:lang="en">Page 45 | BBox [0.1389, 0.1566, 0.8859, 0.3271] | Quote "The study can be terminated by Recordati at any time for any reason. This may include reasons related to the benefit/ risk assessment of participating in the study, practical reasons (including slow e"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.Study_Treatment_Discontinuation">
+        <Description>
+          <TranslatedText xml:lang="en">Page 11 | BBox [0.1369, 0.1463, 0.8819, 0.5706] | Quote "When the subject permanently stops taking any of the study drug(s) prior to the defined study treatment completion date (if any) for any reason; may or may not also be the point/time of study disconti"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.BMI">
+        <Description>
+          <TranslatedText xml:lang="en">Page 41 | BBox [0.1397, 0.3357, 0.5245, 0.3499] | Quote "Body weight and blood pressure"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.BSA">
+        <Description>
+          <TranslatedText xml:lang="en">Page 41 | BBox [0.1397, 0.3357, 0.5245, 0.3499] | Quote "Body weight and blood pressure"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.BSA_DUBOIS">
+        <Description>
+          <TranslatedText xml:lang="en">Page 41 | BBox [0.1397, 0.3357, 0.5245, 0.3499] | Quote "Body weight and blood pressure"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.IBW">
+        <Description>
+          <TranslatedText xml:lang="en">Page 41 | BBox [0.1397, 0.3357, 0.5245, 0.3499] | Quote "Body weight and blood pressure"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.ABW">
+        <Description>
+          <TranslatedText xml:lang="en">Page 41 | BBox [0.1397, 0.3357, 0.5245, 0.3499] | Quote "Body weight and blood pressure"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.MAP">
+        <Description>
+          <TranslatedText xml:lang="en">Page 41 | BBox [0.1397, 0.3357, 0.5245, 0.3499] | Quote "Body weight and blood pressure"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.PP">
+        <Description>
+          <TranslatedText xml:lang="en">Page 41 | BBox [0.1397, 0.3357, 0.5245, 0.3499] | Quote "Body weight and blood pressure"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.QTCF">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c100391 (NCIt: C100391 - QTcF Interval) | Page 25 | BBox [0.1392, 0.1316, 0.4417, 0.1453] | Quote "ECG is performed as part of the safety monitoring protocol."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.QTCB">
+        <Description>
+          <TranslatedText xml:lang="en">Page 25 | BBox [0.1392, 0.1316, 0.4417, 0.1453] | Quote "ECG is performed as part of the safety monitoring protocol."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.QTCF_CHG">
+        <Description>
+          <TranslatedText xml:lang="en">Page 25 | BBox [0.1392, 0.1316, 0.4417, 0.1453] | Quote "ECG is performed as part of the safety monitoring protocol."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.ALC">
+        <Description>
+          <TranslatedText xml:lang="en">Page 38 | BBox [0.0938, 0.4218, 1.0, 0.8771] | Quote "Hematology | D | 8.4.3 | x |"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.NLR">
+        <Description>
+          <TranslatedText xml:lang="en">Page 38 | BBox [0.0938, 0.4218, 1.0, 0.8771] | Quote "Hematology | D | 8.4.3 | x |"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.ULN_RATIO">
+        <Description>
+          <TranslatedText xml:lang="en">Page 32 | BBox [0.1376, 0.1269, 0.8913, 0.7148] | Quote "total bilirubin increase to the defined threshold concurrently with ALT/AST increase to the defined threshold."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.AST_ALT_RATIO">
+        <Description>
+          <TranslatedText xml:lang="en">Page 32 | BBox [0.1376, 0.1269, 0.8913, 0.7148] | Quote "total bilirubin increase to the defined threshold concurrently with ALT/AST increase to the defined threshold."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.BILI_ULN_RATIO">
+        <Description>
+          <TranslatedText xml:lang="en">Page 32 | BBox [0.1376, 0.1269, 0.8913, 0.7148] | Quote "total bilirubin increase to the defined threshold concurrently with ALT/AST increase to the defined threshold."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.HYS_LAW_FLAG">
+        <Description>
+          <TranslatedText xml:lang="en">Page 32 | BBox [0.1376, 0.1269, 0.8913, 0.7148] | Quote "total bilirubin increase to the defined threshold concurrently with ALT/AST increase to the defined threshold."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.ANION_GAP">
+        <Description>
+          <TranslatedText xml:lang="en">Page 43 | BBox [0.1747, 0.2854, 0.5812, 0.2991] | Quote "Hyperkalemia (serum potassium &gt; 6.0 mmol/L)"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.FIB4">
+        <Description>
+          <TranslatedText xml:lang="en">Page 32 | BBox [0.1376, 0.1269, 0.8913, 0.7148] | Quote "total bilirubin increase to the defined threshold concurrently with ALT/AST increase to the defined threshold."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.DOSE_CALC">
+        <Description>
+          <TranslatedText xml:lang="en">Page 22 | BBox [0.1399, 0.5773, 0.8557, 0.6085] | Quote "Drug administration record for dosing of osilodrostat will be completed at baseline and during treatment visits"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.RDI">
+        <Description>
+          <TranslatedText xml:lang="en">Page 22 | BBox [0.1399, 0.5773, 0.8557, 0.6085] | Quote "Drug administration record for dosing of osilodrostat will be completed at baseline and during treatment visits"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.CUM_DOSE">
+        <Description>
+          <TranslatedText xml:lang="en">Page 22 | BBox [0.1399, 0.5773, 0.8557, 0.6085] | Quote "Drug administration record for dosing of osilodrostat will be completed at baseline and during treatment visits"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.COMPLIANCE_PCT">
+        <Description>
+          <TranslatedText xml:lang="en">Page 22 | BBox [0.1399, 0.5773, 0.8557, 0.6085] | Quote "Drug administration record for dosing of osilodrostat will be completed at baseline and during treatment visits"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.SOD">
+        <Description>
+          <TranslatedText xml:lang="en">Page 25 | BBox [0.1392, 0.1316, 0.4417, 0.1453] | Quote "Pituitary MRI is used to monitor structural/functional changes."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.PCT_NADIR">
+        <Description>
+          <TranslatedText xml:lang="en">Page 25 | BBox [0.1392, 0.1316, 0.4417, 0.1453] | Quote "Pituitary MRI is used to monitor structural/functional changes."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.AGE">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c25150 (NCIt: C25150 - Age) | Page 11 | BBox [0.6061, 0.2641, 0.7966, 0.4854] | Quote "informed consent must be ob study , or primary location from whe taset, a spreadsheet or even a patient) ention administered to the sub of the study drug(s) prior to the eason; may or may not also be "</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.STUDYDY">
+        <Description>
+          <TranslatedText xml:lang="en">Page 24 | BBox [0.1399, 0.454, 0.3905, 0.466] | Quote "5.1 Inclusion criteria"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.AEDUR">
+        <Description>
+          <TranslatedText xml:lang="en">Page 25 | BBox [0.1392, 0.1316, 0.4417, 0.1453] | Quote "Safety assessment includes non-directive questioning for AEs/SAEs."</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.TRTDURD">
+        <Description>
+          <TranslatedText xml:lang="en">Page 22 | BBox [0.1399, 0.5773, 0.8557, 0.6085] | Quote "Drug administration record for dosing of osilodrostat will be completed at baseline and during treatment visits"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.ITEM.PCHG">
+        <Description>
+          <TranslatedText xml:lang="en">Page 41 | BBox [0.1397, 0.3357, 0.5245, 0.3499] | Quote "Body weight and blood pressure"</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C25150">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c25150 (NCIt: C25150 - Age) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C25150</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C28421">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c28421 (NCIt: C28421 - Sex) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C28421</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C25208">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c25208 (NCIt: C25208 - Body Weight) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C25208</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C25298">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c25298 (NCIt: C25298 - Systolic Blood Pressure) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C25298</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C25299">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c25299 (NCIt: C25299 - Diastolic Blood Pressure) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C25299</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C49677">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c49677 (NCIt: C49677 - Heart Rate) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C49677</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C25206">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c25206 (NCIt: C25206 - Body Temperature) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C25206</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C49678">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c49678 (NCIt: C49678 - Respiratory Rate) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C49678</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C100391">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c100391 (NCIt: C100391 - QTcF Interval) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C100391</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C105721">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c105721 (NCIt: C105721 - ECOG Performance Status) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C105721</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C25347">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c25347 (NCIt: C25347 - Height) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C25347</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C64433">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c64433 (NCIt: C64433 - Alanine Aminotransferase Measurement) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C64433</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C64467">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c64467 (NCIt: C64467 - Aspartate Aminotransferase Measurement) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C64467</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C64432">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c64432 (NCIt: C64432 - Alkaline Phosphatase Measurement) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C64432</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C64483">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c64483 (NCIt: C64483 - Total Bilirubin Measurement) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C64483</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C64848">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c64848 (NCIt: C64848 - Hemoglobin Measurement) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C64848</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C51948">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c51948 (NCIt: C51948 - Leukocyte Count) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C51948</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C64827">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c64827 (NCIt: C64827 - Absolute Neutrophil Count) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C64827</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C51951">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c51951 (NCIt: C51951 - Platelet Count) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C51951</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C41331">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c41331 (NCIt: C41331 - Adverse Event) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C41331</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:CommentDef OID="COM.BC.C41341">
+        <Description>
+          <TranslatedText xml:lang="en">USDM Biomedical Concept: bc_c41341 (NCIt: C41341 - Toxicity Grade) | Reference: https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C41341</TranslatedText>
+        </Description>
+      </def:CommentDef>
+      <def:leaf ID="LF.PROTOCOL" xlink:href="a7bb1e1dc43dd0b8925769f29a8db6e358948e033011e4f4469e66a201d2e105.pdf">
+        <def:title>Protocol Source Document (a7bb1e1dc43dd0b8925769f29a8db6e358948e033011e4f4469e66a201d2e105)</def:title>
+      </def:leaf>
+    </MetaDataVersion>
+  </Study>
+</ODM>

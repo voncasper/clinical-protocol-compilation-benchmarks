@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+  <title>NCT04778397 Benchmark - Sovereign Study Dossier</title>
+  <!-- MIT License | VonCasper Solutions G-Flow Makoto Offidia Sovereign Study Dossier Shell | Zero-Egress Offline HTML5 -->
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f6;
+      --border: #dde2ea;
+      --text: #161b26;
+      --text-muted: #5b6475;
+      --brand: #F15A24;
+      --brand-soft: rgba(241, 90, 36, 0.12);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --err: #b91c1c;
+      --err-soft: rgba(185, 28, 28, 0.12);
+      --link: #0f52ba;
+      --shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-alt: #1f2630;
+      --border: #2c3543;
+      --text: #e6edf3;
+      --text-muted: #93a1b5;
+      --brand: #F15A24;
+      --brand-soft: rgba(241, 90, 36, 0.2);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.16);
+      --link: #60a5fa;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .app-shell {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title { font-weight: 700; font-size: 14px; letter-spacing: 0.01em; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); }
+    .search-box {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--brand); }
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 8px 0 4px;
+    }
+    .accordion-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 6px 4px;
+      margin: 8px 0 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+    .accordion-toggle:hover { color: var(--brand); }
+    .sub-accordion-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 6px 8px;
+      margin-top: 2px;
+      border: none;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sub-accordion-toggle:hover { color: var(--brand); }
+    .sub-accordion-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-left: 8px;
+      margin: 2px 0 4px;
+    }
+    .artifact-link {
+      color: var(--link);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .artifact-link:hover {
+      color: var(--brand);
+      text-decoration: underline;
+    }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: var(--surface-alt); }
+    .nav-btn.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 600;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .pill.ok { background: var(--ok-soft); color: var(--ok); }
+    .pill.warn { background: var(--warn-soft); color: var(--warn); }
+    .pill.err { background: var(--err-soft); color: var(--err); }
+    .pill.brand { background: var(--brand-soft); color: var(--brand); }
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar-meta { display: flex; flex-direction: column; min-width: 0; }
+    .topbar-title {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-sub { font-size: 12px; color: var(--text-muted); }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn.primary {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+    .btn.primary:hover { opacity: 0.92; }
+    .content {
+      padding: 24px;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-value { font-size: 24px; font-weight: 700; margin-top: 4px; }
+    .section-title { font-size: 16px; font-weight: 700; margin: 0 0 12px; }
+    .muted { color: var(--text-muted); font-size: 13px; }
+    .mono { font-family: var(--mono); font-size: 12px; word-break: break-all; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .table-wrap { overflow-x: auto; }
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      margin: 3px 4px 3px 0;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--link);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .link-chip:hover { border-color: var(--brand); color: var(--brand); }
+    .soa-toggle { display: inline-flex; gap: 6px; margin-bottom: 12px; }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-track {
+      background: var(--surface-alt);
+      border-radius: 8px;
+      height: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .timeline-bar {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 6px;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .notes-input {
+      width: 100%;
+      min-height: 78px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13px;
+      resize: vertical;
+    }
+    .note-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+    .status-banner {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .status-banner.ok { background: var(--ok-soft); color: var(--ok); }
+    .status-banner.warn { background: var(--warn-soft); color: var(--warn); }
+    .status-banner.err { background: var(--err-soft); color: var(--err); }
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-header">
+        <!-- VonCasper Solutions Canonical 1,2,3-Vicinal "The Tolu" Emblem (#F15A24) -->
+        <svg width="38" height="38" viewBox="36 36 184 184" aria-label="VonCasper Solutions The Tolu Emblem">
+          <defs>
+            <radialGradient id="vc-orange-glow-tolu" cx="38%" cy="38%" r="62%">
+              <stop offset="0%" stop-color="#FF8A5B" />
+              <stop offset="100%" stop-color="#F15A24" />
+            </radialGradient>
+          </defs>
+          <rect x="36" y="36" width="184" height="184" rx="34" fill="#141C14" />
+          <!-- 1,2,3-Vicinal Substituent Covalent Bonds (10, 12, 2 o'clock) -->
+          <line x1="93.4" y1="122" x2="63.9" y2="105" stroke="#F15A24" stroke-width="7.5" stroke-linecap="round" />
+          <line x1="128" y1="102" x2="128" y2="64" stroke="#F15A24" stroke-width="8.5" stroke-linecap="round" />
+          <line x1="162.6" y1="122" x2="192.1" y2="105" stroke="#F15A24" stroke-width="7.5" stroke-linecap="round" />
+          <!-- 6 o'clock Emerald Silicon Ground Trace & Pin -->
+          <line x1="128" y1="182" x2="128" y2="205" stroke="#2B7242" stroke-width="5.5" stroke-linecap="round" />
+          <circle cx="128" cy="206" r="4.5" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5" />
+          <!-- 6-Carbon Aromatic Benzene Hexagon Ring -->
+          <polygon points="128,102 162.6,122 162.6,162 128,182 93.4,162 93.4,122" fill="#141C14" stroke="#FFFFFF" stroke-width="9.5" stroke-linejoin="round" />
+          <polygon points="128,102 162.6,122 162.6,162 128,182 93.4,162 93.4,122" fill="none" stroke="#F15A24" stroke-width="6.5" stroke-linejoin="round" />
+          <!-- Inner Delocalized Aromatic Pi-Ring & Central Silicon Core -->
+          <circle cx="128" cy="142" r="23" fill="#111A13" stroke="#64C486" stroke-width="2.2" />
+          <circle cx="128" cy="142" r="13" fill="url(#vc-orange-glow-tolu)" stroke="#FFFFFF" stroke-width="2.2" />
+          <circle cx="128" cy="142" r="5" fill="#141C14" />
+          <circle cx="128" cy="142" r="2.2" fill="#FFFFFF" />
+          <!-- Aromatic Ring Carbon Vertex Nodes -->
+          <circle cx="128" cy="102" r="5" fill="#F15A24" stroke="#FFFFFF" stroke-width="1.5" />
+          <circle cx="162.6" cy="122" r="5" fill="#F15A24" stroke="#FFFFFF" stroke-width="1.5" />
+          <circle cx="93.4" cy="122" r="5" fill="#F15A24" stroke="#FFFFFF" stroke-width="1.5" />
+          <circle cx="162.6" cy="162" r="4" fill="#2B7242" stroke="#FFFFFF" stroke-width="1.4" />
+          <circle cx="93.4" cy="162" r="4" fill="#2B7242" stroke="#FFFFFF" stroke-width="1.4" />
+          <circle cx="128" cy="182" r="4" fill="#2B7242" stroke="#FFFFFF" stroke-width="1.4" />
+          <!-- Peripheral 1,2,3-Vicinal Methyl Spheres -->
+          <circle cx="63.9" cy="105" r="14" fill="url(#vc-orange-glow-tolu)" stroke="#FFFFFF" stroke-width="2.8" />
+          <circle cx="128" cy="64" r="17" fill="url(#vc-orange-glow-tolu)" stroke="#FFFFFF" stroke-width="3.0" />
+          <circle cx="192.1" cy="105" r="14" fill="url(#vc-orange-glow-tolu)" stroke="#FFFFFF" stroke-width="2.8" />
+        </svg>
+        <div>
+          <div class="brand-title">Sovereign Study Dossier</div>
+          <div class="brand-sub">VonCasper G-Flow &middot; Offline MIT</div>
+        </div>
+      </div>
+
+      <input id="search-input" class="search-box" type="search" placeholder="Search visits, forms, items, checks..." aria-label="Search dossier pages">
+
+      <div id="sidebar-nav"></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-meta">
+          <div id="topbar-title" class="topbar-title">Loading Sovereign Study Dossier...</div>
+          <div id="topbar-sub" class="topbar-sub">Zero-Egress Air-Gapped Workspace</div>
+        </div>
+        <div class="topbar-actions">
+          <span id="lock-badge" class="pill">DRAFT</span>
+          <span class="pill" title="Static 21 CFR Part 11 Read-Only Report">READ-ONLY REPORT</span>
+          <button id="theme-toggle" class="btn" type="button">Dark Mode</button>
+        </div>
+      </header>
+
+      <main id="view-root" class="content"></main>
+    </div>
+  </div>
+
+  <script type="application/offidia+json" id="offidia-data">{"backlinks":{"form:FORM.AE":["visit:SE.V01","visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05","visit:SE.V06"],"form:FORM.BS":["visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05","visit:SE.V06"],"form:FORM.CM":["visit:SE.V01","visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05"],"form:FORM.DEMO":["visit:SE.V01"],"form:FORM.DS":["visit:SE.V05","visit:SE.V06"],"form:FORM.EG":["visit:SE.V01","visit:SE.V05"],"form:FORM.EX":["visit:SE.V02","visit:SE.V03","visit:SE.V04"],"form:FORM.IC":["visit:SE.V01"],"form:FORM.IE":["visit:SE.V01"],"form:FORM.LB":["visit:SE.V01","visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05"],"form:FORM.MH":["visit:SE.V01"],"form:FORM.PE":["visit:SE.V01","visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05"],"form:FORM.PK":["visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05","visit:SE.V06"],"form:FORM.PR":["visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05","visit:SE.V06"],"form:FORM.RS":["visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05","visit:SE.V06"],"form:FORM.VS":["visit:SE.V01","visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05"],"item:ITEM.ABW":["form:FORM.VS","prov:GROUND-ITEM.ABW-P124"],"item:ITEM.AEDUR":["form:FORM.AE","prov:GROUND-ITEM.AEDUR-P091"],"item:ITEM.AEENDAT":["form:FORM.AE","prov:GROUND-ITEM.AEENDAT-P091"],"item:ITEM.AEOUT":["form:FORM.AE","prov:GROUND-ITEM.AEOUT-P091"],"item:ITEM.AESTDAT":["form:FORM.AE","prov:GROUND-ITEM.AESTDAT-P091"],"item:ITEM.AETERM":["form:FORM.AE","prov:GROUND-ITEM.AETERM-P091"],"item:ITEM.AETOXGR":["form:FORM.AE","prov:GROUND-ITEM.AETOXGR-P091"],"item:ITEM.AGE":["form:FORM.DEMO","prov:GROUND-ITEM.AGE-P111"],"item:ITEM.BMI":["form:FORM.VS","prov:GROUND-ITEM.BMI-P124"],"item:ITEM.BSA":["form:FORM.VS","prov:GROUND-ITEM.BSA-P124"],"item:ITEM.BSA_DUBOIS":["form:FORM.VS","prov:GROUND-ITEM.BSA_DUBOIS-P124"],"item:ITEM.COMPLIANCE_PCT":["form:FORM.EX","prov:GROUND-ITEM.COMPLIANCE_PCT-P111"],"item:ITEM.CYP3A4 Interaction Restriction":["form:FORM.CM","prov:GROUND-ITEM.CYP3A4 Interaction Restriction-P011"],"item:ITEM.Completion Status":["form:FORM.DS","prov:GROUND-ITEM.Completion Status-P003"],"item:ITEM.Compliance Status":["form:FORM.DS","prov:GROUND-ITEM.Compliance Status-P111"],"item:ITEM.Consent Status":["form:FORM.DS","prov:GROUND-ITEM.Consent Status-P111"],"item:ITEM.Corticosteroid Restriction":["form:FORM.CM","prov:GROUND-ITEM.Corticosteroid Restriction-P011"],"item:ITEM.ECG_12Lead":["form:FORM.EG","prov:GROUND-ITEM.ECG_12Lead-P074"],"item:ITEM.ECG_Interpretation":["form:FORM.EG","prov:GROUND-ITEM.ECG_Interpretation-P131"],"item:ITEM.ECOG101_RSDAT":["form:FORM.RS"],"item:ITEM.ECOG101_RSORRES":["form:FORM.RS"],"item:ITEM.ECOG101_RSPERF":["form:FORM.RS"],"item:ITEM.ECOG_Status":["form:FORM.PE","prov:GROUND-ITEM.ECOG_Status-P134"],"item:ITEM.Financial Disclosure Procedure":["form:FORM.PR","prov:GROUND-ITEM.Financial Disclosure Procedure-P111"],"item:ITEM.GCP Compliance Procedure":["form:FORM.PR","prov:GROUND-ITEM.GCP Compliance Procedure-P111"],"item:ITEM.HeartRate":["form:FORM.VS","prov:GROUND-ITEM.HeartRate-P124"],"item:ITEM.Height":["form:FORM.VS","prov:GROUND-ITEM.Height-P124"],"item:ITEM.IBW":["form:FORM.VS","prov:GROUND-ITEM.IBW-P124"],"item:ITEM.Inclusion Criteria":["form:FORM.IE","prov:GROUND-ITEM.Inclusion Criteria-P111"],"item:ITEM.Informed Consent Procedure":["form:FORM.PR","prov:GROUND-ITEM.Informed Consent Procedure-P111"],"item:ITEM.Informed Consent Process":["form:FORM.EX","prov:GROUND-ITEM.Informed Consent Process-P111"],"item:ITEM.Informed Consent Requirement":["form:FORM.IC","prov:GROUND-ITEM.Informed Consent Requirement-P111"],"item:ITEM.PCHG":["form:FORM.VS","prov:GROUND-ITEM.PCHG-P124"],"item:ITEM.Permitted Concomitant Medications":["form:FORM.CM","prov:GROUND-ITEM.Permitted Concomitant Medications-P070"],"item:ITEM.PhysicalExam":["form:FORM.PE","prov:GROUND-ITEM.PhysicalExam-P124"],"item:ITEM.Prior Malignancy":["form:FORM.MH","prov:GROUND-ITEM.Prior Malignancy-P111"],"item:ITEM.Prohibited Concomitant Medications":["form:FORM.CM","prov:GROUND-ITEM.Prohibited Concomitant Medications-P070"],"item:ITEM.QTC":["form:FORM.EG","prov:GROUND-ITEM.QTC-P131"],"item:ITEM.QTCB":["form:FORM.EG","prov:GROUND-ITEM.QTCB-P074"],"item:ITEM.QTCF":["form:FORM.EG","prov:GROUND-ITEM.QTCF-P074"],"item:ITEM.QTCF_CHG":["form:FORM.EG","prov:GROUND-ITEM.QTCF_CHG-P074"],"item:ITEM.RespiratoryRate":["form:FORM.VS","prov:GROUND-ITEM.RespiratoryRate-P124"],"item:ITEM.SAE Reporting Process":["form:FORM.AE","prov:GROUND-ITEM.SAE Reporting Process-P093"],"item:ITEM.STUDYDY":["form:FORM.DS","prov:GROUND-ITEM.STUDYDY-P111"],"item:ITEM.Serious Adverse Event (SAE) Monitoring":["form:FORM.AE","prov:GROUND-ITEM.Serious Adverse Event (SAE) Monitoring-P091"],"item:ITEM.Sex":["form:FORM.DEMO","prov:GROUND-ITEM.Sex-P111"],"item:ITEM.Study Procedures Adherence":["form:FORM.EX","prov:GROUND-ITEM.Study Procedures Adherence-P111"],"item:ITEM.TEMP":["form:FORM.VS","prov:GROUND-ITEM.TEMP-P124"],"item:ITEM.Urinalysis":["form:FORM.LB","prov:GROUND-ITEM.Urinalysis-P074"],"item:ITEM.VentricularRate":["form:FORM.EG","prov:GROUND-ITEM.VentricularRate-P131"],"item:ITEM.Washout Period":["form:FORM.CM","prov:GROUND-ITEM.Washout Period-P011"],"item:ITEM.Weight":["form:FORM.VS","prov:GROUND-ITEM.Weight-P124"],"item:ITEM.Withdrawal Status":["form:FORM.DS","prov:GROUND-ITEM.Withdrawal Status-P111"]},"bundled_artifacts":[],"databases":{"assessments":[{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Adjusted Body Weight (ABW, kg)","oid":"ITEM.ABW","unit":"kg"},{"data_type":"integer","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"Adverse Event Duration (Days)","oid":"ITEM.AEDUR","unit":"days"},{"data_type":"date","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"Adverse Event End Date","oid":"ITEM.AEENDAT","unit":""},{"data_type":"text","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"Adverse Event Outcome","oid":"ITEM.AEOUT","unit":""},{"data_type":"date","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"Adverse Event Start Date","oid":"ITEM.AESTDAT","unit":""},{"data_type":"text","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"Reported Term for the Adverse Event","oid":"ITEM.AETERM","unit":""},{"data_type":"integer","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"NCI-CTCAE Toxicity Grade","oid":"ITEM.AETOXGR","unit":""},{"data_type":"text","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Subject Age at Informed Consent (Years)","oid":"ITEM.AGE","unit":""},{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Body Mass Index (BMI, kg/m²)","oid":"ITEM.BMI","unit":"kg/m²"},{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Body Surface Area - Mosteller (BSA, m²)","oid":"ITEM.BSA","unit":"m²"},{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Body Surface Area - DuBois (m²)","oid":"ITEM.BSA_DUBOIS","unit":"m²"},{"data_type":"float","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Treatment Dosing Compliance (%)","oid":"ITEM.COMPLIANCE_PCT","unit":"%"},{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"CYP3A4 Interaction Restriction","oid":"ITEM.CYP3A4 Interaction Restriction","unit":""},{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"Study Completion","oid":"ITEM.Completion Status","unit":""},{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"GCP and Financial Disclosure Compliance","oid":"ITEM.Compliance Status","unit":""},{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"Informed Consent Status","oid":"ITEM.Consent Status","unit":""},{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Corticosteroid Restriction","oid":"ITEM.Corticosteroid Restriction","unit":""},{"data_type":"text","form_oid":"FORM.EG","form_oids":["FORM.EG"],"name":"12-lead ECG (single)","oid":"ITEM.ECG_12Lead","unit":""},{"data_type":"text","form_oid":"FORM.EG","form_oids":["FORM.EG"],"name":"Overall Interpretation","oid":"ITEM.ECG_Interpretation","unit":""},{"data_type":"date","form_oid":"FORM.RS","form_oids":["FORM.RS"],"name":"Date of Assessment","oid":"ITEM.ECOG101_RSDAT","unit":""},{"data_type":"text","form_oid":"FORM.RS","form_oids":["FORM.RS"],"name":"ECOG1-Performance Status","oid":"ITEM.ECOG101_RSORRES","unit":""},{"data_type":"text","form_oid":"FORM.RS","form_oids":["FORM.RS"],"name":"Was the ECOG Performance Status assessment performed?","oid":"ITEM.ECOG101_RSPERF","unit":""},{"data_type":"integer","form_oid":"FORM.PE","form_oids":["FORM.PE"],"name":"ECOG performance status","oid":"ITEM.ECOG_Status","unit":""},{"data_type":"text","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Financial Disclosure Procedure","oid":"ITEM.Financial Disclosure Procedure","unit":""},{"data_type":"text","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"GCP Compliance Procedure","oid":"ITEM.GCP Compliance Procedure","unit":""},{"data_type":"integer","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Heart Rate","oid":"ITEM.HeartRate","unit":"bpm"},{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Height","oid":"ITEM.Height","unit":"cm"},{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Ideal Body Weight - Devine (IBW, kg)","oid":"ITEM.IBW","unit":"kg"},{"data_type":"text","form_oid":"FORM.IE","form_oids":["FORM.IE"],"name":"Inclusion Criteria","oid":"ITEM.Inclusion Criteria","unit":""},{"data_type":"text","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Informed Consent Procedure","oid":"ITEM.Informed Consent Procedure","unit":""},{"data_type":"text","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Informed Consent Process","oid":"ITEM.Informed Consent Process","unit":""},{"data_type":"text","form_oid":"FORM.IC","form_oids":["FORM.IC"],"name":"Informed Consent Requirement","oid":"ITEM.Informed Consent Requirement","unit":""},{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Percent Change from Baseline (%)","oid":"ITEM.PCHG","unit":"%"},{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Permitted Concomitant Medications","oid":"ITEM.Permitted Concomitant Medications","unit":""},{"data_type":"text","form_oid":"FORM.PE","form_oids":["FORM.PE"],"name":"Complete physical examination","oid":"ITEM.PhysicalExam","unit":""},{"data_type":"text","form_oid":"FORM.MH","form_oids":["FORM.MH"],"name":"Prior Malignancy","oid":"ITEM.Prior Malignancy","unit":""},{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Prohibited Concomitant Medications","oid":"ITEM.Prohibited Concomitant Medications","unit":""},{"data_type":"integer","form_oid":"FORM.EG","form_oids":["FORM.EG"],"name":"QTcF interval","oid":"ITEM.QTC","unit":"ms"},{"data_type":"float","form_oid":"FORM.EG","form_oids":["FORM.EG"],"name":"QTcB Interval - Bazett (ms)","oid":"ITEM.QTCB","unit":"ms"},{"data_type":"float","form_oid":"FORM.EG","form_oids":["FORM.EG"],"name":"QTcF Interval - Fridericia (ms)","oid":"ITEM.QTCF","unit":"ms"},{"data_type":"float","form_oid":"FORM.EG","form_oids":["FORM.EG"],"name":"Change from Baseline in QTcF (ms)","oid":"ITEM.QTCF_CHG","unit":"ms"},{"data_type":"integer","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Respiratory Rate","oid":"ITEM.RespiratoryRate","unit":"breaths/min"},{"data_type":"text","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"SAE Reporting Process","oid":"ITEM.SAE Reporting Process","unit":""},{"data_type":"integer","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"CDISC Study Day (--DY)","oid":"ITEM.STUDYDY","unit":"days"},{"data_type":"integer","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"Serious Adverse Event (SAE) Monitoring","oid":"ITEM.Serious Adverse Event (SAE) Monitoring","unit":""},{"data_type":"text","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Sex","oid":"ITEM.Sex","unit":""},{"data_type":"integer","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Adherence to Study Procedures","oid":"ITEM.Study Procedures Adherence","unit":"mg"},{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Temperature","oid":"ITEM.TEMP","unit":"°C"},{"data_type":"text","form_oid":"FORM.LB","form_oids":["FORM.LB"],"name":"Urinalysis","oid":"ITEM.Urinalysis","unit":""},{"data_type":"integer","form_oid":"FORM.EG","form_oids":["FORM.EG"],"name":"Ventricular Rate","oid":"ITEM.VentricularRate","unit":"bpm"},{"data_type":"integer","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Washout Period","oid":"ITEM.Washout Period","unit":"days"},{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Weight","oid":"ITEM.Weight","unit":"kg"},{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"Withdrawal of Consent","oid":"ITEM.Withdrawal Status","unit":""}],"ecrf_forms":[{"domain":"AE","item_count":8,"item_oids":["ITEM.AEDUR","ITEM.AEENDAT","ITEM.AEOUT","ITEM.AESTDAT","ITEM.AETERM","ITEM.AETOXGR","ITEM.SAE Reporting Process","ITEM.Serious Adverse Event (SAE) Monitoring"],"name":"Adverse Events","oid":"FORM.AE"},{"domain":"BS","item_count":0,"item_oids":[],"name":"Biomarkers","oid":"FORM.BS"},{"domain":"CM","item_count":5,"item_oids":["ITEM.CYP3A4 Interaction Restriction","ITEM.Corticosteroid Restriction","ITEM.Permitted Concomitant Medications","ITEM.Prohibited Concomitant Medications","ITEM.Washout Period"],"name":"Concomitant Medications","oid":"FORM.CM"},{"domain":"DEMO","item_count":2,"item_oids":["ITEM.AGE","ITEM.Sex"],"name":"Demographics","oid":"FORM.DEMO"},{"domain":"DS","item_count":5,"item_oids":["ITEM.Completion Status","ITEM.Compliance Status","ITEM.Consent Status","ITEM.STUDYDY","ITEM.Withdrawal Status"],"name":"Disposition","oid":"FORM.DS"},{"domain":"EG","item_count":7,"item_oids":["ITEM.ECG_12Lead","ITEM.ECG_Interpretation","ITEM.QTC","ITEM.QTCB","ITEM.QTCF","ITEM.QTCF_CHG","ITEM.VentricularRate"],"name":"Electrocardiogram","oid":"FORM.EG"},{"domain":"EX","item_count":3,"item_oids":["ITEM.COMPLIANCE_PCT","ITEM.Informed Consent Process","ITEM.Study Procedures Adherence"],"name":"Exposure","oid":"FORM.EX"},{"domain":"IC","item_count":1,"item_oids":["ITEM.Informed Consent Requirement"],"name":"Informed Consent","oid":"FORM.IC"},{"domain":"IE","item_count":1,"item_oids":["ITEM.Inclusion Criteria"],"name":"Inclusion/Exclusion Criteria","oid":"FORM.IE"},{"domain":"LB","item_count":1,"item_oids":["ITEM.Urinalysis"],"name":"Laboratory Findings","oid":"FORM.LB"},{"domain":"MH","item_count":1,"item_oids":["ITEM.Prior Malignancy"],"name":"Medical History","oid":"FORM.MH"},{"domain":"PE","item_count":2,"item_oids":["ITEM.ECOG_Status","ITEM.PhysicalExam"],"name":"Physical Examination","oid":"FORM.PE"},{"domain":"PK","item_count":0,"item_oids":[],"name":"Pharmacokinetics","oid":"FORM.PK"},{"domain":"PR","item_count":3,"item_oids":["ITEM.Financial Disclosure Procedure","ITEM.GCP Compliance Procedure","ITEM.Informed Consent Procedure"],"name":"Procedures","oid":"FORM.PR"},{"domain":"RS","item_count":3,"item_oids":["ITEM.ECOG101_RSDAT","ITEM.ECOG101_RSORRES","ITEM.ECOG101_RSPERF"],"name":"Eastern Cooperative Oncology Group Performance Status","oid":"FORM.RS"},{"domain":"VS","item_count":11,"item_oids":["ITEM.ABW","ITEM.BMI","ITEM.BSA","ITEM.BSA_DUBOIS","ITEM.HeartRate","ITEM.Height","ITEM.IBW","ITEM.PCHG","ITEM.RespiratoryRate","ITEM.TEMP","ITEM.Weight"],"name":"Vital Signs","oid":"FORM.VS"}],"edit_checks":[{"expression":"","form_oid":"","kind":"edit_check","name":"Adverse Event Date Chronology Check","oid":"EC.AE.DATE_CHRONOLOGY","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Fatal AE Disposition Concurrence","oid":"EC.AE.FATAL_DISPOSITION_SYNC","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"QTcF Longitudinal Increase > 60 ms from Baseline (ICH E14)","oid":"EC.DELTA.QTCF_BASELINE_CHANGE","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Longitudinal Weight Change >= 10% BSA & Dose Recalculation","oid":"EC.DELTA.WEIGHT_BSA_RECALC","query_message":"","severity":"Warning","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Subject Age at Informed Consent (Years) — Adult Clinical Trial Age Plausibility Bounds","oid":"EC.EXTREME.AGE.AGE","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Body Mass Index (BMI, kg/m²) — Body Mass Index Physiological Extreme Check","oid":"EC.EXTREME.BMI.BMI","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Body Surface Area - Mosteller (BSA, m²) — Body Surface Area Physiological Extreme Check","oid":"EC.EXTREME.BSA.BSA","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Body Surface Area - DuBois (m²) — Body Surface Area Physiological Extreme Check","oid":"EC.EXTREME.BSA.BSA_DUBOIS","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"NCI-CTCAE Toxicity Grade — NCI-CTCAE Toxicity Grade Bounds","oid":"EC.EXTREME.CTCAE.AETOXGR","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Adverse Event Duration (Days) — Dosing & Exposure Quantitative Plausibility Bounds","oid":"EC.EXTREME.DOSE.AEDUR","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"ECOG performance status — ECOG Performance Status Scale Bounds","oid":"EC.EXTREME.ECOG.ECOG_STATUS","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Height — Height Physiological Extreme Check","oid":"EC.EXTREME.HEIGHT.HEIGHT","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Heart Rate — Heart Rate Physiological Extreme Check","oid":"EC.EXTREME.HR.HEARTRATE","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Ventricular Rate — Heart Rate Physiological Extreme Check","oid":"EC.EXTREME.HR.VENTRICULARRATE","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"12-lead ECG (single) — QTc Interval Prolongation Safety Extreme Check","oid":"EC.EXTREME.QTC.ECG_12LEAD","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"QTcF interval — QTc Interval Prolongation Safety Extreme Check","oid":"EC.EXTREME.QTC.QTC","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"QTcB Interval - Bazett (ms) — QTc Interval Prolongation Safety Extreme Check","oid":"EC.EXTREME.QTC.QTCB","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"QTcF Interval - Fridericia (ms) — QTc Interval Prolongation Safety Extreme Check","oid":"EC.EXTREME.QTC.QTCF","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Change from Baseline in QTcF (ms) — QTc Interval Prolongation Safety Extreme Check","oid":"EC.EXTREME.QTC.QTCF_CHG","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Respiratory Rate — Respiratory Rate Physiological Extreme Check","oid":"EC.EXTREME.RESP.RESPIRATORYRATE","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Temperature — Body Temperature Physiological Extreme Check","oid":"EC.EXTREME.TEMP.TEMP","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Adjusted Body Weight (ABW, kg) — Body Weight Physiological Extreme Check","oid":"EC.EXTREME.WEIGHT.ABW","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Ideal Body Weight - Devine (IBW, kg) — Body Weight Physiological Extreme Check","oid":"EC.EXTREME.WEIGHT.IBW","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Weight — Body Weight Physiological Extreme Check","oid":"EC.EXTREME.WEIGHT.WEIGHT","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Grade 3+ Toxicity Dose Modification Gate","oid":"EC.GATE.GRADE3_DOSE_DELAY","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Adverse Event Concomitant Medication Reconciliation","oid":"EC.RECON.AE_CONMED_LINK","query_message":"","severity":"Warning","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Clinically Significant Lab Abnormality to AE Reconciliation","oid":"EC.RECON.CS_LAB_REQUIRES_AE","query_message":"","severity":"Warning","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Eligibility Confirmation Prior to Study Dosing","oid":"EC.RECON.ELIGIBILITY_DOSE_RELEASE","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Informed Consent Prior to Study Procedures (BIMO Chronology)","oid":"EC.TIME.IC_BEFORE_PROCEDURES","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Post-Discontinuation / Death Chronology Guard","oid":"EC.TIME.NO_EVENTS_AFTER_DISPOSITION","query_message":"","severity":"Error","target_item_oid":""}],"judge_critiques":[],"provenance_citations":[{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 720.9,235.8,681.6,375.4] \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` -->","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 676.8,218.8,668.5,393.2] CLINICAL STUDY PROTOCOL","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 651.3,78.0,640.6,137.4] Study Title:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 571.9,78.0,561.2,122.4] Sponsor:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 506.2,77.6,498.1,148.0] IND Number:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 492.6,77.6,484.3,175.4] EudraCT Number:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 478.8,77.9,468.1,175.1] Clinical Trials.gov","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 465.0,77.6,456.7,129.0] Identifier:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 440.8,77.6,432.6,133.1] Indication:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 416.5,77.7,408.4,140.0] Protocol ID:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 651.5,208.0,585.4,526.8] A Phase 3, Randomized, Open-Label Study Evaluating the Safety and Efficacy of Magrolimab in Combination with Azacitidine versus Physician's Choice of Venetoclax in Combination with Azacitidine or Intensive Chemotherapy in Previously Untreated Patients with TP53 Mutant Acute Myeloid Leukemia","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 572.1,208.0,522.2,316.8] Gilead Sciences, Inc. 333 Lakeside Drive Foster City, CA 94404 USA","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 506.4,209.3,498.1,243.4] 147229","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 492.6,208.2,484.3,286.4] 2020-003949-11","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 465.0,207.8,456.7,279.4] NCT04778397","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 441.0,208.0,430.1,331.2] Acute Myeloid Leukemia","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 416.7,208.3,408.4,292.0] GS-US-546-5857","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 390.6,77.9,382.2,186.7] Contact Information:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 362.0,77.7,353.7,194.0] Protocol Version/Date:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 390.7,207.9,366.0,494.1] The medical monitor name and contact information will be provided on the Key Study Team Contact List.","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 362.1,208.3,351.2,385.4] Original: 21 September 2020","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 348.3,208.0,337.4,376.4] Amendment 1: 16 February 2021","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 334.5,208.0,323.7,358.4] Amendment 2: 28 April 2021","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 320.8,208.0,309.8,367.8] Amendment 3: 09 August 2021","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 307.0,208.0,298.5,365.4] Amendment 4: 31 March 2022","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 293.2,208.0,284.7,384.2] Amendment 5: 02 November 2023","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 272.5,72.1,222.6,540.6] This study will be conducted under United States Food and Drug Administration investigational new drug (IND) regulations (21 Code of Federal Regulations Part 312); however, sites located in the European Economic Area, United Kingdom, and Switzerland are not included under the IND and are considered non-IND sites.","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 204.9,210.0,196.6,402.1] CONFIDENTIALITY STATEMENT","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 187.8,77.6,80.3,534.5] The information contained in this document, particularly unpublished data, is the property or under control of Gilead Sciences, Inc., and is provided to you in confidence as an investigator, potential investigator, or consultant, for review by you, your staff, and an applicable institutional review board or independent ethics committee. The information is only t","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":1,"excerpt":"[Pg 1 | Box: 187.8,77.6,80.3,534.5] authorized clinical studies of the investigational drug described in the protocol. You will not disclose any of the information to others without written authorization from Gilead Sciences, Inc., except to the extent necessary to obtain informed consent from those persons to whom the drug may be administered.","id":"CHUNK-P001-001","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] | TABLE OF CONTENTS................................................................................................................................................2 | TABLE OF CONTENTS................................................................................................................................................2","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 695.9,241.8,687.6,370.2] TABLE OF CONTENTS","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":1,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] | |----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------","id":"CHUNK-P002-001","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":2,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------","id":"CHUNK-P002-002","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":3,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] ------------------------------------------------------------| | LIST OF IN-TEXT TABLES .........................................................................................................................................6 | LIST OF IN-TEXT TABLES .................................................................................................................","id":"CHUNK-P002-003","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":4,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] | | LIST OF IN-TEXT FIGURES........................................................................................................................................7 | LIST OF IN-TEXT FIGURES...............","id":"CHUNK-P002-004","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":5,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] ......................................................7 | LIST OF IN-TEXT FIGURES........................................................................................................................................7","id":"CHUNK-P002-005","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":6,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] | | PROTOCOL SYNOPSIS................................................................................................................................................8 | PROTOCOL SYNOPSIS................................................................................................................................................8","id":"CHUNK-P002-006","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":7,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] ......................................................8 | | GLOSSARY OF ABBREVIATIONS AND DEFINITION OF TERMS ....................................................................23","id":"CHUNK-P002-007","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":null,"chunk_index":8,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] TERMS ....................................................................23 | GLOSSARY OF ABBREVIATIONS AND DEFINITION OF TERMS ....................................................................23","id":"CHUNK-P002-008","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},{"bounding_box":[0.125,0.1182,0.8825,0.9008],"chunk_index":0,"excerpt":"Study Procedures","id":"GROUND-ITEM.Completion Status-P003","page_number":3,"source_type":"item_source_grounding","target_oid":"ITEM.Completion Status"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Not specified in provided text","id":"GROUND-ITEM.CYP3A4 Interaction Restriction-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.CYP3A4 Interaction Restriction"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Not specified in provided text","id":"GROUND-ITEM.Corticosteroid Restriction-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Corticosteroid Restriction"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Not specified in provided text","id":"GROUND-ITEM.Washout Period-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Washout Period"},{"bounding_box":[0.1183,0.1514,0.5395,0.1619],"chunk_index":0,"excerpt":"5.11.1. Permitted Concomitant Medications","id":"GROUND-ITEM.Permitted Concomitant Medications-P070","page_number":70,"source_type":"item_source_grounding","target_oid":"ITEM.Permitted Concomitant Medications"},{"bounding_box":[0.1183,0.5413,0.5451,0.5518],"chunk_index":0,"excerpt":"5.11.2. Prohibited Concomitant Medications","id":"GROUND-ITEM.Prohibited Concomitant Medications-P070","page_number":70,"source_type":"item_source_grounding","target_oid":"ITEM.Prohibited Concomitant Medications"},{"bounding_box":[0.1186,0.5828,0.5436,0.5967],"chunk_index":0,"excerpt":"Perform 12-lead electrocardiogram (ECG) (single)","id":"GROUND-ITEM.ECG_12Lead-P074","page_number":74,"source_type":"item_source_grounding","target_oid":"ITEM.ECG_12Lead"},{"bounding_box":[0.1186,0.5828,0.5436,0.5967],"chunk_index":0,"excerpt":"Perform 12-lead electrocardiogram (ECG) (single)","id":"GROUND-ITEM.QTCB-P074","page_number":74,"source_type":"item_source_grounding","target_oid":"ITEM.QTCB"},{"bounding_box":[0.1186,0.5828,0.5436,0.5967],"chunk_index":0,"excerpt":"Perform 12-lead electrocardiogram (ECG) (single)","id":"GROUND-ITEM.QTCF-P074","page_number":74,"source_type":"item_source_grounding","target_oid":"ITEM.QTCF"},{"bounding_box":[0.1186,0.5828,0.5436,0.5967],"chunk_index":0,"excerpt":"Perform 12-lead electrocardiogram (ECG) (single)","id":"GROUND-ITEM.QTCF_CHG-P074","page_number":74,"source_type":"item_source_grounding","target_oid":"ITEM.QTCF_CHG"},{"bounding_box":[0.1186,0.3787,0.227,0.3924],"chunk_index":0,"excerpt":"Urinalysis","id":"GROUND-ITEM.Urinalysis-P074","page_number":74,"source_type":"item_source_grounding","target_oid":"ITEM.Urinalysis"},{"bounding_box":[0.1183,0.7422,0.4317,0.7527],"chunk_index":0,"excerpt":"7.3.3. Serious Adverse Events","id":"GROUND-ITEM.AEDUR-P091","page_number":91,"source_type":"item_source_grounding","target_oid":"ITEM.AEDUR"},{"bounding_box":[0.1183,0.7422,0.4317,0.7527],"chunk_index":0,"excerpt":"7.3.3. Serious Adverse Events","id":"GROUND-ITEM.AEENDAT-P091","page_number":91,"source_type":"item_source_grounding","target_oid":"ITEM.AEENDAT"},{"bounding_box":[0.1183,0.7422,0.4317,0.7527],"chunk_index":0,"excerpt":"7.3.3. Serious Adverse Events","id":"GROUND-ITEM.AEOUT-P091","page_number":91,"source_type":"item_source_grounding","target_oid":"ITEM.AEOUT"},{"bounding_box":[0.1183,0.7422,0.4317,0.7527],"chunk_index":0,"excerpt":"7.3.3. Serious Adverse Events","id":"GROUND-ITEM.AESTDAT-P091","page_number":91,"source_type":"item_source_grounding","target_oid":"ITEM.AESTDAT"},{"bounding_box":[0.1183,0.7422,0.4317,0.7527],"chunk_index":0,"excerpt":"7.3.3. Serious Adverse Events","id":"GROUND-ITEM.AETERM-P091","page_number":91,"source_type":"item_source_grounding","target_oid":"ITEM.AETERM"},{"bounding_box":[0.1183,0.7422,0.4317,0.7527],"chunk_index":0,"excerpt":"7.3.3. Serious Adverse Events","id":"GROUND-ITEM.AETOXGR-P091","page_number":91,"source_type":"item_source_grounding","target_oid":"ITEM.AETOXGR"},{"bounding_box":[0.1183,0.7422,0.4317,0.7527],"chunk_index":0,"excerpt":"7.3.3. Serious Adverse Events","id":"GROUND-ITEM.Serious Adverse Event (SAE) Monitoring-P091","page_number":91,"source_type":"item_source_grounding","target_oid":"ITEM.Serious Adverse Event (SAE) Monitoring"},{"bounding_box":[0.1183,0.1213,0.8735,0.1348],"chunk_index":0,"excerpt":"7.4. Reporting Process for Serious Adverse Events and Special Situation Reports","id":"GROUND-ITEM.SAE Reporting Process-P093","page_number":93,"source_type":"item_source_grounding","target_oid":"ITEM.SAE Reporting Process"},{"bounding_box":[0.1183,0.7114,0.3882,0.7217],"chunk_index":0,"excerpt":"9.1.4. Informed Consent","id":"GROUND-ITEM.AGE-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.AGE"},{"bounding_box":[0.1183,0.2045,0.4243,0.215],"chunk_index":0,"excerpt":"Good Clinical Practice","id":"GROUND-ITEM.COMPLIANCE_PCT-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.COMPLIANCE_PCT"},{"bounding_box":[0.1183,0.2045,0.4243,0.215],"chunk_index":0,"excerpt":"Good Clinical Practice (GCP) and Financial Disclosure","id":"GROUND-ITEM.Compliance Status-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Compliance Status"},{"bounding_box":[0.1183,0.7114,0.3882,0.7217],"chunk_index":0,"excerpt":"Informed Consent","id":"GROUND-ITEM.Consent Status-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Consent Status"},{"bounding_box":[0.1183,0.3045,0.4052,0.315],"chunk_index":0,"excerpt":"Financial Disclosure","id":"GROUND-ITEM.Financial Disclosure Procedure-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Financial Disclosure Procedure"},{"bounding_box":[0.1183,0.2045,0.4243,0.215],"chunk_index":0,"excerpt":"Good Clinical Practice","id":"GROUND-ITEM.GCP Compliance Procedure-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.GCP Compliance Procedure"},{"bounding_box":[0.1183,0.122,0.4492,0.1342],"chunk_index":0,"excerpt":"Not present in provided text snippet for Page 111","id":"GROUND-ITEM.Inclusion Criteria-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Inclusion Criteria"},{"bounding_box":[0.1183,0.7114,0.3882,0.7217],"chunk_index":0,"excerpt":"Informed Consent","id":"GROUND-ITEM.Informed Consent Procedure-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Informed Consent Procedure"},{"bounding_box":[0.1183,0.122,0.4492,0.1342],"chunk_index":0,"excerpt":"Informed Consent Process","id":"GROUND-ITEM.Informed Consent Process-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Informed Consent Process"},{"bounding_box":[0.1183,0.7114,0.3882,0.7217],"chunk_index":0,"excerpt":"9.1.4. Informed Consent","id":"GROUND-ITEM.Informed Consent Requirement-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Informed Consent Requirement"},{"bounding_box":[0.1183,0.122,0.4492,0.1342],"chunk_index":0,"excerpt":"Not present in provided text snippet for Page 111","id":"GROUND-ITEM.Prior Malignancy-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Prior Malignancy"},{"bounding_box":[0.1183,0.122,0.4492,0.1342],"chunk_index":0,"excerpt":"Not present in provided text snippet for Page 111","id":"GROUND-ITEM.STUDYDY-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.STUDYDY"},{"bounding_box":[0.1183,0.122,0.4492,0.1342],"chunk_index":0,"excerpt":"Not present in provided text snippet for Page 111","id":"GROUND-ITEM.Sex-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Sex"},{"bounding_box":[0.1183,0.122,0.4492,0.1342],"chunk_index":0,"excerpt":"The investigator shall follow the study procedures as outlined in Section 6.","id":"GROUND-ITEM.Study Procedures Adherence-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Study Procedures Adherence"},{"bounding_box":[0.1183,0.7114,0.3882,0.7217],"chunk_index":0,"excerpt":"Informed Consent","id":"GROUND-ITEM.Withdrawal Status-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Withdrawal Status"},{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.ABW-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.ABW"},{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.BMI-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.BMI"},{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.BSA-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.BSA"},{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.BSA_DUBOIS-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.BSA_DUBOIS"},{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.HeartRate-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.HeartRate"},{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.Height-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.Height"},{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.IBW-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.IBW"},{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.PCHG-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.PCHG"},{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Complete physical examination","id":"GROUND-ITEM.PhysicalExam-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.PhysicalExam"},{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.RespiratoryRate-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.RespiratoryRate"},{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.TEMP-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.TEMP"},{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.Weight-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.Weight"},{"bounding_box":[0.0572,0.3689,1.0,0.8952],"chunk_index":0,"excerpt":"12-lead ECG (single)","id":"GROUND-ITEM.ECG_Interpretation-P131","page_number":131,"source_type":"item_source_grounding","target_oid":"ITEM.ECG_Interpretation"},{"bounding_box":[0.0572,0.3689,1.0,0.8952],"chunk_index":0,"excerpt":"12-lead ECG (single)","id":"GROUND-ITEM.QTC-P131","page_number":131,"source_type":"item_source_grounding","target_oid":"ITEM.QTC"},{"bounding_box":[0.0572,0.3689,1.0,0.8952],"chunk_index":0,"excerpt":"12-lead ECG (single)","id":"GROUND-ITEM.VentricularRate-P131","page_number":131,"source_type":"item_source_grounding","target_oid":"ITEM.VentricularRate"},{"bounding_box":[0.057,0.3687,1.0,0.9081],"chunk_index":0,"excerpt":"ECOG performance status","id":"GROUND-ITEM.ECOG_Status-P134","page_number":134,"source_type":"item_source_grounding","target_oid":"ITEM.ECOG_Status"}],"soa_visits":[{"form_oids":["FORM.AE","FORM.CM","FORM.DEMO","FORM.EG","FORM.IC","FORM.IE","FORM.LB","FORM.MH","FORM.PE","FORM.VS"],"name":"Screening Visit","oid":"SE.V01","repeating":false,"type":"Scheduled"},{"form_oids":["FORM.AE","FORM.BS","FORM.CM","FORM.EX","FORM.LB","FORM.PE","FORM.PK","FORM.PR","FORM.RS","FORM.VS"],"name":"Cycle 1 Day 1","oid":"SE.V02","repeating":true,"type":"Scheduled"},{"form_oids":["FORM.AE","FORM.BS","FORM.CM","FORM.EX","FORM.LB","FORM.PE","FORM.PK","FORM.PR","FORM.RS","FORM.VS"],"name":"Cycle 1 Day 8","oid":"SE.V03","repeating":true,"type":"Scheduled"},{"form_oids":["FORM.AE","FORM.BS","FORM.CM","FORM.EX","FORM.LB","FORM.PE","FORM.PK","FORM.PR","FORM.RS","FORM.VS"],"name":"Cycle 1 Day 15","oid":"SE.V04","repeating":true,"type":"Scheduled"},{"form_oids":["FORM.AE","FORM.BS","FORM.CM","FORM.DS","FORM.EG","FORM.LB","FORM.PE","FORM.PK","FORM.PR","FORM.RS","FORM.VS"],"name":"End of Treatment","oid":"SE.V05","repeating":false,"type":"Scheduled"},{"form_oids":["FORM.AE","FORM.BS","FORM.DS","FORM.PK","FORM.PR","FORM.RS"],"name":"Long-Term Follow-up","oid":"SE.V06","repeating":false,"type":"Scheduled"}]},"format":"offidia-sovereign-study-dossier","generator":"G-Flow Makoto Sovereign Study Dossier Exporter","license":"MIT","links":{"form:FORM.AE":["item:ITEM.AEDUR","item:ITEM.AEENDAT","item:ITEM.AEOUT","item:ITEM.AESTDAT","item:ITEM.AETERM","item:ITEM.AETOXGR","item:ITEM.SAE Reporting Process","item:ITEM.Serious Adverse Event (SAE) Monitoring"],"form:FORM.CM":["item:ITEM.CYP3A4 Interaction Restriction","item:ITEM.Corticosteroid Restriction","item:ITEM.Permitted Concomitant Medications","item:ITEM.Prohibited Concomitant Medications","item:ITEM.Washout Period"],"form:FORM.DEMO":["item:ITEM.AGE","item:ITEM.Sex"],"form:FORM.DS":["item:ITEM.Completion Status","item:ITEM.Compliance Status","item:ITEM.Consent Status","item:ITEM.STUDYDY","item:ITEM.Withdrawal Status"],"form:FORM.EG":["item:ITEM.ECG_12Lead","item:ITEM.ECG_Interpretation","item:ITEM.QTC","item:ITEM.QTCB","item:ITEM.QTCF","item:ITEM.QTCF_CHG","item:ITEM.VentricularRate"],"form:FORM.EX":["item:ITEM.COMPLIANCE_PCT","item:ITEM.Informed Consent Process","item:ITEM.Study Procedures Adherence"],"form:FORM.IC":["item:ITEM.Informed Consent Requirement"],"form:FORM.IE":["item:ITEM.Inclusion Criteria"],"form:FORM.LB":["item:ITEM.Urinalysis"],"form:FORM.MH":["item:ITEM.Prior Malignancy"],"form:FORM.PE":["item:ITEM.ECOG_Status","item:ITEM.PhysicalExam"],"form:FORM.PR":["item:ITEM.Financial Disclosure Procedure","item:ITEM.GCP Compliance Procedure","item:ITEM.Informed Consent Procedure"],"form:FORM.RS":["item:ITEM.ECOG101_RSDAT","item:ITEM.ECOG101_RSORRES","item:ITEM.ECOG101_RSPERF"],"form:FORM.VS":["item:ITEM.ABW","item:ITEM.BMI","item:ITEM.BSA","item:ITEM.BSA_DUBOIS","item:ITEM.HeartRate","item:ITEM.Height","item:ITEM.IBW","item:ITEM.PCHG","item:ITEM.RespiratoryRate","item:ITEM.TEMP","item:ITEM.Weight"],"prov:GROUND-ITEM.ABW-P124":["item:ITEM.ABW"],"prov:GROUND-ITEM.AEDUR-P091":["item:ITEM.AEDUR"],"prov:GROUND-ITEM.AEENDAT-P091":["item:ITEM.AEENDAT"],"prov:GROUND-ITEM.AEOUT-P091":["item:ITEM.AEOUT"],"prov:GROUND-ITEM.AESTDAT-P091":["item:ITEM.AESTDAT"],"prov:GROUND-ITEM.AETERM-P091":["item:ITEM.AETERM"],"prov:GROUND-ITEM.AETOXGR-P091":["item:ITEM.AETOXGR"],"prov:GROUND-ITEM.AGE-P111":["item:ITEM.AGE"],"prov:GROUND-ITEM.BMI-P124":["item:ITEM.BMI"],"prov:GROUND-ITEM.BSA-P124":["item:ITEM.BSA"],"prov:GROUND-ITEM.BSA_DUBOIS-P124":["item:ITEM.BSA_DUBOIS"],"prov:GROUND-ITEM.COMPLIANCE_PCT-P111":["item:ITEM.COMPLIANCE_PCT"],"prov:GROUND-ITEM.CYP3A4 Interaction Restriction-P011":["item:ITEM.CYP3A4 Interaction Restriction"],"prov:GROUND-ITEM.Completion Status-P003":["item:ITEM.Completion Status"],"prov:GROUND-ITEM.Compliance Status-P111":["item:ITEM.Compliance Status"],"prov:GROUND-ITEM.Consent Status-P111":["item:ITEM.Consent Status"],"prov:GROUND-ITEM.Corticosteroid Restriction-P011":["item:ITEM.Corticosteroid Restriction"],"prov:GROUND-ITEM.ECG_12Lead-P074":["item:ITEM.ECG_12Lead"],"prov:GROUND-ITEM.ECG_Interpretation-P131":["item:ITEM.ECG_Interpretation"],"prov:GROUND-ITEM.ECOG_Status-P134":["item:ITEM.ECOG_Status"],"prov:GROUND-ITEM.Financial Disclosure Procedure-P111":["item:ITEM.Financial Disclosure Procedure"],"prov:GROUND-ITEM.GCP Compliance Procedure-P111":["item:ITEM.GCP Compliance Procedure"],"prov:GROUND-ITEM.HeartRate-P124":["item:ITEM.HeartRate"],"prov:GROUND-ITEM.Height-P124":["item:ITEM.Height"],"prov:GROUND-ITEM.IBW-P124":["item:ITEM.IBW"],"prov:GROUND-ITEM.Inclusion Criteria-P111":["item:ITEM.Inclusion Criteria"],"prov:GROUND-ITEM.Informed Consent Procedure-P111":["item:ITEM.Informed Consent Procedure"],"prov:GROUND-ITEM.Informed Consent Process-P111":["item:ITEM.Informed Consent Process"],"prov:GROUND-ITEM.Informed Consent Requirement-P111":["item:ITEM.Informed Consent Requirement"],"prov:GROUND-ITEM.PCHG-P124":["item:ITEM.PCHG"],"prov:GROUND-ITEM.Permitted Concomitant Medications-P070":["item:ITEM.Permitted Concomitant Medications"],"prov:GROUND-ITEM.PhysicalExam-P124":["item:ITEM.PhysicalExam"],"prov:GROUND-ITEM.Prior Malignancy-P111":["item:ITEM.Prior Malignancy"],"prov:GROUND-ITEM.Prohibited Concomitant Medications-P070":["item:ITEM.Prohibited Concomitant Medications"],"prov:GROUND-ITEM.QTC-P131":["item:ITEM.QTC"],"prov:GROUND-ITEM.QTCB-P074":["item:ITEM.QTCB"],"prov:GROUND-ITEM.QTCF-P074":["item:ITEM.QTCF"],"prov:GROUND-ITEM.QTCF_CHG-P074":["item:ITEM.QTCF_CHG"],"prov:GROUND-ITEM.RespiratoryRate-P124":["item:ITEM.RespiratoryRate"],"prov:GROUND-ITEM.SAE Reporting Process-P093":["item:ITEM.SAE Reporting Process"],"prov:GROUND-ITEM.STUDYDY-P111":["item:ITEM.STUDYDY"],"prov:GROUND-ITEM.Serious Adverse Event (SAE) Monitoring-P091":["item:ITEM.Serious Adverse Event (SAE) Monitoring"],"prov:GROUND-ITEM.Sex-P111":["item:ITEM.Sex"],"prov:GROUND-ITEM.Study Procedures Adherence-P111":["item:ITEM.Study Procedures Adherence"],"prov:GROUND-ITEM.TEMP-P124":["item:ITEM.TEMP"],"prov:GROUND-ITEM.Urinalysis-P074":["item:ITEM.Urinalysis"],"prov:GROUND-ITEM.VentricularRate-P131":["item:ITEM.VentricularRate"],"prov:GROUND-ITEM.Washout Period-P011":["item:ITEM.Washout Period"],"prov:GROUND-ITEM.Weight-P124":["item:ITEM.Weight"],"prov:GROUND-ITEM.Withdrawal Status-P111":["item:ITEM.Withdrawal Status"],"visit:SE.V01":["form:FORM.AE","form:FORM.CM","form:FORM.DEMO","form:FORM.EG","form:FORM.IC","form:FORM.IE","form:FORM.LB","form:FORM.MH","form:FORM.PE","form:FORM.VS"],"visit:SE.V02":["form:FORM.AE","form:FORM.BS","form:FORM.CM","form:FORM.EX","form:FORM.LB","form:FORM.PE","form:FORM.PK","form:FORM.PR","form:FORM.RS","form:FORM.VS"],"visit:SE.V03":["form:FORM.AE","form:FORM.BS","form:FORM.CM","form:FORM.EX","form:FORM.LB","form:FORM.PE","form:FORM.PK","form:FORM.PR","form:FORM.RS","form:FORM.VS"],"visit:SE.V04":["form:FORM.AE","form:FORM.BS","form:FORM.CM","form:FORM.EX","form:FORM.LB","form:FORM.PE","form:FORM.PK","form:FORM.PR","form:FORM.RS","form:FORM.VS"],"visit:SE.V05":["form:FORM.AE","form:FORM.BS","form:FORM.CM","form:FORM.DS","form:FORM.EG","form:FORM.LB","form:FORM.PE","form:FORM.PK","form:FORM.PR","form:FORM.RS","form:FORM.VS"],"visit:SE.V06":["form:FORM.AE","form:FORM.BS","form:FORM.DS","form:FORM.PK","form:FORM.PR","form:FORM.RS"]},"metrics":{"assessment_count":53,"edit_check_count":30,"form_count":16,"judge_critique_count":0,"link_count":160,"page_count":196,"provenance_count":90,"visit_count":6},"pages":[{"backlinks":[],"id":"page:overview","links":["visit:SE.V01","visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05","visit:SE.V06"],"properties":{"design_id":"NCT04778397_v2","lock_status":"LOCKED_FOR_INSPECTION","protocol_id":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"NCT04778397_v2 / 2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a","summary":"Compiled GFlow study design for NCT04778397 Benchmark.","title":"NCT04778397 Benchmark","type":"overview"},{"backlinks":[],"id":"check:EC.AE.DATE_CHRONOLOGY","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Adverse Event Date Chronology Check","oid":"EC.AE.DATE_CHRONOLOGY","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.AE.DATE_CHRONOLOGY [Error]","summary":"","title":"Adverse Event Date Chronology Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.AE.FATAL_DISPOSITION_SYNC","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Fatal AE Disposition Concurrence","oid":"EC.AE.FATAL_DISPOSITION_SYNC","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.AE.FATAL_DISPOSITION_SYNC [Error]","summary":"","title":"Fatal AE Disposition Concurrence","type":"edit_check"},{"backlinks":[],"id":"check:EC.DELTA.QTCF_BASELINE_CHANGE","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"QTcF Longitudinal Increase > 60 ms from Baseline (ICH E14)","oid":"EC.DELTA.QTCF_BASELINE_CHANGE","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.DELTA.QTCF_BASELINE_CHANGE [Error]","summary":"","title":"QTcF Longitudinal Increase > 60 ms from Baseline (ICH E14)","type":"edit_check"},{"backlinks":[],"id":"check:EC.DELTA.WEIGHT_BSA_RECALC","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Longitudinal Weight Change >= 10% BSA & Dose Recalculation","oid":"EC.DELTA.WEIGHT_BSA_RECALC","query_message":"","severity":"Warning","target_item_oid":""},"subtitle":"EC.DELTA.WEIGHT_BSA_RECALC [Warning]","summary":"","title":"Longitudinal Weight Change >= 10% BSA & Dose Recalculation","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.AGE.AGE","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Subject Age at Informed Consent (Years) — Adult Clinical Trial Age Plausibility Bounds","oid":"EC.EXTREME.AGE.AGE","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.AGE.AGE [Error]","summary":"","title":"Subject Age at Informed Consent (Years) — Adult Clinical Trial Age Plausibility Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.BMI.BMI","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Body Mass Index (BMI, kg/m²) — Body Mass Index Physiological Extreme Check","oid":"EC.EXTREME.BMI.BMI","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.BMI.BMI [Error]","summary":"","title":"Body Mass Index (BMI, kg/m²) — Body Mass Index Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.BSA.BSA","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Body Surface Area - Mosteller (BSA, m²) — Body Surface Area Physiological Extreme Check","oid":"EC.EXTREME.BSA.BSA","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.BSA.BSA [Error]","summary":"","title":"Body Surface Area - Mosteller (BSA, m²) — Body Surface Area Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.BSA.BSA_DUBOIS","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Body Surface Area - DuBois (m²) — Body Surface Area Physiological Extreme Check","oid":"EC.EXTREME.BSA.BSA_DUBOIS","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.BSA.BSA_DUBOIS [Error]","summary":"","title":"Body Surface Area - DuBois (m²) — Body Surface Area Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.CTCAE.AETOXGR","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"NCI-CTCAE Toxicity Grade — NCI-CTCAE Toxicity Grade Bounds","oid":"EC.EXTREME.CTCAE.AETOXGR","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.CTCAE.AETOXGR [Error]","summary":"","title":"NCI-CTCAE Toxicity Grade — NCI-CTCAE Toxicity Grade Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.DOSE.AEDUR","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Adverse Event Duration (Days) — Dosing & Exposure Quantitative Plausibility Bounds","oid":"EC.EXTREME.DOSE.AEDUR","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.DOSE.AEDUR [Error]","summary":"","title":"Adverse Event Duration (Days) — Dosing & Exposure Quantitative Plausibility Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.ECOG.ECOG_STATUS","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"ECOG performance status — ECOG Performance Status Scale Bounds","oid":"EC.EXTREME.ECOG.ECOG_STATUS","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.ECOG.ECOG_STATUS [Error]","summary":"","title":"ECOG performance status — ECOG Performance Status Scale Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.HEIGHT.HEIGHT","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Height — Height Physiological Extreme Check","oid":"EC.EXTREME.HEIGHT.HEIGHT","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.HEIGHT.HEIGHT [Error]","summary":"","title":"Height — Height Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.HR.HEARTRATE","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Heart Rate — Heart Rate Physiological Extreme Check","oid":"EC.EXTREME.HR.HEARTRATE","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.HR.HEARTRATE [Error]","summary":"","title":"Heart Rate — Heart Rate Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.HR.VENTRICULARRATE","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Ventricular Rate — Heart Rate Physiological Extreme Check","oid":"EC.EXTREME.HR.VENTRICULARRATE","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.HR.VENTRICULARRATE [Error]","summary":"","title":"Ventricular Rate — Heart Rate Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.QTC.ECG_12LEAD","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"12-lead ECG (single) — QTc Interval Prolongation Safety Extreme Check","oid":"EC.EXTREME.QTC.ECG_12LEAD","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.QTC.ECG_12LEAD [Error]","summary":"","title":"12-lead ECG (single) — QTc Interval Prolongation Safety Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.QTC.QTC","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"QTcF interval — QTc Interval Prolongation Safety Extreme Check","oid":"EC.EXTREME.QTC.QTC","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.QTC.QTC [Error]","summary":"","title":"QTcF interval — QTc Interval Prolongation Safety Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.QTC.QTCB","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"QTcB Interval - Bazett (ms) — QTc Interval Prolongation Safety Extreme Check","oid":"EC.EXTREME.QTC.QTCB","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.QTC.QTCB [Error]","summary":"","title":"QTcB Interval - Bazett (ms) — QTc Interval Prolongation Safety Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.QTC.QTCF","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"QTcF Interval - Fridericia (ms) — QTc Interval Prolongation Safety Extreme Check","oid":"EC.EXTREME.QTC.QTCF","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.QTC.QTCF [Error]","summary":"","title":"QTcF Interval - Fridericia (ms) — QTc Interval Prolongation Safety Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.QTC.QTCF_CHG","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Change from Baseline in QTcF (ms) — QTc Interval Prolongation Safety Extreme Check","oid":"EC.EXTREME.QTC.QTCF_CHG","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.QTC.QTCF_CHG [Error]","summary":"","title":"Change from Baseline in QTcF (ms) — QTc Interval Prolongation Safety Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.RESP.RESPIRATORYRATE","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Respiratory Rate — Respiratory Rate Physiological Extreme Check","oid":"EC.EXTREME.RESP.RESPIRATORYRATE","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.RESP.RESPIRATORYRATE [Error]","summary":"","title":"Respiratory Rate — Respiratory Rate Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.TEMP.TEMP","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Temperature — Body Temperature Physiological Extreme Check","oid":"EC.EXTREME.TEMP.TEMP","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.TEMP.TEMP [Error]","summary":"","title":"Temperature — Body Temperature Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.WEIGHT.ABW","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Adjusted Body Weight (ABW, kg) — Body Weight Physiological Extreme Check","oid":"EC.EXTREME.WEIGHT.ABW","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.WEIGHT.ABW [Error]","summary":"","title":"Adjusted Body Weight (ABW, kg) — Body Weight Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.WEIGHT.IBW","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Ideal Body Weight - Devine (IBW, kg) — Body Weight Physiological Extreme Check","oid":"EC.EXTREME.WEIGHT.IBW","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.WEIGHT.IBW [Error]","summary":"","title":"Ideal Body Weight - Devine (IBW, kg) — Body Weight Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.WEIGHT.WEIGHT","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Weight — Body Weight Physiological Extreme Check","oid":"EC.EXTREME.WEIGHT.WEIGHT","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.WEIGHT.WEIGHT [Error]","summary":"","title":"Weight — Body Weight Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.GATE.GRADE3_DOSE_DELAY","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Grade 3+ Toxicity Dose Modification Gate","oid":"EC.GATE.GRADE3_DOSE_DELAY","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.GATE.GRADE3_DOSE_DELAY [Error]","summary":"","title":"Grade 3+ Toxicity Dose Modification Gate","type":"edit_check"},{"backlinks":[],"id":"check:EC.RECON.AE_CONMED_LINK","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Adverse Event Concomitant Medication Reconciliation","oid":"EC.RECON.AE_CONMED_LINK","query_message":"","severity":"Warning","target_item_oid":""},"subtitle":"EC.RECON.AE_CONMED_LINK [Warning]","summary":"","title":"Adverse Event Concomitant Medication Reconciliation","type":"edit_check"},{"backlinks":[],"id":"check:EC.RECON.CS_LAB_REQUIRES_AE","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Clinically Significant Lab Abnormality to AE Reconciliation","oid":"EC.RECON.CS_LAB_REQUIRES_AE","query_message":"","severity":"Warning","target_item_oid":""},"subtitle":"EC.RECON.CS_LAB_REQUIRES_AE [Warning]","summary":"","title":"Clinically Significant Lab Abnormality to AE Reconciliation","type":"edit_check"},{"backlinks":[],"id":"check:EC.RECON.ELIGIBILITY_DOSE_RELEASE","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Eligibility Confirmation Prior to Study Dosing","oid":"EC.RECON.ELIGIBILITY_DOSE_RELEASE","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.RECON.ELIGIBILITY_DOSE_RELEASE [Error]","summary":"","title":"Eligibility Confirmation Prior to Study Dosing","type":"edit_check"},{"backlinks":[],"id":"check:EC.TIME.IC_BEFORE_PROCEDURES","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Informed Consent Prior to Study Procedures (BIMO Chronology)","oid":"EC.TIME.IC_BEFORE_PROCEDURES","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.TIME.IC_BEFORE_PROCEDURES [Error]","summary":"","title":"Informed Consent Prior to Study Procedures (BIMO Chronology)","type":"edit_check"},{"backlinks":[],"id":"check:EC.TIME.NO_EVENTS_AFTER_DISPOSITION","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Post-Discontinuation / Death Chronology Guard","oid":"EC.TIME.NO_EVENTS_AFTER_DISPOSITION","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.TIME.NO_EVENTS_AFTER_DISPOSITION [Error]","summary":"","title":"Post-Discontinuation / Death Chronology Guard","type":"edit_check"},{"backlinks":["visit:SE.V01","visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05","visit:SE.V06"],"id":"form:FORM.AE","links":["item:ITEM.AEDUR","item:ITEM.AEENDAT","item:ITEM.AEOUT","item:ITEM.AESTDAT","item:ITEM.AETERM","item:ITEM.AETOXGR","item:ITEM.SAE Reporting Process","item:ITEM.Serious Adverse Event (SAE) Monitoring"],"properties":{"domain":"AE","item_count":8,"item_oids":["ITEM.AEDUR","ITEM.AEENDAT","ITEM.AEOUT","ITEM.AESTDAT","ITEM.AETERM","ITEM.AETOXGR","ITEM.SAE Reporting Process","ITEM.Serious Adverse Event (SAE) Monitoring"],"name":"Adverse Events","oid":"FORM.AE"},"subtitle":"FORM.AE (AE)","summary":"SDTM domain AE eCRF form containing 8 assessments.","title":"Adverse Events","type":"form"},{"backlinks":["visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05","visit:SE.V06"],"id":"form:FORM.BS","links":[],"properties":{"domain":"BS","item_count":0,"item_oids":[],"name":"Biomarkers","oid":"FORM.BS"},"subtitle":"FORM.BS (BS)","summary":"SDTM domain BS eCRF form containing 0 assessments.","title":"Biomarkers","type":"form"},{"backlinks":["visit:SE.V01","visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05"],"id":"form:FORM.CM","links":["item:ITEM.CYP3A4 Interaction Restriction","item:ITEM.Corticosteroid Restriction","item:ITEM.Permitted Concomitant Medications","item:ITEM.Prohibited Concomitant Medications","item:ITEM.Washout Period"],"properties":{"domain":"CM","item_count":5,"item_oids":["ITEM.CYP3A4 Interaction Restriction","ITEM.Corticosteroid Restriction","ITEM.Permitted Concomitant Medications","ITEM.Prohibited Concomitant Medications","ITEM.Washout Period"],"name":"Concomitant Medications","oid":"FORM.CM"},"subtitle":"FORM.CM (CM)","summary":"SDTM domain CM eCRF form containing 5 assessments.","title":"Concomitant Medications","type":"form"},{"backlinks":["visit:SE.V01"],"id":"form:FORM.DEMO","links":["item:ITEM.AGE","item:ITEM.Sex"],"properties":{"domain":"DEMO","item_count":2,"item_oids":["ITEM.AGE","ITEM.Sex"],"name":"Demographics","oid":"FORM.DEMO"},"subtitle":"FORM.DEMO (DEMO)","summary":"SDTM domain DEMO eCRF form containing 2 assessments.","title":"Demographics","type":"form"},{"backlinks":["visit:SE.V05","visit:SE.V06"],"id":"form:FORM.DS","links":["item:ITEM.Completion Status","item:ITEM.Compliance Status","item:ITEM.Consent Status","item:ITEM.STUDYDY","item:ITEM.Withdrawal Status"],"properties":{"domain":"DS","item_count":5,"item_oids":["ITEM.Completion Status","ITEM.Compliance Status","ITEM.Consent Status","ITEM.STUDYDY","ITEM.Withdrawal Status"],"name":"Disposition","oid":"FORM.DS"},"subtitle":"FORM.DS (DS)","summary":"SDTM domain DS eCRF form containing 5 assessments.","title":"Disposition","type":"form"},{"backlinks":["visit:SE.V01","visit:SE.V05"],"id":"form:FORM.EG","links":["item:ITEM.ECG_12Lead","item:ITEM.ECG_Interpretation","item:ITEM.QTC","item:ITEM.QTCB","item:ITEM.QTCF","item:ITEM.QTCF_CHG","item:ITEM.VentricularRate"],"properties":{"domain":"EG","item_count":7,"item_oids":["ITEM.ECG_12Lead","ITEM.ECG_Interpretation","ITEM.QTC","ITEM.QTCB","ITEM.QTCF","ITEM.QTCF_CHG","ITEM.VentricularRate"],"name":"Electrocardiogram","oid":"FORM.EG"},"subtitle":"FORM.EG (EG)","summary":"SDTM domain EG eCRF form containing 7 assessments.","title":"Electrocardiogram","type":"form"},{"backlinks":["visit:SE.V02","visit:SE.V03","visit:SE.V04"],"id":"form:FORM.EX","links":["item:ITEM.COMPLIANCE_PCT","item:ITEM.Informed Consent Process","item:ITEM.Study Procedures Adherence"],"properties":{"domain":"EX","item_count":3,"item_oids":["ITEM.COMPLIANCE_PCT","ITEM.Informed Consent Process","ITEM.Study Procedures Adherence"],"name":"Exposure","oid":"FORM.EX"},"subtitle":"FORM.EX (EX)","summary":"SDTM domain EX eCRF form containing 3 assessments.","title":"Exposure","type":"form"},{"backlinks":["visit:SE.V01"],"id":"form:FORM.IC","links":["item:ITEM.Informed Consent Requirement"],"properties":{"domain":"IC","item_count":1,"item_oids":["ITEM.Informed Consent Requirement"],"name":"Informed Consent","oid":"FORM.IC"},"subtitle":"FORM.IC (IC)","summary":"SDTM domain IC eCRF form containing 1 assessments.","title":"Informed Consent","type":"form"},{"backlinks":["visit:SE.V01"],"id":"form:FORM.IE","links":["item:ITEM.Inclusion Criteria"],"properties":{"domain":"IE","item_count":1,"item_oids":["ITEM.Inclusion Criteria"],"name":"Inclusion/Exclusion Criteria","oid":"FORM.IE"},"subtitle":"FORM.IE (IE)","summary":"SDTM domain IE eCRF form containing 1 assessments.","title":"Inclusion/Exclusion Criteria","type":"form"},{"backlinks":["visit:SE.V01","visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05"],"id":"form:FORM.LB","links":["item:ITEM.Urinalysis"],"properties":{"domain":"LB","item_count":1,"item_oids":["ITEM.Urinalysis"],"name":"Laboratory Findings","oid":"FORM.LB"},"subtitle":"FORM.LB (LB)","summary":"SDTM domain LB eCRF form containing 1 assessments.","title":"Laboratory Findings","type":"form"},{"backlinks":["visit:SE.V01"],"id":"form:FORM.MH","links":["item:ITEM.Prior Malignancy"],"properties":{"domain":"MH","item_count":1,"item_oids":["ITEM.Prior Malignancy"],"name":"Medical History","oid":"FORM.MH"},"subtitle":"FORM.MH (MH)","summary":"SDTM domain MH eCRF form containing 1 assessments.","title":"Medical History","type":"form"},{"backlinks":["visit:SE.V01","visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05"],"id":"form:FORM.PE","links":["item:ITEM.ECOG_Status","item:ITEM.PhysicalExam"],"properties":{"domain":"PE","item_count":2,"item_oids":["ITEM.ECOG_Status","ITEM.PhysicalExam"],"name":"Physical Examination","oid":"FORM.PE"},"subtitle":"FORM.PE (PE)","summary":"SDTM domain PE eCRF form containing 2 assessments.","title":"Physical Examination","type":"form"},{"backlinks":["visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05","visit:SE.V06"],"id":"form:FORM.PK","links":[],"properties":{"domain":"PK","item_count":0,"item_oids":[],"name":"Pharmacokinetics","oid":"FORM.PK"},"subtitle":"FORM.PK (PK)","summary":"SDTM domain PK eCRF form containing 0 assessments.","title":"Pharmacokinetics","type":"form"},{"backlinks":["visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05","visit:SE.V06"],"id":"form:FORM.PR","links":["item:ITEM.Financial Disclosure Procedure","item:ITEM.GCP Compliance Procedure","item:ITEM.Informed Consent Procedure"],"properties":{"domain":"PR","item_count":3,"item_oids":["ITEM.Financial Disclosure Procedure","ITEM.GCP Compliance Procedure","ITEM.Informed Consent Procedure"],"name":"Procedures","oid":"FORM.PR"},"subtitle":"FORM.PR (PR)","summary":"SDTM domain PR eCRF form containing 3 assessments.","title":"Procedures","type":"form"},{"backlinks":["visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05","visit:SE.V06"],"id":"form:FORM.RS","links":["item:ITEM.ECOG101_RSDAT","item:ITEM.ECOG101_RSORRES","item:ITEM.ECOG101_RSPERF"],"properties":{"domain":"RS","item_count":3,"item_oids":["ITEM.ECOG101_RSDAT","ITEM.ECOG101_RSORRES","ITEM.ECOG101_RSPERF"],"name":"Eastern Cooperative Oncology Group Performance Status","oid":"FORM.RS"},"subtitle":"FORM.RS (RS)","summary":"SDTM domain RS eCRF form containing 3 assessments.","title":"Eastern Cooperative Oncology Group Performance Status","type":"form"},{"backlinks":["visit:SE.V01","visit:SE.V02","visit:SE.V03","visit:SE.V04","visit:SE.V05"],"id":"form:FORM.VS","links":["item:ITEM.ABW","item:ITEM.BMI","item:ITEM.BSA","item:ITEM.BSA_DUBOIS","item:ITEM.HeartRate","item:ITEM.Height","item:ITEM.IBW","item:ITEM.PCHG","item:ITEM.RespiratoryRate","item:ITEM.TEMP","item:ITEM.Weight"],"properties":{"domain":"VS","item_count":11,"item_oids":["ITEM.ABW","ITEM.BMI","ITEM.BSA","ITEM.BSA_DUBOIS","ITEM.HeartRate","ITEM.Height","ITEM.IBW","ITEM.PCHG","ITEM.RespiratoryRate","ITEM.TEMP","ITEM.Weight"],"name":"Vital Signs","oid":"FORM.VS"},"subtitle":"FORM.VS (VS)","summary":"SDTM domain VS eCRF form containing 11 assessments.","title":"Vital Signs","type":"form"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.ABW-P124"],"id":"item:ITEM.ABW","links":[],"properties":{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Adjusted Body Weight (ABW, kg)","oid":"ITEM.ABW","unit":"kg"},"subtitle":"ITEM.ABW (float)","summary":"Assessment item (float, unit: kg).","title":"Adjusted Body Weight (ABW, kg)","type":"assessment"},{"backlinks":["form:FORM.AE","prov:GROUND-ITEM.AEDUR-P091"],"id":"item:ITEM.AEDUR","links":[],"properties":{"data_type":"integer","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"Adverse Event Duration (Days)","oid":"ITEM.AEDUR","unit":"days"},"subtitle":"ITEM.AEDUR (integer)","summary":"Assessment item (integer, unit: days).","title":"Adverse Event Duration (Days)","type":"assessment"},{"backlinks":["form:FORM.AE","prov:GROUND-ITEM.AEENDAT-P091"],"id":"item:ITEM.AEENDAT","links":[],"properties":{"data_type":"date","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"Adverse Event End Date","oid":"ITEM.AEENDAT","unit":""},"subtitle":"ITEM.AEENDAT (date)","summary":"Assessment item (date).","title":"Adverse Event End Date","type":"assessment"},{"backlinks":["form:FORM.AE","prov:GROUND-ITEM.AEOUT-P091"],"id":"item:ITEM.AEOUT","links":[],"properties":{"data_type":"text","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"Adverse Event Outcome","oid":"ITEM.AEOUT","unit":""},"subtitle":"ITEM.AEOUT (text)","summary":"Assessment item (text).","title":"Adverse Event Outcome","type":"assessment"},{"backlinks":["form:FORM.AE","prov:GROUND-ITEM.AESTDAT-P091"],"id":"item:ITEM.AESTDAT","links":[],"properties":{"data_type":"date","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"Adverse Event Start Date","oid":"ITEM.AESTDAT","unit":""},"subtitle":"ITEM.AESTDAT (date)","summary":"Assessment item (date).","title":"Adverse Event Start Date","type":"assessment"},{"backlinks":["form:FORM.AE","prov:GROUND-ITEM.AETERM-P091"],"id":"item:ITEM.AETERM","links":[],"properties":{"data_type":"text","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"Reported Term for the Adverse Event","oid":"ITEM.AETERM","unit":""},"subtitle":"ITEM.AETERM (text)","summary":"Assessment item (text).","title":"Reported Term for the Adverse Event","type":"assessment"},{"backlinks":["form:FORM.AE","prov:GROUND-ITEM.AETOXGR-P091"],"id":"item:ITEM.AETOXGR","links":[],"properties":{"data_type":"integer","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"NCI-CTCAE Toxicity Grade","oid":"ITEM.AETOXGR","unit":""},"subtitle":"ITEM.AETOXGR (integer)","summary":"Assessment item (integer).","title":"NCI-CTCAE Toxicity Grade","type":"assessment"},{"backlinks":["form:FORM.DEMO","prov:GROUND-ITEM.AGE-P111"],"id":"item:ITEM.AGE","links":[],"properties":{"data_type":"text","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Subject Age at Informed Consent (Years)","oid":"ITEM.AGE","unit":""},"subtitle":"ITEM.AGE (text)","summary":"Assessment item (text).","title":"Subject Age at Informed Consent (Years)","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.BMI-P124"],"id":"item:ITEM.BMI","links":[],"properties":{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Body Mass Index (BMI, kg/m²)","oid":"ITEM.BMI","unit":"kg/m²"},"subtitle":"ITEM.BMI (float)","summary":"Assessment item (float, unit: kg/m²).","title":"Body Mass Index (BMI, kg/m²)","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.BSA-P124"],"id":"item:ITEM.BSA","links":[],"properties":{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Body Surface Area - Mosteller (BSA, m²)","oid":"ITEM.BSA","unit":"m²"},"subtitle":"ITEM.BSA (float)","summary":"Assessment item (float, unit: m²).","title":"Body Surface Area - Mosteller (BSA, m²)","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.BSA_DUBOIS-P124"],"id":"item:ITEM.BSA_DUBOIS","links":[],"properties":{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Body Surface Area - DuBois (m²)","oid":"ITEM.BSA_DUBOIS","unit":"m²"},"subtitle":"ITEM.BSA_DUBOIS (float)","summary":"Assessment item (float, unit: m²).","title":"Body Surface Area - DuBois (m²)","type":"assessment"},{"backlinks":["form:FORM.EX","prov:GROUND-ITEM.COMPLIANCE_PCT-P111"],"id":"item:ITEM.COMPLIANCE_PCT","links":[],"properties":{"data_type":"float","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Treatment Dosing Compliance (%)","oid":"ITEM.COMPLIANCE_PCT","unit":"%"},"subtitle":"ITEM.COMPLIANCE_PCT (float)","summary":"Assessment item (float, unit: %).","title":"Treatment Dosing Compliance (%)","type":"assessment"},{"backlinks":["form:FORM.CM","prov:GROUND-ITEM.CYP3A4 Interaction Restriction-P011"],"id":"item:ITEM.CYP3A4 Interaction Restriction","links":[],"properties":{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"CYP3A4 Interaction Restriction","oid":"ITEM.CYP3A4 Interaction Restriction","unit":""},"subtitle":"ITEM.CYP3A4 Interaction Restriction (text)","summary":"Assessment item (text).","title":"CYP3A4 Interaction Restriction","type":"assessment"},{"backlinks":["form:FORM.DS","prov:GROUND-ITEM.Completion Status-P003"],"id":"item:ITEM.Completion Status","links":[],"properties":{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"Study Completion","oid":"ITEM.Completion Status","unit":""},"subtitle":"ITEM.Completion Status (text)","summary":"Assessment item (text).","title":"Study Completion","type":"assessment"},{"backlinks":["form:FORM.DS","prov:GROUND-ITEM.Compliance Status-P111"],"id":"item:ITEM.Compliance Status","links":[],"properties":{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"GCP and Financial Disclosure Compliance","oid":"ITEM.Compliance Status","unit":""},"subtitle":"ITEM.Compliance Status (text)","summary":"Assessment item (text).","title":"GCP and Financial Disclosure Compliance","type":"assessment"},{"backlinks":["form:FORM.DS","prov:GROUND-ITEM.Consent Status-P111"],"id":"item:ITEM.Consent Status","links":[],"properties":{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"Informed Consent Status","oid":"ITEM.Consent Status","unit":""},"subtitle":"ITEM.Consent Status (text)","summary":"Assessment item (text).","title":"Informed Consent Status","type":"assessment"},{"backlinks":["form:FORM.CM","prov:GROUND-ITEM.Corticosteroid Restriction-P011"],"id":"item:ITEM.Corticosteroid Restriction","links":[],"properties":{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Corticosteroid Restriction","oid":"ITEM.Corticosteroid Restriction","unit":""},"subtitle":"ITEM.Corticosteroid Restriction (text)","summary":"Assessment item (text).","title":"Corticosteroid Restriction","type":"assessment"},{"backlinks":["form:FORM.EG","prov:GROUND-ITEM.ECG_12Lead-P074"],"id":"item:ITEM.ECG_12Lead","links":[],"properties":{"data_type":"text","form_oid":"FORM.EG","form_oids":["FORM.EG"],"name":"12-lead ECG (single)","oid":"ITEM.ECG_12Lead","unit":""},"subtitle":"ITEM.ECG_12Lead (text)","summary":"Assessment item (text).","title":"12-lead ECG (single)","type":"assessment"},{"backlinks":["form:FORM.EG","prov:GROUND-ITEM.ECG_Interpretation-P131"],"id":"item:ITEM.ECG_Interpretation","links":[],"properties":{"data_type":"text","form_oid":"FORM.EG","form_oids":["FORM.EG"],"name":"Overall Interpretation","oid":"ITEM.ECG_Interpretation","unit":""},"subtitle":"ITEM.ECG_Interpretation (text)","summary":"Assessment item (text).","title":"Overall Interpretation","type":"assessment"},{"backlinks":["form:FORM.RS"],"id":"item:ITEM.ECOG101_RSDAT","links":[],"properties":{"data_type":"date","form_oid":"FORM.RS","form_oids":["FORM.RS"],"name":"Date of Assessment","oid":"ITEM.ECOG101_RSDAT","unit":""},"subtitle":"ITEM.ECOG101_RSDAT (date)","summary":"Assessment item (date).","title":"Date of Assessment","type":"assessment"},{"backlinks":["form:FORM.RS"],"id":"item:ITEM.ECOG101_RSORRES","links":[],"properties":{"data_type":"text","form_oid":"FORM.RS","form_oids":["FORM.RS"],"name":"ECOG1-Performance Status","oid":"ITEM.ECOG101_RSORRES","unit":""},"subtitle":"ITEM.ECOG101_RSORRES (text)","summary":"Assessment item (text).","title":"ECOG1-Performance Status","type":"assessment"},{"backlinks":["form:FORM.RS"],"id":"item:ITEM.ECOG101_RSPERF","links":[],"properties":{"data_type":"text","form_oid":"FORM.RS","form_oids":["FORM.RS"],"name":"Was the ECOG Performance Status assessment performed?","oid":"ITEM.ECOG101_RSPERF","unit":""},"subtitle":"ITEM.ECOG101_RSPERF (text)","summary":"Assessment item (text).","title":"Was the ECOG Performance Status assessment performed?","type":"assessment"},{"backlinks":["form:FORM.PE","prov:GROUND-ITEM.ECOG_Status-P134"],"id":"item:ITEM.ECOG_Status","links":[],"properties":{"data_type":"integer","form_oid":"FORM.PE","form_oids":["FORM.PE"],"name":"ECOG performance status","oid":"ITEM.ECOG_Status","unit":""},"subtitle":"ITEM.ECOG_Status (integer)","summary":"Assessment item (integer).","title":"ECOG performance status","type":"assessment"},{"backlinks":["form:FORM.PR","prov:GROUND-ITEM.Financial Disclosure Procedure-P111"],"id":"item:ITEM.Financial Disclosure Procedure","links":[],"properties":{"data_type":"text","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Financial Disclosure Procedure","oid":"ITEM.Financial Disclosure Procedure","unit":""},"subtitle":"ITEM.Financial Disclosure Procedure (text)","summary":"Assessment item (text).","title":"Financial Disclosure Procedure","type":"assessment"},{"backlinks":["form:FORM.PR","prov:GROUND-ITEM.GCP Compliance Procedure-P111"],"id":"item:ITEM.GCP Compliance Procedure","links":[],"properties":{"data_type":"text","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"GCP Compliance Procedure","oid":"ITEM.GCP Compliance Procedure","unit":""},"subtitle":"ITEM.GCP Compliance Procedure (text)","summary":"Assessment item (text).","title":"GCP Compliance Procedure","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.HeartRate-P124"],"id":"item:ITEM.HeartRate","links":[],"properties":{"data_type":"integer","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Heart Rate","oid":"ITEM.HeartRate","unit":"bpm"},"subtitle":"ITEM.HeartRate (integer)","summary":"Assessment item (integer, unit: bpm).","title":"Heart Rate","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.Height-P124"],"id":"item:ITEM.Height","links":[],"properties":{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Height","oid":"ITEM.Height","unit":"cm"},"subtitle":"ITEM.Height (float)","summary":"Assessment item (float, unit: cm).","title":"Height","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.IBW-P124"],"id":"item:ITEM.IBW","links":[],"properties":{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Ideal Body Weight - Devine (IBW, kg)","oid":"ITEM.IBW","unit":"kg"},"subtitle":"ITEM.IBW (float)","summary":"Assessment item (float, unit: kg).","title":"Ideal Body Weight - Devine (IBW, kg)","type":"assessment"},{"backlinks":["form:FORM.IE","prov:GROUND-ITEM.Inclusion Criteria-P111"],"id":"item:ITEM.Inclusion Criteria","links":[],"properties":{"data_type":"text","form_oid":"FORM.IE","form_oids":["FORM.IE"],"name":"Inclusion Criteria","oid":"ITEM.Inclusion Criteria","unit":""},"subtitle":"ITEM.Inclusion Criteria (text)","summary":"Assessment item (text).","title":"Inclusion Criteria","type":"assessment"},{"backlinks":["form:FORM.PR","prov:GROUND-ITEM.Informed Consent Procedure-P111"],"id":"item:ITEM.Informed Consent Procedure","links":[],"properties":{"data_type":"text","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Informed Consent Procedure","oid":"ITEM.Informed Consent Procedure","unit":""},"subtitle":"ITEM.Informed Consent Procedure (text)","summary":"Assessment item (text).","title":"Informed Consent Procedure","type":"assessment"},{"backlinks":["form:FORM.EX","prov:GROUND-ITEM.Informed Consent Process-P111"],"id":"item:ITEM.Informed Consent Process","links":[],"properties":{"data_type":"text","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Informed Consent Process","oid":"ITEM.Informed Consent Process","unit":""},"subtitle":"ITEM.Informed Consent Process (text)","summary":"Assessment item (text).","title":"Informed Consent Process","type":"assessment"},{"backlinks":["form:FORM.IC","prov:GROUND-ITEM.Informed Consent Requirement-P111"],"id":"item:ITEM.Informed Consent Requirement","links":[],"properties":{"data_type":"text","form_oid":"FORM.IC","form_oids":["FORM.IC"],"name":"Informed Consent Requirement","oid":"ITEM.Informed Consent Requirement","unit":""},"subtitle":"ITEM.Informed Consent Requirement (text)","summary":"Assessment item (text).","title":"Informed Consent Requirement","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.PCHG-P124"],"id":"item:ITEM.PCHG","links":[],"properties":{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Percent Change from Baseline (%)","oid":"ITEM.PCHG","unit":"%"},"subtitle":"ITEM.PCHG (float)","summary":"Assessment item (float, unit: %).","title":"Percent Change from Baseline (%)","type":"assessment"},{"backlinks":["form:FORM.CM","prov:GROUND-ITEM.Permitted Concomitant Medications-P070"],"id":"item:ITEM.Permitted Concomitant Medications","links":[],"properties":{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Permitted Concomitant Medications","oid":"ITEM.Permitted Concomitant Medications","unit":""},"subtitle":"ITEM.Permitted Concomitant Medications (text)","summary":"Assessment item (text).","title":"Permitted Concomitant Medications","type":"assessment"},{"backlinks":["form:FORM.PE","prov:GROUND-ITEM.PhysicalExam-P124"],"id":"item:ITEM.PhysicalExam","links":[],"properties":{"data_type":"text","form_oid":"FORM.PE","form_oids":["FORM.PE"],"name":"Complete physical examination","oid":"ITEM.PhysicalExam","unit":""},"subtitle":"ITEM.PhysicalExam (text)","summary":"Assessment item (text).","title":"Complete physical examination","type":"assessment"},{"backlinks":["form:FORM.MH","prov:GROUND-ITEM.Prior Malignancy-P111"],"id":"item:ITEM.Prior Malignancy","links":[],"properties":{"data_type":"text","form_oid":"FORM.MH","form_oids":["FORM.MH"],"name":"Prior Malignancy","oid":"ITEM.Prior Malignancy","unit":""},"subtitle":"ITEM.Prior Malignancy (text)","summary":"Assessment item (text).","title":"Prior Malignancy","type":"assessment"},{"backlinks":["form:FORM.CM","prov:GROUND-ITEM.Prohibited Concomitant Medications-P070"],"id":"item:ITEM.Prohibited Concomitant Medications","links":[],"properties":{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Prohibited Concomitant Medications","oid":"ITEM.Prohibited Concomitant Medications","unit":""},"subtitle":"ITEM.Prohibited Concomitant Medications (text)","summary":"Assessment item (text).","title":"Prohibited Concomitant Medications","type":"assessment"},{"backlinks":["form:FORM.EG","prov:GROUND-ITEM.QTC-P131"],"id":"item:ITEM.QTC","links":[],"properties":{"data_type":"integer","form_oid":"FORM.EG","form_oids":["FORM.EG"],"name":"QTcF interval","oid":"ITEM.QTC","unit":"ms"},"subtitle":"ITEM.QTC (integer)","summary":"Assessment item (integer, unit: ms).","title":"QTcF interval","type":"assessment"},{"backlinks":["form:FORM.EG","prov:GROUND-ITEM.QTCB-P074"],"id":"item:ITEM.QTCB","links":[],"properties":{"data_type":"float","form_oid":"FORM.EG","form_oids":["FORM.EG"],"name":"QTcB Interval - Bazett (ms)","oid":"ITEM.QTCB","unit":"ms"},"subtitle":"ITEM.QTCB (float)","summary":"Assessment item (float, unit: ms).","title":"QTcB Interval - Bazett (ms)","type":"assessment"},{"backlinks":["form:FORM.EG","prov:GROUND-ITEM.QTCF-P074"],"id":"item:ITEM.QTCF","links":[],"properties":{"data_type":"float","form_oid":"FORM.EG","form_oids":["FORM.EG"],"name":"QTcF Interval - Fridericia (ms)","oid":"ITEM.QTCF","unit":"ms"},"subtitle":"ITEM.QTCF (float)","summary":"Assessment item (float, unit: ms).","title":"QTcF Interval - Fridericia (ms)","type":"assessment"},{"backlinks":["form:FORM.EG","prov:GROUND-ITEM.QTCF_CHG-P074"],"id":"item:ITEM.QTCF_CHG","links":[],"properties":{"data_type":"float","form_oid":"FORM.EG","form_oids":["FORM.EG"],"name":"Change from Baseline in QTcF (ms)","oid":"ITEM.QTCF_CHG","unit":"ms"},"subtitle":"ITEM.QTCF_CHG (float)","summary":"Assessment item (float, unit: ms).","title":"Change from Baseline in QTcF (ms)","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.RespiratoryRate-P124"],"id":"item:ITEM.RespiratoryRate","links":[],"properties":{"data_type":"integer","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Respiratory Rate","oid":"ITEM.RespiratoryRate","unit":"breaths/min"},"subtitle":"ITEM.RespiratoryRate (integer)","summary":"Assessment item (integer, unit: breaths/min).","title":"Respiratory Rate","type":"assessment"},{"backlinks":["form:FORM.AE","prov:GROUND-ITEM.SAE Reporting Process-P093"],"id":"item:ITEM.SAE Reporting Process","links":[],"properties":{"data_type":"text","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"SAE Reporting Process","oid":"ITEM.SAE Reporting Process","unit":""},"subtitle":"ITEM.SAE Reporting Process (text)","summary":"Assessment item (text).","title":"SAE Reporting Process","type":"assessment"},{"backlinks":["form:FORM.DS","prov:GROUND-ITEM.STUDYDY-P111"],"id":"item:ITEM.STUDYDY","links":[],"properties":{"data_type":"integer","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"CDISC Study Day (--DY)","oid":"ITEM.STUDYDY","unit":"days"},"subtitle":"ITEM.STUDYDY (integer)","summary":"Assessment item (integer, unit: days).","title":"CDISC Study Day (--DY)","type":"assessment"},{"backlinks":["form:FORM.AE","prov:GROUND-ITEM.Serious Adverse Event (SAE) Monitoring-P091"],"id":"item:ITEM.Serious Adverse Event (SAE) Monitoring","links":[],"properties":{"data_type":"integer","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"Serious Adverse Event (SAE) Monitoring","oid":"ITEM.Serious Adverse Event (SAE) Monitoring","unit":""},"subtitle":"ITEM.Serious Adverse Event (SAE) Monitoring (integer)","summary":"Assessment item (integer).","title":"Serious Adverse Event (SAE) Monitoring","type":"assessment"},{"backlinks":["form:FORM.DEMO","prov:GROUND-ITEM.Sex-P111"],"id":"item:ITEM.Sex","links":[],"properties":{"data_type":"text","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Sex","oid":"ITEM.Sex","unit":""},"subtitle":"ITEM.Sex (text)","summary":"Assessment item (text).","title":"Sex","type":"assessment"},{"backlinks":["form:FORM.EX","prov:GROUND-ITEM.Study Procedures Adherence-P111"],"id":"item:ITEM.Study Procedures Adherence","links":[],"properties":{"data_type":"integer","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Adherence to Study Procedures","oid":"ITEM.Study Procedures Adherence","unit":"mg"},"subtitle":"ITEM.Study Procedures Adherence (integer)","summary":"Assessment item (integer, unit: mg).","title":"Adherence to Study Procedures","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.TEMP-P124"],"id":"item:ITEM.TEMP","links":[],"properties":{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Temperature","oid":"ITEM.TEMP","unit":"°C"},"subtitle":"ITEM.TEMP (float)","summary":"Assessment item (float, unit: °C).","title":"Temperature","type":"assessment"},{"backlinks":["form:FORM.LB","prov:GROUND-ITEM.Urinalysis-P074"],"id":"item:ITEM.Urinalysis","links":[],"properties":{"data_type":"text","form_oid":"FORM.LB","form_oids":["FORM.LB"],"name":"Urinalysis","oid":"ITEM.Urinalysis","unit":""},"subtitle":"ITEM.Urinalysis (text)","summary":"Assessment item (text).","title":"Urinalysis","type":"assessment"},{"backlinks":["form:FORM.EG","prov:GROUND-ITEM.VentricularRate-P131"],"id":"item:ITEM.VentricularRate","links":[],"properties":{"data_type":"integer","form_oid":"FORM.EG","form_oids":["FORM.EG"],"name":"Ventricular Rate","oid":"ITEM.VentricularRate","unit":"bpm"},"subtitle":"ITEM.VentricularRate (integer)","summary":"Assessment item (integer, unit: bpm).","title":"Ventricular Rate","type":"assessment"},{"backlinks":["form:FORM.CM","prov:GROUND-ITEM.Washout Period-P011"],"id":"item:ITEM.Washout Period","links":[],"properties":{"data_type":"integer","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Washout Period","oid":"ITEM.Washout Period","unit":"days"},"subtitle":"ITEM.Washout Period (integer)","summary":"Assessment item (integer, unit: days).","title":"Washout Period","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.Weight-P124"],"id":"item:ITEM.Weight","links":[],"properties":{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Weight","oid":"ITEM.Weight","unit":"kg"},"subtitle":"ITEM.Weight (float)","summary":"Assessment item (float, unit: kg).","title":"Weight","type":"assessment"},{"backlinks":["form:FORM.DS","prov:GROUND-ITEM.Withdrawal Status-P111"],"id":"item:ITEM.Withdrawal Status","links":[],"properties":{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"Withdrawal of Consent","oid":"ITEM.Withdrawal Status","unit":""},"subtitle":"ITEM.Withdrawal Status (text)","summary":"Assessment item (text).","title":"Withdrawal of Consent","type":"assessment"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 720.9,235.8,681.6,375.4] \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` -->","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 720.9,235.8,681.6,375.4] \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` -->","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 676.8,218.8,668.5,393.2] CLINICAL STUDY PROTOCOL","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 676.8,218.8,668.5,393.2] CLINICAL STUDY PROTOCOL","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 651.3,78.0,640.6,137.4] Study Title:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 651.3,78.0,640.6,137.4] Study Title:","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 571.9,78.0,561.2,122.4] Sponsor:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 571.9,78.0,561.2,122.4] Sponsor:","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 506.2,77.6,498.1,148.0] IND Number:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 506.2,77.6,498.1,148.0] IND Number:","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 492.6,77.6,484.3,175.4] EudraCT Number:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 492.6,77.6,484.3,175.4] EudraCT Number:","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 478.8,77.9,468.1,175.1] Clinical Trials.gov","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 478.8,77.9,468.1,175.1] Clinical Trials.gov","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 465.0,77.6,456.7,129.0] Identifier:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 465.0,77.6,456.7,129.0] Identifier:","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 440.8,77.6,432.6,133.1] Indication:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 440.8,77.6,432.6,133.1] Indication:","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 416.5,77.7,408.4,140.0] Protocol ID:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 416.5,77.7,408.4,140.0] Protocol ID:","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 651.5,208.0,585.4,526.8] A Phase 3, Randomized, Open-Label Study Evaluating the Safety and Efficacy of Magrolimab in Combination with Azacitidine versus Physician's Choice of Venetoclax in Combination with Azacitidine or Intensive Chemotherapy in Previously Untreated Patients with TP53 Mutant Acute Myeloid Leukemia","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 651.5,208.0,585.4,526.8] A Phase 3, Randomized, Open-Label Study Evaluating the Safety and Efficacy of Magrolimab in Combination with Azacitidine versus Physician's Choice of Venetoclax in Combination with Azacitidine or Intensive Chemotherapy in Previously Untreated Patients with TP53 Mutant Acute Myeloid Leukemia","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 572.1,208.0,522.2,316.8] Gilead Sciences, Inc. 333 Lakeside Drive Foster City, CA 94404 USA","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 572.1,208.0,522.2,316.8] Gilead Sciences, Inc. 333 Lakeside Drive Foster City, CA 94404 USA","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 506.4,209.3,498.1,243.4] 147229","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 506.4,209.3,498.1,243.4] 147229","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 492.6,208.2,484.3,286.4] 2020-003949-11","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 492.6,208.2,484.3,286.4] 2020-003949-11","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 465.0,207.8,456.7,279.4] NCT04778397","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 465.0,207.8,456.7,279.4] NCT04778397","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 441.0,208.0,430.1,331.2] Acute Myeloid Leukemia","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 441.0,208.0,430.1,331.2] Acute Myeloid Leukemia","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 416.7,208.3,408.4,292.0] GS-US-546-5857","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 416.7,208.3,408.4,292.0] GS-US-546-5857","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 390.6,77.9,382.2,186.7] Contact Information:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 390.6,77.9,382.2,186.7] Contact Information:","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 362.0,77.7,353.7,194.0] Protocol Version/Date:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 362.0,77.7,353.7,194.0] Protocol Version/Date:","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 390.7,207.9,366.0,494.1] The medical monitor name and contact information will be provided on the Key Study Team Contact List.","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 390.7,207.9,366.0,494.1] The medical monitor name and contact information will be provided on the Key Study Team Contact List.","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 362.1,208.3,351.2,385.4] Original: 21 September 2020","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 362.1,208.3,351.2,385.4] Original: 21 September 2020","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 348.3,208.0,337.4,376.4] Amendment 1: 16 February 2021","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 348.3,208.0,337.4,376.4] Amendment 1: 16 February 2021","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 334.5,208.0,323.7,358.4] Amendment 2: 28 April 2021","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 334.5,208.0,323.7,358.4] Amendment 2: 28 April 2021","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 320.8,208.0,309.8,367.8] Amendment 3: 09 August 2021","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 320.8,208.0,309.8,367.8] Amendment 3: 09 August 2021","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 307.0,208.0,298.5,365.4] Amendment 4: 31 March 2022","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 307.0,208.0,298.5,365.4] Amendment 4: 31 March 2022","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 293.2,208.0,284.7,384.2] Amendment 5: 02 November 2023","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 293.2,208.0,284.7,384.2] Amendment 5: 02 November 2023","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 272.5,72.1,222.6,540.6] This study will be conducted under United States Food and Drug Administration investigational new drug (IND) regulations (21 Code of Federal Regulations Part 312); however, sites located in the European Economic Area, United Kingdom, and Switzerland are not included under the IND and are considered non-IND sites.","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 272.5,72.1,222.6,540.6] This study will be conducted under United States Food and Drug Administration investigational new drug (IND) regulations (21 Code of Federal Regulations Part 312); however, sites located in the European Economic Area, United Kingdom, and Switzerland are not included under the IND and are considered non-IND sites.","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 204.9,210.0,196.6,402.1] CONFIDENTIALITY STATEMENT","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 204.9,210.0,196.6,402.1] CONFIDENTIALITY STATEMENT","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 187.8,77.6,80.3,534.5] The information contained in this document, particularly unpublished data, is the property or under control of Gilead Sciences, Inc., and is provided to you in confidence as an investigator, potential investigator, or consultant, for review by you, your staff, and an applicable institutional review board or independent ethics committee. The information is only t","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 187.8,77.6,80.3,534.5] The information contained in this document, particularly unpublished data, is the property or under control of Gilead Sciences, Inc., and is provided to you in confidence as an investigator, potential investigator, or consultant, for review by you, your staff, and an applicable institutional review board or independent ethics committee. The information is only t","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-001","links":[],"properties":{"bounding_box":null,"chunk_index":1,"excerpt":"[Pg 1 | Box: 187.8,77.6,80.3,534.5] authorized clinical studies of the investigational drug described in the protocol. You will not disclose any of the information to others without written authorization from Gilead Sciences, Inc., except to the extent necessary to obtain informed consent from those persons to whom the drug may be administered.","id":"CHUNK-P001-001","page_number":1,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P001-001","summary":"[Pg 1 | Box: 187.8,77.6,80.3,534.5] authorized clinical studies of the investigational drug described in the protocol. You will not disclose any of the information to others without written authorization from Gilead Sciences, Inc., except to the extent necessary to obtain informed consent from those persons to whom the drug may be administered.","title":"PDF Page 1 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] | TABLE OF CONTENTS................................................................................................................................................2 | TABLE OF CONTENTS................................................................................................................................................2","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P002-000","summary":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] | TABLE OF CONTENTS................................................................................................................................................2 | TABLE OF CONTENTS................................................................................................................................................2","title":"PDF Page 2 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 695.9,241.8,687.6,370.2] TABLE OF CONTENTS","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P002-000","summary":"[Pg 2 | Box: 695.9,241.8,687.6,370.2] TABLE OF CONTENTS","title":"PDF Page 2 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-001","links":[],"properties":{"bounding_box":null,"chunk_index":1,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] | |----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------","id":"CHUNK-P002-001","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P002-001","summary":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] | |----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------","title":"PDF Page 2 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-002","links":[],"properties":{"bounding_box":null,"chunk_index":2,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------","id":"CHUNK-P002-002","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P002-002","summary":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------","title":"PDF Page 2 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-003","links":[],"properties":{"bounding_box":null,"chunk_index":3,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] ------------------------------------------------------------| | LIST OF IN-TEXT TABLES .........................................................................................................................................6 | LIST OF IN-TEXT TABLES .................................................................................................................","id":"CHUNK-P002-003","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P002-003","summary":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] ------------------------------------------------------------| | LIST OF IN-TEXT TABLES .........................................................................................................................................6 | LIST OF IN-TEXT TABLES .................................................................................................................","title":"PDF Page 2 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-004","links":[],"properties":{"bounding_box":null,"chunk_index":4,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] | | LIST OF IN-TEXT FIGURES........................................................................................................................................7 | LIST OF IN-TEXT FIGURES...............","id":"CHUNK-P002-004","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P002-004","summary":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] | | LIST OF IN-TEXT FIGURES........................................................................................................................................7 | LIST OF IN-TEXT FIGURES...............","title":"PDF Page 2 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-005","links":[],"properties":{"bounding_box":null,"chunk_index":5,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] ......................................................7 | LIST OF IN-TEXT FIGURES........................................................................................................................................7","id":"CHUNK-P002-005","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P002-005","summary":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] ......................................................7 | LIST OF IN-TEXT FIGURES........................................................................................................................................7","title":"PDF Page 2 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-006","links":[],"properties":{"bounding_box":null,"chunk_index":6,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] | | PROTOCOL SYNOPSIS................................................................................................................................................8 | PROTOCOL SYNOPSIS................................................................................................................................................8","id":"CHUNK-P002-006","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P002-006","summary":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] | | PROTOCOL SYNOPSIS................................................................................................................................................8 | PROTOCOL SYNOPSIS................................................................................................................................................8","title":"PDF Page 2 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-007","links":[],"properties":{"bounding_box":null,"chunk_index":7,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] ......................................................8 | | GLOSSARY OF ABBREVIATIONS AND DEFINITION OF TERMS ....................................................................23","id":"CHUNK-P002-007","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P002-007","summary":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] ......................................................8 | | GLOSSARY OF ABBREVIATIONS AND DEFINITION OF TERMS ....................................................................23","title":"PDF Page 2 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-008","links":[],"properties":{"bounding_box":null,"chunk_index":8,"excerpt":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] TERMS ....................................................................23 | GLOSSARY OF ABBREVIATIONS AND DEFINITION OF TERMS ....................................................................23","id":"CHUNK-P002-008","page_number":2,"source_type":"protocol_chunk","target_oid":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a"},"subtitle":"CHUNK-P002-008","summary":"[Pg 2 | Box: 672.4,69.9,78.7,540.2] TERMS ....................................................................23 | GLOSSARY OF ABBREVIATIONS AND DEFINITION OF TERMS ....................................................................23","title":"PDF Page 2 (2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.ABW-P124","links":["item:ITEM.ABW"],"properties":{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.ABW-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.ABW"},"subtitle":"GROUND-ITEM.ABW-P124","summary":"Vital signs, height, and weight","title":"PDF Page 124 (ITEM.ABW)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.AEDUR-P091","links":["item:ITEM.AEDUR"],"properties":{"bounding_box":[0.1183,0.7422,0.4317,0.7527],"chunk_index":0,"excerpt":"7.3.3. Serious Adverse Events","id":"GROUND-ITEM.AEDUR-P091","page_number":91,"source_type":"item_source_grounding","target_oid":"ITEM.AEDUR"},"subtitle":"GROUND-ITEM.AEDUR-P091","summary":"7.3.3. Serious Adverse Events","title":"PDF Page 91 (ITEM.AEDUR)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.AEENDAT-P091","links":["item:ITEM.AEENDAT"],"properties":{"bounding_box":[0.1183,0.7422,0.4317,0.7527],"chunk_index":0,"excerpt":"7.3.3. Serious Adverse Events","id":"GROUND-ITEM.AEENDAT-P091","page_number":91,"source_type":"item_source_grounding","target_oid":"ITEM.AEENDAT"},"subtitle":"GROUND-ITEM.AEENDAT-P091","summary":"7.3.3. Serious Adverse Events","title":"PDF Page 91 (ITEM.AEENDAT)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.AEOUT-P091","links":["item:ITEM.AEOUT"],"properties":{"bounding_box":[0.1183,0.7422,0.4317,0.7527],"chunk_index":0,"excerpt":"7.3.3. Serious Adverse Events","id":"GROUND-ITEM.AEOUT-P091","page_number":91,"source_type":"item_source_grounding","target_oid":"ITEM.AEOUT"},"subtitle":"GROUND-ITEM.AEOUT-P091","summary":"7.3.3. Serious Adverse Events","title":"PDF Page 91 (ITEM.AEOUT)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.AESTDAT-P091","links":["item:ITEM.AESTDAT"],"properties":{"bounding_box":[0.1183,0.7422,0.4317,0.7527],"chunk_index":0,"excerpt":"7.3.3. Serious Adverse Events","id":"GROUND-ITEM.AESTDAT-P091","page_number":91,"source_type":"item_source_grounding","target_oid":"ITEM.AESTDAT"},"subtitle":"GROUND-ITEM.AESTDAT-P091","summary":"7.3.3. Serious Adverse Events","title":"PDF Page 91 (ITEM.AESTDAT)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.AETERM-P091","links":["item:ITEM.AETERM"],"properties":{"bounding_box":[0.1183,0.7422,0.4317,0.7527],"chunk_index":0,"excerpt":"7.3.3. Serious Adverse Events","id":"GROUND-ITEM.AETERM-P091","page_number":91,"source_type":"item_source_grounding","target_oid":"ITEM.AETERM"},"subtitle":"GROUND-ITEM.AETERM-P091","summary":"7.3.3. Serious Adverse Events","title":"PDF Page 91 (ITEM.AETERM)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.AETOXGR-P091","links":["item:ITEM.AETOXGR"],"properties":{"bounding_box":[0.1183,0.7422,0.4317,0.7527],"chunk_index":0,"excerpt":"7.3.3. Serious Adverse Events","id":"GROUND-ITEM.AETOXGR-P091","page_number":91,"source_type":"item_source_grounding","target_oid":"ITEM.AETOXGR"},"subtitle":"GROUND-ITEM.AETOXGR-P091","summary":"7.3.3. Serious Adverse Events","title":"PDF Page 91 (ITEM.AETOXGR)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.AGE-P111","links":["item:ITEM.AGE"],"properties":{"bounding_box":[0.1183,0.7114,0.3882,0.7217],"chunk_index":0,"excerpt":"9.1.4. Informed Consent","id":"GROUND-ITEM.AGE-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.AGE"},"subtitle":"GROUND-ITEM.AGE-P111","summary":"9.1.4. Informed Consent","title":"PDF Page 111 (ITEM.AGE)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.BMI-P124","links":["item:ITEM.BMI"],"properties":{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.BMI-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.BMI"},"subtitle":"GROUND-ITEM.BMI-P124","summary":"Vital signs, height, and weight","title":"PDF Page 124 (ITEM.BMI)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.BSA-P124","links":["item:ITEM.BSA"],"properties":{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.BSA-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.BSA"},"subtitle":"GROUND-ITEM.BSA-P124","summary":"Vital signs, height, and weight","title":"PDF Page 124 (ITEM.BSA)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.BSA_DUBOIS-P124","links":["item:ITEM.BSA_DUBOIS"],"properties":{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.BSA_DUBOIS-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.BSA_DUBOIS"},"subtitle":"GROUND-ITEM.BSA_DUBOIS-P124","summary":"Vital signs, height, and weight","title":"PDF Page 124 (ITEM.BSA_DUBOIS)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.COMPLIANCE_PCT-P111","links":["item:ITEM.COMPLIANCE_PCT"],"properties":{"bounding_box":[0.1183,0.2045,0.4243,0.215],"chunk_index":0,"excerpt":"Good Clinical Practice","id":"GROUND-ITEM.COMPLIANCE_PCT-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.COMPLIANCE_PCT"},"subtitle":"GROUND-ITEM.COMPLIANCE_PCT-P111","summary":"Good Clinical Practice","title":"PDF Page 111 (ITEM.COMPLIANCE_PCT)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.CYP3A4 Interaction Restriction-P011","links":["item:ITEM.CYP3A4 Interaction Restriction"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Not specified in provided text","id":"GROUND-ITEM.CYP3A4 Interaction Restriction-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.CYP3A4 Interaction Restriction"},"subtitle":"GROUND-ITEM.CYP3A4 Interaction Restriction-P011","summary":"Not specified in provided text","title":"PDF Page 11 (ITEM.CYP3A4 Interaction Restriction)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Completion Status-P003","links":["item:ITEM.Completion Status"],"properties":{"bounding_box":[0.125,0.1182,0.8825,0.9008],"chunk_index":0,"excerpt":"Study Procedures","id":"GROUND-ITEM.Completion Status-P003","page_number":3,"source_type":"item_source_grounding","target_oid":"ITEM.Completion Status"},"subtitle":"GROUND-ITEM.Completion Status-P003","summary":"Study Procedures","title":"PDF Page 3 (ITEM.Completion Status)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Compliance Status-P111","links":["item:ITEM.Compliance Status"],"properties":{"bounding_box":[0.1183,0.2045,0.4243,0.215],"chunk_index":0,"excerpt":"Good Clinical Practice (GCP) and Financial Disclosure","id":"GROUND-ITEM.Compliance Status-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Compliance Status"},"subtitle":"GROUND-ITEM.Compliance Status-P111","summary":"Good Clinical Practice (GCP) and Financial Disclosure","title":"PDF Page 111 (ITEM.Compliance Status)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Consent Status-P111","links":["item:ITEM.Consent Status"],"properties":{"bounding_box":[0.1183,0.7114,0.3882,0.7217],"chunk_index":0,"excerpt":"Informed Consent","id":"GROUND-ITEM.Consent Status-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Consent Status"},"subtitle":"GROUND-ITEM.Consent Status-P111","summary":"Informed Consent","title":"PDF Page 111 (ITEM.Consent Status)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Corticosteroid Restriction-P011","links":["item:ITEM.Corticosteroid Restriction"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Not specified in provided text","id":"GROUND-ITEM.Corticosteroid Restriction-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Corticosteroid Restriction"},"subtitle":"GROUND-ITEM.Corticosteroid Restriction-P011","summary":"Not specified in provided text","title":"PDF Page 11 (ITEM.Corticosteroid Restriction)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.ECG_12Lead-P074","links":["item:ITEM.ECG_12Lead"],"properties":{"bounding_box":[0.1186,0.5828,0.5436,0.5967],"chunk_index":0,"excerpt":"Perform 12-lead electrocardiogram (ECG) (single)","id":"GROUND-ITEM.ECG_12Lead-P074","page_number":74,"source_type":"item_source_grounding","target_oid":"ITEM.ECG_12Lead"},"subtitle":"GROUND-ITEM.ECG_12Lead-P074","summary":"Perform 12-lead electrocardiogram (ECG) (single)","title":"PDF Page 74 (ITEM.ECG_12Lead)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.ECG_Interpretation-P131","links":["item:ITEM.ECG_Interpretation"],"properties":{"bounding_box":[0.0572,0.3689,1.0,0.8952],"chunk_index":0,"excerpt":"12-lead ECG (single)","id":"GROUND-ITEM.ECG_Interpretation-P131","page_number":131,"source_type":"item_source_grounding","target_oid":"ITEM.ECG_Interpretation"},"subtitle":"GROUND-ITEM.ECG_Interpretation-P131","summary":"12-lead ECG (single)","title":"PDF Page 131 (ITEM.ECG_Interpretation)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.ECOG_Status-P134","links":["item:ITEM.ECOG_Status"],"properties":{"bounding_box":[0.057,0.3687,1.0,0.9081],"chunk_index":0,"excerpt":"ECOG performance status","id":"GROUND-ITEM.ECOG_Status-P134","page_number":134,"source_type":"item_source_grounding","target_oid":"ITEM.ECOG_Status"},"subtitle":"GROUND-ITEM.ECOG_Status-P134","summary":"ECOG performance status","title":"PDF Page 134 (ITEM.ECOG_Status)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Financial Disclosure Procedure-P111","links":["item:ITEM.Financial Disclosure Procedure"],"properties":{"bounding_box":[0.1183,0.3045,0.4052,0.315],"chunk_index":0,"excerpt":"Financial Disclosure","id":"GROUND-ITEM.Financial Disclosure Procedure-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Financial Disclosure Procedure"},"subtitle":"GROUND-ITEM.Financial Disclosure Procedure-P111","summary":"Financial Disclosure","title":"PDF Page 111 (ITEM.Financial Disclosure Procedure)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.GCP Compliance Procedure-P111","links":["item:ITEM.GCP Compliance Procedure"],"properties":{"bounding_box":[0.1183,0.2045,0.4243,0.215],"chunk_index":0,"excerpt":"Good Clinical Practice","id":"GROUND-ITEM.GCP Compliance Procedure-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.GCP Compliance Procedure"},"subtitle":"GROUND-ITEM.GCP Compliance Procedure-P111","summary":"Good Clinical Practice","title":"PDF Page 111 (ITEM.GCP Compliance Procedure)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.HeartRate-P124","links":["item:ITEM.HeartRate"],"properties":{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.HeartRate-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.HeartRate"},"subtitle":"GROUND-ITEM.HeartRate-P124","summary":"Vital signs, height, and weight","title":"PDF Page 124 (ITEM.HeartRate)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Height-P124","links":["item:ITEM.Height"],"properties":{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.Height-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.Height"},"subtitle":"GROUND-ITEM.Height-P124","summary":"Vital signs, height, and weight","title":"PDF Page 124 (ITEM.Height)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.IBW-P124","links":["item:ITEM.IBW"],"properties":{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.IBW-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.IBW"},"subtitle":"GROUND-ITEM.IBW-P124","summary":"Vital signs, height, and weight","title":"PDF Page 124 (ITEM.IBW)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Inclusion Criteria-P111","links":["item:ITEM.Inclusion Criteria"],"properties":{"bounding_box":[0.1183,0.122,0.4492,0.1342],"chunk_index":0,"excerpt":"Not present in provided text snippet for Page 111","id":"GROUND-ITEM.Inclusion Criteria-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Inclusion Criteria"},"subtitle":"GROUND-ITEM.Inclusion Criteria-P111","summary":"Not present in provided text snippet for Page 111","title":"PDF Page 111 (ITEM.Inclusion Criteria)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Informed Consent Procedure-P111","links":["item:ITEM.Informed Consent Procedure"],"properties":{"bounding_box":[0.1183,0.7114,0.3882,0.7217],"chunk_index":0,"excerpt":"Informed Consent","id":"GROUND-ITEM.Informed Consent Procedure-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Informed Consent Procedure"},"subtitle":"GROUND-ITEM.Informed Consent Procedure-P111","summary":"Informed Consent","title":"PDF Page 111 (ITEM.Informed Consent Procedure)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Informed Consent Process-P111","links":["item:ITEM.Informed Consent Process"],"properties":{"bounding_box":[0.1183,0.122,0.4492,0.1342],"chunk_index":0,"excerpt":"Informed Consent Process","id":"GROUND-ITEM.Informed Consent Process-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Informed Consent Process"},"subtitle":"GROUND-ITEM.Informed Consent Process-P111","summary":"Informed Consent Process","title":"PDF Page 111 (ITEM.Informed Consent Process)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Informed Consent Requirement-P111","links":["item:ITEM.Informed Consent Requirement"],"properties":{"bounding_box":[0.1183,0.7114,0.3882,0.7217],"chunk_index":0,"excerpt":"9.1.4. Informed Consent","id":"GROUND-ITEM.Informed Consent Requirement-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Informed Consent Requirement"},"subtitle":"GROUND-ITEM.Informed Consent Requirement-P111","summary":"9.1.4. Informed Consent","title":"PDF Page 111 (ITEM.Informed Consent Requirement)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.PCHG-P124","links":["item:ITEM.PCHG"],"properties":{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.PCHG-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.PCHG"},"subtitle":"GROUND-ITEM.PCHG-P124","summary":"Vital signs, height, and weight","title":"PDF Page 124 (ITEM.PCHG)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Permitted Concomitant Medications-P070","links":["item:ITEM.Permitted Concomitant Medications"],"properties":{"bounding_box":[0.1183,0.1514,0.5395,0.1619],"chunk_index":0,"excerpt":"5.11.1. Permitted Concomitant Medications","id":"GROUND-ITEM.Permitted Concomitant Medications-P070","page_number":70,"source_type":"item_source_grounding","target_oid":"ITEM.Permitted Concomitant Medications"},"subtitle":"GROUND-ITEM.Permitted Concomitant Medications-P070","summary":"5.11.1. Permitted Concomitant Medications","title":"PDF Page 70 (ITEM.Permitted Concomitant Medications)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.PhysicalExam-P124","links":["item:ITEM.PhysicalExam"],"properties":{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Complete physical examination","id":"GROUND-ITEM.PhysicalExam-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.PhysicalExam"},"subtitle":"GROUND-ITEM.PhysicalExam-P124","summary":"Complete physical examination","title":"PDF Page 124 (ITEM.PhysicalExam)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Prior Malignancy-P111","links":["item:ITEM.Prior Malignancy"],"properties":{"bounding_box":[0.1183,0.122,0.4492,0.1342],"chunk_index":0,"excerpt":"Not present in provided text snippet for Page 111","id":"GROUND-ITEM.Prior Malignancy-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Prior Malignancy"},"subtitle":"GROUND-ITEM.Prior Malignancy-P111","summary":"Not present in provided text snippet for Page 111","title":"PDF Page 111 (ITEM.Prior Malignancy)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Prohibited Concomitant Medications-P070","links":["item:ITEM.Prohibited Concomitant Medications"],"properties":{"bounding_box":[0.1183,0.5413,0.5451,0.5518],"chunk_index":0,"excerpt":"5.11.2. Prohibited Concomitant Medications","id":"GROUND-ITEM.Prohibited Concomitant Medications-P070","page_number":70,"source_type":"item_source_grounding","target_oid":"ITEM.Prohibited Concomitant Medications"},"subtitle":"GROUND-ITEM.Prohibited Concomitant Medications-P070","summary":"5.11.2. Prohibited Concomitant Medications","title":"PDF Page 70 (ITEM.Prohibited Concomitant Medications)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.QTC-P131","links":["item:ITEM.QTC"],"properties":{"bounding_box":[0.0572,0.3689,1.0,0.8952],"chunk_index":0,"excerpt":"12-lead ECG (single)","id":"GROUND-ITEM.QTC-P131","page_number":131,"source_type":"item_source_grounding","target_oid":"ITEM.QTC"},"subtitle":"GROUND-ITEM.QTC-P131","summary":"12-lead ECG (single)","title":"PDF Page 131 (ITEM.QTC)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.QTCB-P074","links":["item:ITEM.QTCB"],"properties":{"bounding_box":[0.1186,0.5828,0.5436,0.5967],"chunk_index":0,"excerpt":"Perform 12-lead electrocardiogram (ECG) (single)","id":"GROUND-ITEM.QTCB-P074","page_number":74,"source_type":"item_source_grounding","target_oid":"ITEM.QTCB"},"subtitle":"GROUND-ITEM.QTCB-P074","summary":"Perform 12-lead electrocardiogram (ECG) (single)","title":"PDF Page 74 (ITEM.QTCB)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.QTCF-P074","links":["item:ITEM.QTCF"],"properties":{"bounding_box":[0.1186,0.5828,0.5436,0.5967],"chunk_index":0,"excerpt":"Perform 12-lead electrocardiogram (ECG) (single)","id":"GROUND-ITEM.QTCF-P074","page_number":74,"source_type":"item_source_grounding","target_oid":"ITEM.QTCF"},"subtitle":"GROUND-ITEM.QTCF-P074","summary":"Perform 12-lead electrocardiogram (ECG) (single)","title":"PDF Page 74 (ITEM.QTCF)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.QTCF_CHG-P074","links":["item:ITEM.QTCF_CHG"],"properties":{"bounding_box":[0.1186,0.5828,0.5436,0.5967],"chunk_index":0,"excerpt":"Perform 12-lead electrocardiogram (ECG) (single)","id":"GROUND-ITEM.QTCF_CHG-P074","page_number":74,"source_type":"item_source_grounding","target_oid":"ITEM.QTCF_CHG"},"subtitle":"GROUND-ITEM.QTCF_CHG-P074","summary":"Perform 12-lead electrocardiogram (ECG) (single)","title":"PDF Page 74 (ITEM.QTCF_CHG)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.RespiratoryRate-P124","links":["item:ITEM.RespiratoryRate"],"properties":{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.RespiratoryRate-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.RespiratoryRate"},"subtitle":"GROUND-ITEM.RespiratoryRate-P124","summary":"Vital signs, height, and weight","title":"PDF Page 124 (ITEM.RespiratoryRate)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.SAE Reporting Process-P093","links":["item:ITEM.SAE Reporting Process"],"properties":{"bounding_box":[0.1183,0.1213,0.8735,0.1348],"chunk_index":0,"excerpt":"7.4. Reporting Process for Serious Adverse Events and Special Situation Reports","id":"GROUND-ITEM.SAE Reporting Process-P093","page_number":93,"source_type":"item_source_grounding","target_oid":"ITEM.SAE Reporting Process"},"subtitle":"GROUND-ITEM.SAE Reporting Process-P093","summary":"7.4. Reporting Process for Serious Adverse Events and Special Situation Reports","title":"PDF Page 93 (ITEM.SAE Reporting Process)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.STUDYDY-P111","links":["item:ITEM.STUDYDY"],"properties":{"bounding_box":[0.1183,0.122,0.4492,0.1342],"chunk_index":0,"excerpt":"Not present in provided text snippet for Page 111","id":"GROUND-ITEM.STUDYDY-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.STUDYDY"},"subtitle":"GROUND-ITEM.STUDYDY-P111","summary":"Not present in provided text snippet for Page 111","title":"PDF Page 111 (ITEM.STUDYDY)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Serious Adverse Event (SAE) Monitoring-P091","links":["item:ITEM.Serious Adverse Event (SAE) Monitoring"],"properties":{"bounding_box":[0.1183,0.7422,0.4317,0.7527],"chunk_index":0,"excerpt":"7.3.3. Serious Adverse Events","id":"GROUND-ITEM.Serious Adverse Event (SAE) Monitoring-P091","page_number":91,"source_type":"item_source_grounding","target_oid":"ITEM.Serious Adverse Event (SAE) Monitoring"},"subtitle":"GROUND-ITEM.Serious Adverse Event (SAE) Monitoring-P091","summary":"7.3.3. Serious Adverse Events","title":"PDF Page 91 (ITEM.Serious Adverse Event (SAE) Monitoring)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Sex-P111","links":["item:ITEM.Sex"],"properties":{"bounding_box":[0.1183,0.122,0.4492,0.1342],"chunk_index":0,"excerpt":"Not present in provided text snippet for Page 111","id":"GROUND-ITEM.Sex-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Sex"},"subtitle":"GROUND-ITEM.Sex-P111","summary":"Not present in provided text snippet for Page 111","title":"PDF Page 111 (ITEM.Sex)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Study Procedures Adherence-P111","links":["item:ITEM.Study Procedures Adherence"],"properties":{"bounding_box":[0.1183,0.122,0.4492,0.1342],"chunk_index":0,"excerpt":"The investigator shall follow the study procedures as outlined in Section 6.","id":"GROUND-ITEM.Study Procedures Adherence-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Study Procedures Adherence"},"subtitle":"GROUND-ITEM.Study Procedures Adherence-P111","summary":"The investigator shall follow the study procedures as outlined in Section 6.","title":"PDF Page 111 (ITEM.Study Procedures Adherence)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.TEMP-P124","links":["item:ITEM.TEMP"],"properties":{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.TEMP-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.TEMP"},"subtitle":"GROUND-ITEM.TEMP-P124","summary":"Vital signs, height, and weight","title":"PDF Page 124 (ITEM.TEMP)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Urinalysis-P074","links":["item:ITEM.Urinalysis"],"properties":{"bounding_box":[0.1186,0.3787,0.227,0.3924],"chunk_index":0,"excerpt":"Urinalysis","id":"GROUND-ITEM.Urinalysis-P074","page_number":74,"source_type":"item_source_grounding","target_oid":"ITEM.Urinalysis"},"subtitle":"GROUND-ITEM.Urinalysis-P074","summary":"Urinalysis","title":"PDF Page 74 (ITEM.Urinalysis)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.VentricularRate-P131","links":["item:ITEM.VentricularRate"],"properties":{"bounding_box":[0.0572,0.3689,1.0,0.8952],"chunk_index":0,"excerpt":"12-lead ECG (single)","id":"GROUND-ITEM.VentricularRate-P131","page_number":131,"source_type":"item_source_grounding","target_oid":"ITEM.VentricularRate"},"subtitle":"GROUND-ITEM.VentricularRate-P131","summary":"12-lead ECG (single)","title":"PDF Page 131 (ITEM.VentricularRate)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Washout Period-P011","links":["item:ITEM.Washout Period"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Not specified in provided text","id":"GROUND-ITEM.Washout Period-P011","page_number":11,"source_type":"item_source_grounding","target_oid":"ITEM.Washout Period"},"subtitle":"GROUND-ITEM.Washout Period-P011","summary":"Not specified in provided text","title":"PDF Page 11 (ITEM.Washout Period)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Weight-P124","links":["item:ITEM.Weight"],"properties":{"bounding_box":[0.116,0.1619,0.8835,0.6875],"chunk_index":0,"excerpt":"Vital signs, height, and weight","id":"GROUND-ITEM.Weight-P124","page_number":124,"source_type":"item_source_grounding","target_oid":"ITEM.Weight"},"subtitle":"GROUND-ITEM.Weight-P124","summary":"Vital signs, height, and weight","title":"PDF Page 124 (ITEM.Weight)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Withdrawal Status-P111","links":["item:ITEM.Withdrawal Status"],"properties":{"bounding_box":[0.1183,0.7114,0.3882,0.7217],"chunk_index":0,"excerpt":"Informed Consent","id":"GROUND-ITEM.Withdrawal Status-P111","page_number":111,"source_type":"item_source_grounding","target_oid":"ITEM.Withdrawal Status"},"subtitle":"GROUND-ITEM.Withdrawal Status-P111","summary":"Informed Consent","title":"PDF Page 111 (ITEM.Withdrawal Status)","type":"provenance"},{"backlinks":[],"id":"visit:SE.V01","links":["form:FORM.AE","form:FORM.CM","form:FORM.DEMO","form:FORM.EG","form:FORM.IC","form:FORM.IE","form:FORM.LB","form:FORM.MH","form:FORM.PE","form:FORM.VS"],"properties":{"form_oids":["FORM.AE","FORM.CM","FORM.DEMO","FORM.EG","FORM.IC","FORM.IE","FORM.LB","FORM.MH","FORM.PE","FORM.VS"],"name":"Screening Visit","oid":"SE.V01","repeating":false,"type":"Scheduled"},"subtitle":"SE.V01","summary":"Scheduled visit (Single) with 10 linked forms.","title":"Screening Visit","type":"visit"},{"backlinks":[],"id":"visit:SE.V02","links":["form:FORM.AE","form:FORM.BS","form:FORM.CM","form:FORM.EX","form:FORM.LB","form:FORM.PE","form:FORM.PK","form:FORM.PR","form:FORM.RS","form:FORM.VS"],"properties":{"form_oids":["FORM.AE","FORM.BS","FORM.CM","FORM.EX","FORM.LB","FORM.PE","FORM.PK","FORM.PR","FORM.RS","FORM.VS"],"name":"Cycle 1 Day 1","oid":"SE.V02","repeating":true,"type":"Scheduled"},"subtitle":"SE.V02","summary":"Scheduled visit (Repeating) with 10 linked forms.","title":"Cycle 1 Day 1","type":"visit"},{"backlinks":[],"id":"visit:SE.V03","links":["form:FORM.AE","form:FORM.BS","form:FORM.CM","form:FORM.EX","form:FORM.LB","form:FORM.PE","form:FORM.PK","form:FORM.PR","form:FORM.RS","form:FORM.VS"],"properties":{"form_oids":["FORM.AE","FORM.BS","FORM.CM","FORM.EX","FORM.LB","FORM.PE","FORM.PK","FORM.PR","FORM.RS","FORM.VS"],"name":"Cycle 1 Day 8","oid":"SE.V03","repeating":true,"type":"Scheduled"},"subtitle":"SE.V03","summary":"Scheduled visit (Repeating) with 10 linked forms.","title":"Cycle 1 Day 8","type":"visit"},{"backlinks":[],"id":"visit:SE.V04","links":["form:FORM.AE","form:FORM.BS","form:FORM.CM","form:FORM.EX","form:FORM.LB","form:FORM.PE","form:FORM.PK","form:FORM.PR","form:FORM.RS","form:FORM.VS"],"properties":{"form_oids":["FORM.AE","FORM.BS","FORM.CM","FORM.EX","FORM.LB","FORM.PE","FORM.PK","FORM.PR","FORM.RS","FORM.VS"],"name":"Cycle 1 Day 15","oid":"SE.V04","repeating":true,"type":"Scheduled"},"subtitle":"SE.V04","summary":"Scheduled visit (Repeating) with 10 linked forms.","title":"Cycle 1 Day 15","type":"visit"},{"backlinks":[],"id":"visit:SE.V05","links":["form:FORM.AE","form:FORM.BS","form:FORM.CM","form:FORM.DS","form:FORM.EG","form:FORM.LB","form:FORM.PE","form:FORM.PK","form:FORM.PR","form:FORM.RS","form:FORM.VS"],"properties":{"form_oids":["FORM.AE","FORM.BS","FORM.CM","FORM.DS","FORM.EG","FORM.LB","FORM.PE","FORM.PK","FORM.PR","FORM.RS","FORM.VS"],"name":"End of Treatment","oid":"SE.V05","repeating":false,"type":"Scheduled"},"subtitle":"SE.V05","summary":"Scheduled visit (Single) with 11 linked forms.","title":"End of Treatment","type":"visit"},{"backlinks":[],"id":"visit:SE.V06","links":["form:FORM.AE","form:FORM.BS","form:FORM.DS","form:FORM.PK","form:FORM.PR","form:FORM.RS"],"properties":{"form_oids":["FORM.AE","FORM.BS","FORM.DS","FORM.PK","FORM.PR","FORM.RS"],"name":"Long-Term Follow-up","oid":"SE.V06","repeating":false,"type":"Scheduled"},"subtitle":"SE.V06","summary":"Scheduled visit (Single) with 6 linked forms.","title":"Long-Term Follow-up","type":"visit"}],"read_only":true,"schema_version":"1.0.0","seal":{"algorithm":"SHA-256","canonical_sha256":"c91a2e7cf97b53bf07d1bf4660c508e6af4f8c15d550a0137230bcacbee91d0c","zero_egress":true},"study":{"design_id":"NCT04778397_v2","export_locked":true,"exported_at":"2026-12-22T18:37:44Z","exported_by":"corpus.designer@cro.com","lock_status":"LOCKED_FOR_INSPECTION","protocol_id":"2722d82ab28a7ec253410f3ee51544fc7f0b0240be1c0eef3ff7c68e75a59f5a","signatures":[{"persona":"Biostatistician","timestamp":"2026-12-22 18:34:25 UTC","user_email":"corpus.biostat@cro.com","user_id":"bench_stat_01"},{"persona":"Clinical Data Manager","timestamp":"2026-12-22 18:34:25 UTC","user_email":"corpus.cdm@cro.com","user_id":"bench_cdm_01"},{"persona":"Sponsor Reviewer","timestamp":"2026-12-22 18:34:25 UTC","user_email":"corpus.sponsor@cro.com","user_id":"bench_spon_01"},{"persona":"Study Designer","timestamp":"2026-12-22 18:34:25 UTC","user_email":"corpus.designer@cro.com","user_id":"bench_sd_01"}],"study_description":"Compiled GFlow study design for NCT04778397 Benchmark.","study_name":"NCT04778397 Benchmark"},"vendor":"VonCasper Solutions"}</script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const dataEl = document.getElementById("offidia-data");
+      let dossier = null;
+      try {
+        dossier = JSON.parse(dataEl.textContent || "{}");
+      } catch (err) {
+        document.getElementById("view-root").textContent = "Failed to parse embedded Offidia JSON payload: " + String(err);
+        return;
+      }
+
+      const pageById = new Map();
+      (dossier.pages || []).forEach(function (p) {
+        pageById.set(p.id, p);
+      });
+
+      const state = {
+        activeView: "overview",
+        soaMode: "table",
+        searchQuery: "",
+        pagesExpanded: false,
+        expandedGroups: {},
+        sealCheckStatus: null,
+        sealCheckMessage: ""
+      };
+
+      function el(tag, attrs, text) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            if (k === "className") {
+              node.className = attrs[k];
+            } else if (k === "onclick") {
+              node.addEventListener("click", attrs[k]);
+            } else {
+              node.setAttribute(k, String(attrs[k]));
+            }
+          });
+        }
+        if (text !== undefined && text !== null) {
+          node.textContent = String(text);
+        }
+        return node;
+      }
+
+      function clearNode(node) {
+        while (node.firstChild) {
+          node.removeChild(node.firstChild);
+        }
+      }
+
+      function canonicalStringify(value) {
+        if (value === null || typeof value !== "object") {
+          return JSON.stringify(value);
+        }
+        if (Array.isArray(value)) {
+          return "[" + value.map(canonicalStringify).join(",") + "]";
+        }
+        const keys = Object.keys(value).sort();
+        return "{" + keys.map(function (k) {
+          return JSON.stringify(k) + ":" + canonicalStringify(value[k]);
+        }).join(",") + "}";
+      }
+
+      function navigate(viewId) {
+        state.activeView = viewId;
+        renderSidebar();
+        renderView();
+      }
+
+      function makeLinkChip(pageId) {
+        const target = pageById.get(pageId);
+        const label = target ? (target.title + " (" + target.type + ")") : pageId;
+        return el("button", {
+          type: "button",
+          className: "link-chip",
+          onclick: function () { navigate("page:" + pageId); }
+        }, label);
+      }
+
+      function renderHeader() {
+        const study = dossier.study || {};
+        document.getElementById("topbar-title").textContent = study.study_name || study.design_id || "Sovereign Study Dossier";
+        document.getElementById("topbar-sub").textContent =
+          "Design: " + (study.design_id || "N/A") +
+          " | Protocol: " + (study.protocol_id || "N/A") +
+          " | Exported: " + (study.exported_at || "N/A");
+
+        const badge = document.getElementById("lock-badge");
+        badge.textContent = study.export_locked ? "LOCKED FOR INSPECTION" : "DRAFT IN REVIEW";
+        badge.className = "pill " + (study.export_locked ? "ok" : "warn");
+      }
+
+      function renderSidebar() {
+        const navRoot = document.getElementById("sidebar-nav");
+        clearNode(navRoot);
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const metrics = dossier.metrics || {};
+
+        const bundledArtifacts = Array.isArray(dossier.bundled_artifacts) ? dossier.bundled_artifacts : [];
+
+        const coreViews = [
+          { id: "overview", label: "Overview & KPIs", count: null },
+          { id: "soa", label: "Schedule of Activities", count: metrics.visit_count || 0 },
+          { id: "forms", label: "eCRF Forms", count: metrics.form_count || 0 },
+          { id: "assessments", label: "Assessments & Items", count: metrics.assessment_count || 0 },
+          { id: "checks", label: "Edit Checks & Derivations", count: metrics.edit_check_count || 0 },
+          { id: "provenance", label: "21 CFR Part 11 Provenance", count: metrics.provenance_count || 0 },
+          { id: "judge", label: "Judge Critiques & Overrides", count: metrics.judge_critique_count || 0 },
+          { id: "seal", label: "Cryptographic Seal", count: null }
+        ];
+        if (bundledArtifacts.length > 0) {
+          coreViews.splice(coreViews.length - 1, 0, {
+            id: "artifacts",
+            label: "Bundled Package Documents",
+            count: bundledArtifacts.length
+          });
+        }
+
+        navRoot.appendChild(el("div", { className: "nav-section-label" }, "Workspace Views"));
+        const coreList = el("div", { className: "nav-list" });
+        coreViews.forEach(function (item) {
+          const btn = el("button", {
+            type: "button",
+            className: "nav-btn" + (state.activeView === item.id ? " active" : ""),
+            onclick: function () { navigate(item.id); }
+          });
+          btn.appendChild(el("span", null, item.label));
+          if (item.count !== null) {
+            btn.appendChild(el("span", { className: "pill" }, item.count));
+          }
+          coreList.appendChild(btn);
+        });
+        navRoot.appendChild(coreList);
+
+        const pages = (dossier.pages || []).filter(function (p) {
+          if (p.type === "overview") return false;
+          if (!q) return true;
+          const hay = (p.title + " " + (p.subtitle || "") + " " + (p.summary || "") + " " + p.id).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        const isSearching = q.length > 0;
+        const sectionOpen = isSearching || state.pagesExpanded;
+
+        const sectionToggle = el("button", {
+          type: "button",
+          className: "accordion-toggle",
+          "aria-expanded": sectionOpen ? "true" : "false",
+          onclick: function () {
+            state.pagesExpanded = !state.pagesExpanded;
+            renderSidebar();
+          }
+        });
+        sectionToggle.appendChild(el("span", null, "Linked Study Pages (" + pages.length + ")"));
+        sectionToggle.appendChild(el("span", null, sectionOpen ? "▾" : "▸"));
+        navRoot.appendChild(sectionToggle);
+
+        if (sectionOpen) {
+          const groupMeta = [
+            { type: "visit", label: "Visits" },
+            { type: "form", label: "eCRF Forms" },
+            { type: "assessment", label: "Assessments" },
+            { type: "edit_check", label: "Edit Checks" },
+            { type: "provenance", label: "Provenance" },
+            { type: "judge_critique", label: "Judge Critiques" }
+          ];
+          const grouped = new Map();
+          pages.forEach(function (p) {
+            const t = p.type || "other";
+            if (!grouped.has(t)) grouped.set(t, []);
+            grouped.get(t).push(p);
+          });
+
+          const pageList = el("div", { className: "nav-list" });
+          groupMeta.forEach(function (gm) {
+            const items = grouped.get(gm.type) || [];
+            if (!items.length) return;
+            const groupOpen = isSearching || Boolean(state.expandedGroups[gm.type]);
+            const subToggle = el("button", {
+              type: "button",
+              className: "sub-accordion-toggle",
+              "aria-expanded": groupOpen ? "true" : "false",
+              onclick: function () {
+                state.expandedGroups[gm.type] = !state.expandedGroups[gm.type];
+                renderSidebar();
+              }
+            });
+            subToggle.appendChild(el("span", null, (groupOpen ? "▾ " : "▸ ") + gm.label));
+            subToggle.appendChild(el("span", { className: "pill" }, items.length));
+            pageList.appendChild(subToggle);
+
+            if (groupOpen) {
+              const subBody = el("div", { className: "sub-accordion-body" });
+              items.forEach(function (p) {
+                const viewKey = "page:" + p.id;
+                const btn = el("button", {
+                  type: "button",
+                  className: "nav-btn" + (state.activeView === viewKey ? " active" : ""),
+                  onclick: function () { navigate(viewKey); }
+                });
+                btn.appendChild(el("span", null, p.title));
+                subBody.appendChild(btn);
+              });
+              pageList.appendChild(subBody);
+            }
+          });
+          navRoot.appendChild(pageList);
+        }
+      }
+
+      function renderOverview(root) {
+        const m = dossier.metrics || {};
+        const study = dossier.study || {};
+        const seal = dossier.seal || {};
+
+        const kpiGrid = el("div", { className: "kpi-grid" });
+        [
+          ["Visits", m.visit_count || 0],
+          ["eCRF Forms", m.form_count || 0],
+          ["Assessments", m.assessment_count || 0],
+          ["Edit Checks", m.edit_check_count || 0],
+          ["Provenance", m.provenance_count || 0],
+          ["Judge / Overrides", m.judge_critique_count || 0]
+        ].forEach(function (pair) {
+          const card = el("div", { className: "card" });
+          card.appendChild(el("div", { className: "kpi-label" }, pair[0]));
+          card.appendChild(el("div", { className: "kpi-value" }, pair[1]));
+          kpiGrid.appendChild(card);
+        });
+        root.appendChild(kpiGrid);
+
+        const summaryCard = el("div", { className: "card" });
+        summaryCard.appendChild(el("h2", { className: "section-title" }, "Study Governance & Zero-Egress Seal"));
+        summaryCard.appendChild(el("p", { className: "muted" }, study.study_description || "Compiled sovereign study dossier."));
+        const metaTable = el("table");
+        const tbody = el("tbody");
+        [
+          ["Design ID", study.design_id || ""],
+          ["Protocol ID", study.protocol_id || ""],
+          ["Lock Status", study.lock_status || "DRAFT_IN_REVIEW"],
+          ["Exported By", study.exported_by || "system"],
+          ["Exported At", study.exported_at || ""],
+          ["Canonical SHA-256", seal.canonical_sha256 || ""],
+          ["Zero-Egress Air-Gap", seal.zero_egress ? "Verified (default-src 'none')" : "Unknown"]
+        ].forEach(function (row) {
+          const tr = el("tr");
+          tr.appendChild(el("th", null, row[0]));
+          tr.appendChild(el("td", { className: row[0].indexOf("SHA") !== -1 ? "mono" : "" }, row[1]));
+          tbody.appendChild(tr);
+        });
+        metaTable.appendChild(tbody);
+        summaryCard.appendChild(metaTable);
+        root.appendChild(summaryCard);
+      }
+
+      function renderSoA(root) {
+        const dbs = dossier.databases || {};
+        const visits = dbs.soa_visits || [];
+        const forms = dbs.ecrf_forms || [];
+
+        const card = el("div", { className: "card" });
+        card.appendChild(el("h2", { className: "section-title" }, "Schedule of Activities (SoA)"));
+
+        const toggle = el("div", { className: "soa-toggle" });
+        toggle.appendChild(el("button", {
+          type: "button",
+          className: "btn" + (state.soaMode === "table" ? " primary" : ""),
+          onclick: function () { state.soaMode = "table"; renderView(); }
+        }, "Table View"));
+        toggle.appendChild(el("button", {
+          type: "button",
+          className: "btn" + (state.soaMode === "timeline" ? " primary" : ""),
+          onclick: function () { state.soaMode = "timeline"; renderView(); }
+        }, "Timeline View"));
+        card.appendChild(toggle);
+
+        if (state.soaMode === "table") {
+          const wrap = el("div", { className: "table-wrap" });
+          const tbl = el("table");
+          const thead = el("thead");
+          const htr = el("tr");
+          htr.appendChild(el("th", null, "eCRF Form / Domain"));
+          visits.forEach(function (v) {
+            const th = el("th");
+            th.appendChild(makeLinkChip("visit:" + v.oid));
+            htr.appendChild(th);
+          });
+          thead.appendChild(htr);
+          tbl.appendChild(thead);
+
+          const tbody = el("tbody");
+          forms.forEach(function (f) {
+            const tr = el("tr");
+            const tdName = el("td");
+            tdName.appendChild(makeLinkChip("form:" + f.oid));
+            tr.appendChild(tdName);
+            visits.forEach(function (v) {
+              const linked = (v.form_oids || []).indexOf(f.oid) !== -1;
+              tr.appendChild(el("td", null, linked ? "X" : "-"));
+            });
+            tbody.appendChild(tr);
+          });
+          tbl.appendChild(tbody);
+          wrap.appendChild(tbl);
+          card.appendChild(wrap);
+        } else {
+          const count = Math.max(visits.length, 1);
+          visits.forEach(function (v, idx) {
+            const row = el("div", { className: "timeline-row" });
+            const labelCol = el("div");
+            labelCol.appendChild(makeLinkChip("visit:" + v.oid));
+            labelCol.appendChild(el("div", { className: "muted" }, (v.window || v.type || "Scheduled") + (v.repeating ? " (Repeating)" : "")));
+            row.appendChild(labelCol);
+
+            const track = el("div", { className: "timeline-track" });
+            const leftPct = Math.round((idx / count) * 85);
+            const widthPct = Math.max(15, Math.round(85 / count));
+            const bar = el("div", { className: "timeline-bar" }, (v.form_oids || []).length + " forms");
+            bar.style.left = leftPct + "%";
+            bar.style.width = widthPct + "%";
+            track.appendChild(bar);
+            row.appendChild(track);
+            card.appendChild(row);
+          });
+        }
+        root.appendChild(card);
+      }
+
+      function renderSimpleTable(root, title, columns, rows, linkPrefix, idField) {
+        const card = el("div", { className: "card" });
+        card.appendChild(el("h2", { className: "section-title" }, title));
+        if (!rows.length) {
+          card.appendChild(el("p", { className: "muted" }, "No records in this section."));
+          root.appendChild(card);
+          return;
+        }
+        const wrap = el("div", { className: "table-wrap" });
+        const tbl = el("table");
+        const thead = el("thead");
+        const htr = el("tr");
+        columns.forEach(function (c) { htr.appendChild(el("th", null, c.label)); });
+        thead.appendChild(htr);
+        tbl.appendChild(thead);
+
+        const tbody = el("tbody");
+        rows.forEach(function (r) {
+          const tr = el("tr");
+          columns.forEach(function (c, idx) {
+            const td = el("td", { className: c.mono ? "mono" : "" });
+            const val = r[c.key];
+            if (idx === 0 && linkPrefix && r[idField]) {
+              td.appendChild(makeLinkChip(linkPrefix + r[idField]));
+            } else if (Array.isArray(val)) {
+              td.textContent = val.join(", ");
+            } else {
+              td.textContent = val !== undefined && val !== null ? String(val) : "";
+            }
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        tbl.appendChild(tbody);
+        wrap.appendChild(tbl);
+        card.appendChild(wrap);
+        root.appendChild(card);
+      }
+
+      function renderPageDetail(root, pageId) {
+        const page = pageById.get(pageId);
+        if (!page) {
+          root.appendChild(el("div", { className: "card" }, "Page not found: " + pageId));
+          return;
+        }
+        const card = el("div", { className: "card" });
+        card.appendChild(el("span", { className: "pill brand" }, page.type));
+        card.appendChild(el("h2", { className: "section-title" }, page.title));
+        if (page.summary) {
+          card.appendChild(el("p", { className: "muted" }, page.summary));
+        }
+
+        const props = page.properties || {};
+        const propKeys = Object.keys(props);
+        if (propKeys.length) {
+          const tbl = el("table");
+          const tbody = el("tbody");
+          propKeys.forEach(function (k) {
+            const tr = el("tr");
+            tr.appendChild(el("th", null, k));
+            const v = props[k];
+            tr.appendChild(el("td", null, typeof v === "object" ? JSON.stringify(v) : String(v)));
+            tbody.appendChild(tr);
+          });
+          tbl.appendChild(tbody);
+          card.appendChild(tbl);
+        }
+        root.appendChild(card);
+
+        const linksCard = el("div", { className: "card" });
+        linksCard.appendChild(el("h3", { className: "section-title" }, "Forward Links (" + (page.links || []).length + ")"));
+        if ((page.links || []).length) {
+          page.links.forEach(function (targetId) { linksCard.appendChild(makeLinkChip(targetId)); });
+        } else {
+          linksCard.appendChild(el("p", { className: "muted" }, "No outgoing links."));
+        }
+
+        linksCard.appendChild(el("h3", { className: "section-title" }, "Backlinks (" + (page.backlinks || []).length + ")"));
+        if ((page.backlinks || []).length) {
+          page.backlinks.forEach(function (srcId) { linksCard.appendChild(makeLinkChip(srcId)); });
+        } else {
+          linksCard.appendChild(el("p", { className: "muted" }, "No incoming backlinks."));
+        }
+        root.appendChild(linksCard);
+      }
+
+      function formatBytes(n) {
+        if (!n || n <= 0) return "-";
+        if (n < 1024) return n + " B";
+        if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+        return (n / 1048576).toFixed(2) + " MB";
+      }
+
+      function renderBundledArtifacts(root) {
+        const artifacts = Array.isArray(dossier.bundled_artifacts) ? dossier.bundled_artifacts : [];
+        const card = el("div", { className: "card" });
+        card.appendChild(el("h2", { className: "section-title" }, "Bundled Compliance Package Documents (" + artifacts.length + ")"));
+        card.appendChild(el("p", { className: "muted" }, "Offline relative links to companion regulatory PDFs, EDC build workbooks, and the SHA-256 manifest extracted alongside this dossier in the same folder."));
+        const wrap = el("div", { className: "table-wrap" });
+        const tbl = el("table");
+        const thead = el("thead");
+        const htr = el("tr");
+        ["Document", "Category", "File", "Size", "SHA-256"].forEach(function (h) {
+          htr.appendChild(el("th", null, h));
+        });
+        thead.appendChild(htr);
+        tbl.appendChild(thead);
+
+        const tbody = el("tbody");
+        artifacts.forEach(function (art) {
+          const tr = el("tr");
+          const tdDoc = el("td");
+          if (art.filename && /^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(art.filename) && art.filename.indexOf("..") === -1) {
+            tdDoc.appendChild(el("a", {
+              className: "artifact-link",
+              href: "./" + art.filename,
+              target: "_blank",
+              rel: "noopener"
+            }, art.label || art.filename));
+          } else {
+            tdDoc.textContent = art.label || art.filename || "";
+          }
+          tr.appendChild(tdDoc);
+          tr.appendChild(el("td", null, art.category || "Package Artifact"));
+          tr.appendChild(el("td", { className: "mono" }, art.filename || ""));
+          tr.appendChild(el("td", null, formatBytes(art.size_bytes)));
+          tr.appendChild(el("td", { className: "mono" }, art.sha256 || "See manifest.json"));
+          tbody.appendChild(tr);
+        });
+        tbl.appendChild(tbody);
+        wrap.appendChild(tbl);
+        card.appendChild(wrap);
+        root.appendChild(card);
+      }
+
+      function renderSealAndNotes(root) {
+        const seal = dossier.seal || {};
+        const sealCard = el("div", { className: "card" });
+        sealCard.appendChild(el("h2", { className: "section-title" }, "Cryptographic SHA-256 Seal Verification"));
+        sealCard.appendChild(el("p", { className: "mono" }, "Expected SHA-256: " + (seal.canonical_sha256 || "N/A")));
+        sealCard.appendChild(el("button", {
+          type: "button",
+          className: "btn primary",
+          onclick: verifySealOffline
+        }, "Verify SHA-256 Seal Offline"));
+
+        if (state.sealCheckStatus) {
+          sealCard.appendChild(el("div", {
+            className: "status-banner " + state.sealCheckStatus
+          }, state.sealCheckMessage));
+        }
+        root.appendChild(sealCard);
+      }
+
+      async function verifySealOffline() {
+        const expected = (dossier.seal || {}).canonical_sha256 || "";
+        if (!window.crypto || !window.crypto.subtle) {
+          state.sealCheckStatus = "warn";
+          state.sealCheckMessage = "WebCrypto subtle.digest is unavailable in this insecure file:// browser context; verify externally using sha256 over canonical JSON without 'seal'.";
+          renderView();
+          return;
+        }
+        try {
+          const clone = JSON.parse(JSON.stringify(dossier));
+          delete clone.seal;
+          const canonical = canonicalStringify(clone);
+          const bytes = new TextEncoder().encode(canonical);
+          const digestBuf = await window.crypto.subtle.digest("SHA-256", bytes);
+          const hex = Array.from(new Uint8Array(digestBuf)).map(function (b) {
+            return b.toString(16).padStart(2, "0");
+          }).join("");
+          if (hex === expected) {
+            state.sealCheckStatus = "ok";
+            state.sealCheckMessage = "SEAL VERIFIED: Computed SHA-256 matches canonical export seal (" + hex + ").";
+          } else {
+            state.sealCheckStatus = "err";
+            state.sealCheckMessage = "SEAL MISMATCH (tampered dossier): computed " + hex;
+          }
+        } catch (err) {
+          state.sealCheckStatus = "err";
+          state.sealCheckMessage = "Verification error: " + String(err);
+        }
+        renderView();
+      }
+
+      function renderView() {
+        const root = document.getElementById("view-root");
+        clearNode(root);
+        const dbs = dossier.databases || {};
+
+        if (state.activeView === "overview") {
+          renderOverview(root);
+        } else if (state.activeView === "soa") {
+          renderSoA(root);
+        } else if (state.activeView === "forms") {
+          renderSimpleTable(root, "eCRF Forms", [
+            { key: "oid", label: "Form OID" },
+            { key: "name", label: "Form Name" },
+            { key: "domain", label: "SDTM Domain" },
+            { key: "item_count", label: "Items" }
+          ], dbs.ecrf_forms || [], "form:", "oid");
+        } else if (state.activeView === "assessments") {
+          renderSimpleTable(root, "Assessments & eCRF Items", [
+            { key: "oid", label: "Item OID" },
+            { key: "name", label: "Assessment Label" },
+            { key: "data_type", label: "Data Type" },
+            { key: "unit", label: "Unit" },
+            { key: "form_oid", label: "Form OID" }
+          ], dbs.assessments || [], "item:", "oid");
+        } else if (state.activeView === "checks") {
+          renderSimpleTable(root, "Edit Checks & Clinical Derivations", [
+            { key: "oid", label: "Check OID" },
+            { key: "name", label: "Name" },
+            { key: "severity", label: "Severity" },
+            { key: "expression", label: "Formal Expression", mono: true },
+            { key: "query_message", label: "Query Message" }
+          ], dbs.edit_checks || [], "check:", "oid");
+        } else if (state.activeView === "provenance") {
+          renderSimpleTable(root, "21 CFR Part 11 PDF Provenance Citations", [
+            { key: "id", label: "Citation ID" },
+            { key: "page_number", label: "PDF Page" },
+            { key: "target_oid", label: "Linked Entity" },
+            { key: "excerpt", label: "Verbatim Protocol Excerpt" }
+          ], dbs.provenance_citations || [], "prov:", "id");
+        } else if (state.activeView === "judge") {
+          renderSimpleTable(root, "Consensus Gate Judge Critiques & AI Overrides", [
+            { key: "id", label: "Record ID" },
+            { key: "source", label: "Source" },
+            { key: "severity", label: "Severity / SLA" },
+            { key: "domain", label: "Domain / Node" },
+            { key: "summary", label: "Summary / Rationale" }
+          ], dbs.judge_critiques || [], "judge:", "id");
+        } else if (state.activeView === "artifacts") {
+          renderBundledArtifacts(root);
+        } else if (state.activeView === "seal") {
+          renderSealAndNotes(root);
+        } else if (state.activeView.indexOf("page:") === 0) {
+          renderPageDetail(root, state.activeView.slice(5));
+        } else {
+          renderOverview(root);
+        }
+      }
+
+      document.getElementById("search-input").addEventListener("input", function (e) {
+        state.searchQuery = e.target.value || "";
+        renderSidebar();
+      });
+
+      document.getElementById("theme-toggle").addEventListener("click", function () {
+        const htmlEl = document.documentElement;
+        const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", next);
+        this.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+      });
+
+      renderHeader();
+      renderSidebar();
+      renderView();
+    })();
+  </script>
+</body>
+</html>

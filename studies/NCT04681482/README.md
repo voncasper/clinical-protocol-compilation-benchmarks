@@ -2,7 +2,7 @@
 
 **Study Title:** Modern Single-Pass Parity Evaluation Study (NCT04681482)  
 **Benchmark Category:** Live Single-Pass Parity Suite  
-**Deterministic Design ID:** `study_407ab016`  
+**Deterministic Design ID:** `NCT04681482_v2`  
 **Compiled By:** VonCasper Solutions — G-Flow Deterministic Clinical Protocol Compiler (`--no-resume` Single Pass)
 
 ---
@@ -13,6 +13,14 @@
 - **Primary Compiled Protocol PDF (ClinicalTrials.gov CDN):** [https://cdn.clinicaltrials.gov/large-docs/82/NCT04681482/Prot_SAP_000.pdf](https://cdn.clinicaltrials.gov/large-docs/82/NCT04681482/Prot_SAP_000.pdf)
 - **Verified Protocol PDF SHA-256 (`protocol_id`):** `407ab0160f7ad37f3ba17a8a189dfa3f562b77f02ec0275608c08d67dd75862a`
 - **Statistical Analysis Plan (SAP) Coverage:** Combined in Prot_SAP_000.pdf
+
+---
+
+## Interactive Study Dossier & Regulatory Exports
+
+- **Standalone Interactive Offidia Study Dossier (Zero-Egress HTML):** [`_Dossier.html`](./_Dossier.html)
+  - *Canonical Export Seal SHA-256:* `0d7b04e6e0fc8e5b1155219e34b21fb8bd47cba70a080d57e4d15f92b57948d2`
+- **CDISC Define-XML v2.1 Specification:** [`exports/define_v2_1.xml`](./exports/define_v2_1.xml)
 
 ---
 
@@ -32,20 +40,22 @@
 
 | Study Events (Visits) | eCRF Forms | Item Groups | eCRF Items | Edit Checks | Canvas Nodes | Canvas Edges |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `6` | `15` | `15` | `57` | `39` | `36` | `34` |
+| `7` | `15` | `15` | `78` | `54` | `47` | `45` |
 
 ---
 
-## Cryptographic SHA-256 Checksums (9 Turnkey Sibling Artifacts)
+## Cryptographic SHA-256 Checksums (11 Turnkey Sibling Artifacts)
 
 | Relative Artifact Path | Size (Bytes) | Verified SHA-256 Digest |
 | :--- | ---: | :--- |
-| [`./exports/rave_als.xlsx`](./exports/rave_als.xlsx) | `32,941` | `945b55835fcc07648444fd924e7473e7f983d4948a7d9048753b296d0da737c0` |
-| [`./exports/veeva_cdms.xml`](./exports/veeva_cdms.xml) | `55,210` | `5c547e88f933b33a10638e0ad763104441cfdf9434c28bcd4f5337696abbee18` |
-| [`./exports/cdisc_odm_v1.3.2.xml`](./exports/cdisc_odm_v1.3.2.xml) | `128,044` | `3e179be837de93da04581acf7e7ad8e72eeed7606a5a6debd514a2a41fd8ca59` |
-| [`./exports/transcelerate_usdm_v3.0.json`](./exports/transcelerate_usdm_v3.0.json) | `68,634` | `b3f36619e5c915174899dbc2eedb1b9f77e2a21967d2888a4936ce4fcb2f7361` |
-| [`./metadata/provenance_matrix_21cfr11.xlsx`](./metadata/provenance_matrix_21cfr11.xlsx) | `24,919` | `f23d860365c7049ab31ec0e9b7bce11b130061b7dc97c58473d98b053d266cb3` |
-| [`./visuals/canvas_standard.svg`](./visuals/canvas_standard.svg) | `4,300,133` | `4775bc07af0281fc1db812e022788ed35733211a6f32b0f5ba5c5b8d43d292f3` |
-| [`./visuals/canvas_standard.pdf`](./visuals/canvas_standard.pdf) | `634,696` | `40b2e5f94db64ef8a22657c1e4dcaf1c6ac809909dda4e8b4f8363845ade5027` |
-| [`./visuals/canvas_mindmap.svg`](./visuals/canvas_mindmap.svg) | `4,247,110` | `7860a0e4f599fbd6617cc5ba22e9918b724dcb3081e2c755fe55118cddacc56c` |
-| [`./visuals/canvas_mindmap.pdf`](./visuals/canvas_mindmap.pdf) | `409,256` | `657a0706ed580cc29b40ba41f711303fb8369c2c07f87ef57f59a3c26e08a53e` |
+| [`./exports/rave_als.xlsx`](./exports/rave_als.xlsx) | `40,084` | `248e09820abf7599bcf14d8e4cc7f33aaaac16877c5daddb9d0dbe09df15ddeb` |
+| [`./exports/veeva_cdms.xml`](./exports/veeva_cdms.xml) | `73,305` | `adc3db1b2f6a13d06b33c7bf6578b63eba2803295a2b581bb12130c3ff4b45df` |
+| [`./exports/cdisc_odm_v1.3.2.xml`](./exports/cdisc_odm_v1.3.2.xml) | `177,369` | `a3e93e5eb2170909a2c6549a9942d18f00d3dd18f1a96de09793e334b0e3f4f9` |
+| [`./exports/transcelerate_usdm_v3.0.json`](./exports/transcelerate_usdm_v3.0.json) | `210,009` | `0496db38de704a5c053e35f5fdabf1f855af605ced40ba614eebb0580d773f3e` |
+| [`./metadata/provenance_matrix_21cfr11.xlsx`](./metadata/provenance_matrix_21cfr11.xlsx) | `30,167` | `2e733a5aa8668518970643d5f6c4adb7c38213e88f32fdc1c6d306dff772302c` |
+| [`./exports/define_v2_1.xml`](./exports/define_v2_1.xml) | `105,286` | `f1902c98eb31f2c3b174f68f474a76d667819a0db01b6136e114476786c83c9d` |
+| [`./_Dossier.html`](./_Dossier.html) | `223,905` | `4fa1756c0d87cdaa1ab653f9cddc07caee6dab140d0f86c683f6b43e7aec3e84` |
+| [`./visuals/canvas_standard.svg`](./visuals/canvas_standard.svg) | `5,478,946` | `3b7fe4810d78df0d1d7fbfeeca5aa25d566d4af2fa760d53db832c564ee3417a` |
+| [`./visuals/canvas_standard.pdf`](./visuals/canvas_standard.pdf) | `803,016` | `b9bd91440e8a7eb689529fab733e348bb28bcea3e8e2b781f81ed47010a8aeff` |
+| [`./visuals/canvas_mindmap.svg`](./visuals/canvas_mindmap.svg) | `5,066,720` | `6e1a22f2568f31e19697f855b17939d94a7308ab47582a75b7e1075cba3bd04d` |
+| [`./visuals/canvas_mindmap.pdf`](./visuals/canvas_mindmap.pdf) | `531,878` | `06a615a3b78f8949a6898b9d339b3186882027d46bd0b782ebebc2f25929cb19` |

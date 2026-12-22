@@ -3,7 +3,7 @@
   "systemName": "GFlow Semantic Protocol Compiler",
   "systemVersion": "1.78.0",
   "study": {
-    "id": "study_study_e87816cb",
+    "id": "study_NCT05460650_v2",
     "name": "NCT05460650 Benchmark",
     "description": "Compiled clinical study design conforming to ICH M11 and CDISC USDM v3.0 for NCT05460650 Benchmark.",
     "protocolVersions": [
@@ -22,591 +22,832 @@
     ],
     "studyDesigns": [
       {
-        "id": "sd_study_e87816cb",
+        "id": "sd_NCT05460650_v2",
         "name": "NCT05460650 Benchmark Study Design",
         "studyType": "Interventional",
         "studyPhase": null,
         "interventionModel": "Parallel",
         "epochs": [
           {
-            "id": "EP.2",
-            "name": "Baseline Phase",
-            "epochType": "Treatment",
-            "sequenceNumber": 1,
-            "description": "Baseline Phase chronological phase."
-          },
-          {
-            "id": "EP.1",
+            "id": "EP.Recruitment Phase",
             "name": "Recruitment Phase",
             "epochType": "Treatment",
-            "sequenceNumber": 2,
+            "sequenceNumber": 1,
             "description": "Recruitment Phase chronological phase."
           },
           {
-            "id": "EP.3",
-            "name": "Intervention/Follow-up Phase",
-            "epochType": "Follow-up",
-            "sequenceNumber": 3,
-            "description": "Intervention/Follow-up Phase chronological phase."
+            "id": "EP.Active Study Phase",
+            "name": "Active Study Phase",
+            "epochType": "Treatment",
+            "sequenceNumber": 2,
+            "description": "Active Study Phase chronological phase."
           },
           {
-            "id": "EP.4",
-            "name": "Evaluation Phase",
+            "id": "EP.End of Study",
+            "name": "End of Study",
             "epochType": "Treatment",
-            "sequenceNumber": 4,
-            "description": "Evaluation Phase chronological phase."
+            "sequenceNumber": 3,
+            "description": "End of Study chronological phase."
           }
         ],
         "encounters": [
           {
-            "id": "SE.V02",
-            "name": "Baseline Assessment Visit",
-            "epochId": "EP.2",
+            "id": "SE.Screening Visit",
+            "name": "Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "sequenceNumber": 1,
-            "targetDay": 7.0,
-            "windowBeforeDays": 3.0,
+            "targetDay": -28.0,
+            "windowBeforeDays": 0.0,
             "windowAfterDays": 3.0,
-            "environmentalSetting": "Clinic"
+            "environmentalSetting": "Clinic",
+            "timing": {
+              "value": -28.0,
+              "valueLabel": "Day -28",
+              "windowLower": 0.0,
+              "windowUpper": 3.0,
+              "windowUnit": "days",
+              "relativeToFrom": "Study Day 1"
+            }
           },
           {
-            "id": "SE.V01",
-            "name": "Recruitment/Enrollment Visit",
-            "epochId": "EP.1",
+            "id": "SE.App Usage/Engagement",
+            "name": "App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "sequenceNumber": 2,
             "targetDay": 14.0,
             "windowBeforeDays": 3.0,
             "windowAfterDays": 3.0,
-            "environmentalSetting": "Clinic"
+            "environmentalSetting": "Clinic",
+            "timing": {
+              "value": 14.0,
+              "valueLabel": "Day 14",
+              "windowLower": -3.0,
+              "windowUpper": 3.0,
+              "windowUnit": "days",
+              "relativeToFrom": "Study Day 1"
+            }
           },
           {
-            "id": "SE.V03",
-            "name": "Continuous Engagement/Monitoring Period",
-            "epochId": "EP.3",
+            "id": "SE.End of Study Interview",
+            "name": "End of Study Interview",
+            "epochId": "EP.End of Study",
             "sequenceNumber": 3,
             "targetDay": 21.0,
             "windowBeforeDays": 3.0,
             "windowAfterDays": 3.0,
-            "environmentalSetting": "Clinic"
-          },
-          {
-            "id": "SE.V04",
-            "name": "End of Study/Evaluation Visit",
-            "epochId": "EP.4",
-            "sequenceNumber": 4,
-            "targetDay": 28.0,
-            "windowBeforeDays": 3.0,
-            "windowAfterDays": 3.0,
-            "environmentalSetting": "Clinic"
+            "environmentalSetting": "Clinic",
+            "timing": {
+              "value": 21.0,
+              "valueLabel": "Day 21",
+              "windowLower": -3.0,
+              "windowUpper": 3.0,
+              "windowUnit": "days",
+              "relativeToFrom": "Study Day 1"
+            }
           }
         ],
         "activities": [
           {
             "id": "act_ic",
             "name": "Informed Consent",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_consent procedure",
-                "name": "Consent Procedure",
-                "code": "Consent Procedure",
+                "id": "proc_consenttype",
+                "name": "Consent Type",
+                "code": "ConsentType",
                 "measurementUnit": null,
-                "unitOrigin": null
+                "unitOrigin": "NOT_APPLICABLE"
               }
             ]
           },
           {
             "id": "act_dm",
             "name": "Demographics",
+            "biomedicalConceptIds": [
+              "bc_c25150",
+              "bc_c28421",
+              "bc_c16564"
+            ],
             "definedProcedures": [
+              {
+                "id": "proc_age",
+                "name": "Age",
+                "code": "Age",
+                "measurementUnit": "years",
+                "unitOrigin": "PROTOCOL_VERBATIM",
+                "biomedicalConceptId": "bc_c25150",
+                "ncitCode": "C25150",
+                "ncitPreferredTerm": "Age",
+                "conceptCode": {
+                  "code": "C25150",
+                  "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                  "codeSystemVersion": "24.08e",
+                  "decode": "Age"
+                }
+              },
               {
                 "id": "proc_sex",
                 "name": "Sex",
                 "code": "Sex",
                 "measurementUnit": null,
-                "unitOrigin": null
+                "unitOrigin": "NOT_APPLICABLE",
+                "biomedicalConceptId": "bc_c28421",
+                "ncitCode": "C28421",
+                "ncitPreferredTerm": "Sex",
+                "conceptCode": {
+                  "code": "C28421",
+                  "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                  "codeSystemVersion": "24.08e",
+                  "decode": "Sex"
+                }
               },
               {
-                "id": "proc_participant id",
-                "name": "Participant ID",
-                "code": "Participant ID",
+                "id": "proc_ethnic",
+                "name": "Ethnicity",
+                "code": "ETHNIC",
                 "measurementUnit": null,
-                "unitOrigin": null
+                "unitOrigin": "NOT_APPLICABLE",
+                "biomedicalConceptId": "bc_c16564",
+                "ncitCode": "C16564",
+                "ncitPreferredTerm": "Ethnic Group",
+                "conceptCode": {
+                  "code": "C16564",
+                  "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                  "codeSystemVersion": "24.08e",
+                  "decode": "Ethnic Group"
+                }
+              },
+              {
+                "id": "proc_socioeconomicstatus",
+                "name": "Socioeconomic Status",
+                "code": "SocioeconomicStatus",
+                "measurementUnit": null,
+                "unitOrigin": "NOT_APPLICABLE"
               }
             ]
           },
           {
             "id": "act_mh",
             "name": "Medical History",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_family history risk assessment",
-                "name": "Family History Risk Assessment",
-                "code": "Family History Risk Assessment",
+                "id": "proc_cancerriskstatus",
+                "name": "Cancer Risk Status",
+                "code": "CancerRiskStatus",
                 "measurementUnit": null,
-                "unitOrigin": null
+                "unitOrigin": "NOT_APPLICABLE"
               }
             ]
           },
           {
             "id": "act_ex",
             "name": "Exposure",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_app-based educational intervention",
-                "name": "App-Based Educational Intervention",
-                "code": "App-Based Educational Intervention",
+                "id": "proc_mobile app usage",
+                "name": "Use of the multibehavioural mobile application",
+                "code": "Mobile App Usage",
                 "measurementUnit": "mg",
                 "unitOrigin": "CDASH_INFERRED"
               },
               {
-                "id": "proc_qualitative interview",
-                "name": "Qualitative Interview",
-                "code": "Qualitative Interview",
+                "id": "proc_digital support engagement",
+                "name": "Engagement via private Facebook group and email support",
+                "code": "Digital Support Engagement",
                 "measurementUnit": "mg",
                 "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_recruitment contact",
+                "name": "Recruitment via secure email",
+                "code": "Recruitment Contact",
+                "measurementUnit": null,
+                "unitOrigin": "NOT_APPLICABLE"
               }
             ]
           },
           {
             "id": "act_cm",
             "name": "Concomitant Medications",
-            "definedProcedures": []
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_permitted concomitant medications",
+                "name": "Permitted Concomitant Medications",
+                "code": "Permitted Concomitant Medications",
+                "measurementUnit": null,
+                "unitOrigin": "NOT_APPLICABLE"
+              },
+              {
+                "id": "proc_prohibited concomitant medications",
+                "name": "Prohibited Concomitant Medications",
+                "code": "Prohibited Concomitant Medications",
+                "measurementUnit": null,
+                "unitOrigin": "NOT_APPLICABLE"
+              },
+              {
+                "id": "proc_corticosteroid restrictions",
+                "name": "Corticosteroid Restrictions",
+                "code": "Corticosteroid Restrictions",
+                "measurementUnit": null,
+                "unitOrigin": "NOT_APPLICABLE"
+              },
+              {
+                "id": "proc_cyp3a4 interaction restrictions",
+                "name": "CYP3A4 Interaction Restrictions",
+                "code": "CYP3A4 Interaction Restrictions",
+                "measurementUnit": null,
+                "unitOrigin": "NOT_APPLICABLE"
+              },
+              {
+                "id": "proc_washout requirements",
+                "name": "Washout Requirements",
+                "code": "Washout Requirements",
+                "measurementUnit": "days",
+                "unitOrigin": "CDASH_INFERRED"
+              }
+            ]
           },
           {
             "id": "act_pr",
             "name": "Procedures",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_health behavior logging",
-                "name": "Health Behavior Logging",
-                "code": "Health Behavior Logging",
-                "measurementUnit": "mg",
-                "unitOrigin": "CDASH_INFERRED"
-              },
-              {
-                "id": "proc_dsdecod",
-                "name": "Informed Consent",
-                "code": "DSDECOD",
+                "id": "proc_recruitment data collection",
+                "name": "Recruitment Data Collection",
+                "code": "Recruitment Data Collection",
                 "measurementUnit": null,
-                "unitOrigin": null
+                "unitOrigin": "NOT_APPLICABLE"
               },
               {
-                "id": "proc_risk verification",
-                "name": "Risk Verification",
-                "code": "Risk Verification",
+                "id": "proc_app engagement",
+                "name": "App Engagement",
+                "code": "App Engagement",
                 "measurementUnit": "count",
                 "unitOrigin": "CDASH_INFERRED"
               },
               {
-                "id": "proc_psychiatric screening",
-                "name": "Psychiatric Screening",
-                "code": "Psychiatric Screening",
+                "id": "proc_social media engagement",
+                "name": "Social Media Engagement",
+                "code": "Social Media Engagement",
                 "measurementUnit": "count",
                 "unitOrigin": "CDASH_INFERRED"
               },
               {
-                "id": "proc_demographics collection",
-                "name": "Demographics Collection",
-                "code": "Demographics Collection",
+                "id": "proc_quantitative feedback",
+                "name": "Quantitative Feedback",
+                "code": "Quantitative Feedback",
                 "measurementUnit": "count",
                 "unitOrigin": "CDASH_INFERRED"
               },
               {
-                "id": "proc_app analytics tracking",
-                "name": "App Analytics Tracking",
-                "code": "App Analytics Tracking",
-                "measurementUnit": null,
-                "unitOrigin": null
+                "id": "proc_qualitative interview",
+                "name": "Qualitative Interview",
+                "code": "Qualitative Interview",
+                "measurementUnit": "count",
+                "unitOrigin": "CDASH_INFERRED"
               }
             ]
           },
           {
             "id": "act_vs",
             "name": "Vital Signs",
-            "definedProcedures": [
-              {
-                "id": "proc_blood pressure",
-                "name": "Blood Pressure",
-                "code": "Blood Pressure",
-                "measurementUnit": "mmHg",
-                "unitOrigin": "CDASH_INFERRED"
-              },
-              {
-                "id": "proc_hr",
-                "name": "Heart Rate",
-                "code": "HR",
-                "measurementUnit": "bpm",
-                "unitOrigin": "CDASH_INFERRED"
-              },
-              {
-                "id": "proc_sysbp",
-                "name": "Systolic Blood Pressure",
-                "code": "SYSBP",
-                "measurementUnit": "mmHg",
-                "unitOrigin": "CDASH_INFERRED"
-              },
-              {
-                "id": "proc_diabp",
-                "name": "Diastolic Blood Pressure",
-                "code": "DIABP",
-                "measurementUnit": "mmHg",
-                "unitOrigin": "CDASH_INFERRED"
-              },
-              {
-                "id": "proc_temp",
-                "name": "Body Temperature",
-                "code": "TEMP",
-                "measurementUnit": "\u00b0C",
-                "unitOrigin": "CDASH_INFERRED"
-              },
-              {
-                "id": "proc_resp",
-                "name": "Respiratory Rate",
-                "code": "RESP",
-                "measurementUnit": "breaths/min",
-                "unitOrigin": "CDASH_INFERRED"
-              }
-            ]
+            "biomedicalConceptIds": [],
+            "definedProcedures": []
           },
           {
             "id": "act_eg",
             "name": "Electrocardiogram",
+            "biomedicalConceptIds": [],
             "definedProcedures": []
           },
           {
             "id": "act_pe",
             "name": "Physical Examination",
+            "biomedicalConceptIds": [],
             "definedProcedures": []
           },
           {
             "id": "act_lb",
             "name": "Laboratory Findings",
-            "definedProcedures": [
-              {
-                "id": "proc_ecg",
-                "name": "ECG Safety",
-                "code": "ECG",
-                "measurementUnit": "mg/dL",
-                "unitOrigin": "CDASH_INFERRED"
-              }
-            ]
+            "biomedicalConceptIds": [],
+            "definedProcedures": []
           },
           {
             "id": "act_pk",
             "name": "Pharmacokinetics",
+            "biomedicalConceptIds": [],
             "definedProcedures": []
           },
           {
             "id": "act_bs",
             "name": "Biomarkers",
+            "biomedicalConceptIds": [],
             "definedProcedures": []
           },
           {
             "id": "act_ae",
             "name": "Adverse Events",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_aeterm",
-                "name": "Adverse Event",
-                "code": "AETERM",
+                "id": "proc_ae monitoring framework",
+                "name": "AE Monitoring Framework",
+                "code": "AE Monitoring Framework",
                 "measurementUnit": "grade",
                 "unitOrigin": "CDASH_INFERRED"
               },
               {
-                "id": "proc_aetoxgr",
-                "name": "NCI-CTCAE Toxicity Grade",
-                "code": "AETOXGR",
-                "measurementUnit": null,
-                "unitOrigin": null
-              },
-              {
-                "id": "proc_aestdat",
-                "name": "Adverse Event Start Date",
-                "code": "AESTDAT",
-                "measurementUnit": null,
-                "unitOrigin": null
-              },
-              {
-                "id": "proc_aeendat",
-                "name": "Adverse Event End Date",
-                "code": "AEENDAT",
-                "measurementUnit": null,
-                "unitOrigin": null
-              },
-              {
-                "id": "proc_aeout",
-                "name": "Adverse Event Outcome",
-                "code": "AEOUT",
-                "measurementUnit": null,
-                "unitOrigin": null
+                "id": "proc_safety data storage",
+                "name": "Safety Data Storage",
+                "code": "Safety Data Storage",
+                "measurementUnit": "grade",
+                "unitOrigin": "CDASH_INFERRED"
               }
             ]
           },
           {
             "id": "act_ds",
             "name": "Disposition",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_informed consent status",
-                "name": "Informed Consent Obtained",
-                "code": "Informed Consent Status",
+                "id": "proc_study completion",
+                "name": "End of Study",
+                "code": "Study Completion",
                 "measurementUnit": null,
-                "unitOrigin": null
+                "unitOrigin": "NOT_APPLICABLE"
               },
               {
-                "id": "proc_qualitative interview participation",
-                "name": "Qualitative Interview Status",
-                "code": "Qualitative Interview Participation",
+                "id": "proc_withdrawal of consent",
+                "name": "Participant Withdrawal",
+                "code": "Withdrawal of Consent",
                 "measurementUnit": null,
-                "unitOrigin": null
+                "unitOrigin": "NOT_APPLICABLE"
               },
               {
-                "id": "proc_engagement status",
-                "name": "App Engagement",
-                "code": "Engagement Status",
-                "measurementUnit": null,
-                "unitOrigin": null
+                "id": "proc_loss of capacity",
+                "name": "Loss of Capacity",
+                "code": "Loss of Capacity",
+                "measurementUnit": "days",
+                "unitOrigin": "CDASH_INFERRED"
               }
             ]
           },
           {
-            "id": "act_vs.se.v02",
-            "name": "Vital Signs",
-            "definedProcedures": [
-              {
-                "id": "proc_act_vs.se.v02",
-                "name": "Vital Signs",
-                "code": "FORM.VS.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_pe.se.v02",
-            "name": "Physical Examination",
-            "definedProcedures": [
-              {
-                "id": "proc_act_pe.se.v02",
-                "name": "Physical Examination",
-                "code": "FORM.PE.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_lb.se.v02",
-            "name": "Laboratory Findings",
-            "definedProcedures": [
-              {
-                "id": "proc_act_lb.se.v02",
-                "name": "Laboratory Findings",
-                "code": "FORM.LB.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_pk.se.v02",
-            "name": "Pharmacokinetics",
-            "definedProcedures": [
-              {
-                "id": "proc_act_pk.se.v02",
-                "name": "Pharmacokinetics",
-                "code": "FORM.PK.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_cm.se.v02",
-            "name": "Concomitant Medications",
-            "definedProcedures": [
-              {
-                "id": "proc_act_cm.se.v02",
-                "name": "Concomitant Medications",
-                "code": "FORM.CM.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_ae.se.v02",
-            "name": "Adverse Events",
-            "definedProcedures": [
-              {
-                "id": "proc_act_ae.se.v02",
-                "name": "Adverse Events",
-                "code": "FORM.AE.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_bs.se.v02",
-            "name": "Biomarkers",
-            "definedProcedures": [
-              {
-                "id": "proc_act_bs.se.v02",
-                "name": "Biomarkers",
-                "code": "FORM.BS.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_eg.se.v02",
-            "name": "Electrocardiogram",
-            "definedProcedures": [
-              {
-                "id": "proc_act_eg.se.v02",
-                "name": "Electrocardiogram",
-                "code": "FORM.EG.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_pr.se.v02",
-            "name": "Procedures",
-            "definedProcedures": [
-              {
-                "id": "proc_act_pr.se.v02",
-                "name": "Procedures",
-                "code": "FORM.PR.SE.V02"
-              }
-            ]
-          },
-          {
-            "id": "act_ie.se.v01",
+            "id": "act_ie.se.screening visit",
             "name": "Inclusion/Exclusion Criteria",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_act_ie.se.v01",
-                "name": "Inclusion/Exclusion Criteria",
-                "code": "FORM.IE.SE.V01"
+                "id": "proc_ie.sex/gender",
+                "name": "Sex/Gender",
+                "code": "IE.Sex/Gender",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_ie.age",
+                "name": "Age",
+                "code": "IE.Age",
+                "measurementUnit": "years",
+                "unitOrigin": "PROTOCOL_VERBATIM"
+              },
+              {
+                "id": "proc_ie.residency",
+                "name": "Residency",
+                "code": "IE.Residency",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_ie.riskprofile",
+                "name": "Risk Profile",
+                "code": "IE.RiskProfile",
+                "measurementUnit": null,
+                "unitOrigin": null
               }
             ]
           },
           {
-            "id": "act_ic.se.v01",
+            "id": "act_ic.se.screening visit",
             "name": "Informed Consent",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_act_ic.se.v01",
-                "name": "Informed Consent",
-                "code": "FORM.IC.SE.V01"
+                "id": "proc_ic.consenttype",
+                "name": "Consent Type",
+                "code": "IC.ConsentType",
+                "measurementUnit": null,
+                "unitOrigin": null
               }
             ]
           },
           {
-            "id": "act_dm.se.v01",
+            "id": "act_dm.se.screening visit",
             "name": "Demographics",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_act_dm.se.v01",
-                "name": "Demographics",
-                "code": "FORM.DM.SE.V01"
+                "id": "proc_dm.age",
+                "name": "Age",
+                "code": "DM.Age",
+                "measurementUnit": "years",
+                "unitOrigin": "PROTOCOL_VERBATIM"
+              },
+              {
+                "id": "proc_dm.sex",
+                "name": "Sex",
+                "code": "DM.Sex",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_dm.ethnic",
+                "name": "Ethnicity",
+                "code": "DM.ETHNIC",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_dm.socioeconomicstatus",
+                "name": "Socioeconomic Status",
+                "code": "DM.SocioeconomicStatus",
+                "measurementUnit": null,
+                "unitOrigin": null
               }
             ]
           },
           {
-            "id": "act_mh.se.v01",
+            "id": "act_mh.se.screening visit",
             "name": "Medical History",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_act_mh.se.v01",
-                "name": "Medical History",
-                "code": "FORM.MH.SE.V01"
+                "id": "proc_mh.cancerriskstatus",
+                "name": "Cancer Risk Status",
+                "code": "MH.CancerRiskStatus",
+                "measurementUnit": null,
+                "unitOrigin": null
               }
             ]
           },
           {
-            "id": "act_vs.se.v01",
+            "id": "act_vs.se.screening visit",
             "name": "Vital Signs",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_act_vs.se.v01",
+                "id": "proc_act_vs.se.screening visit",
                 "name": "Vital Signs",
-                "code": "FORM.VS.SE.V01"
+                "code": "FORM.VS.SE.Screening Visit"
               }
             ]
           },
           {
-            "id": "act_lb.se.v01",
+            "id": "act_lb.se.screening visit",
             "name": "Laboratory Findings",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_act_lb.se.v01",
+                "id": "proc_act_lb.se.screening visit",
                 "name": "Laboratory Findings",
-                "code": "FORM.LB.SE.V01"
+                "code": "FORM.LB.SE.Screening Visit"
               }
             ]
           },
           {
-            "id": "act_vs.se.v03",
+            "id": "act_vs.se.app usage/engagement",
             "name": "Vital Signs",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_act_vs.se.v03",
+                "id": "proc_act_vs.se.app usage/engagement",
                 "name": "Vital Signs",
-                "code": "FORM.VS.SE.V03"
+                "code": "FORM.VS.SE.App Usage/Engagement"
               }
             ]
           },
           {
-            "id": "act_lb.se.v03",
-            "name": "Laboratory Findings",
+            "id": "act_pe.se.app usage/engagement",
+            "name": "Physical Examination",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_act_lb.se.v03",
-                "name": "Laboratory Findings",
-                "code": "FORM.LB.SE.V03"
+                "id": "proc_act_pe.se.app usage/engagement",
+                "name": "Physical Examination",
+                "code": "FORM.PE.SE.App Usage/Engagement"
               }
             ]
           },
           {
-            "id": "act_ae.se.v03",
+            "id": "act_lb.se.app usage/engagement",
+            "name": "Laboratory Findings",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_act_lb.se.app usage/engagement",
+                "name": "Laboratory Findings",
+                "code": "FORM.LB.SE.App Usage/Engagement"
+              }
+            ]
+          },
+          {
+            "id": "act_pk.se.app usage/engagement",
+            "name": "Pharmacokinetics",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_act_pk.se.app usage/engagement",
+                "name": "Pharmacokinetics",
+                "code": "FORM.PK.SE.App Usage/Engagement"
+              }
+            ]
+          },
+          {
+            "id": "act_cm.se.app usage/engagement",
+            "name": "Concomitant Medications",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_cm.permitted concomitant medications",
+                "name": "Permitted Concomitant Medications",
+                "code": "CM.Permitted Concomitant Medications",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_cm.prohibited concomitant medications",
+                "name": "Prohibited Concomitant Medications",
+                "code": "CM.Prohibited Concomitant Medications",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_cm.corticosteroid restrictions",
+                "name": "Corticosteroid Restrictions",
+                "code": "CM.Corticosteroid Restrictions",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_cm.cyp3a4 interaction restrictions",
+                "name": "CYP3A4 Interaction Restrictions",
+                "code": "CM.CYP3A4 Interaction Restrictions",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_cm.washout requirements",
+                "name": "Washout Requirements",
+                "code": "CM.Washout Requirements",
+                "measurementUnit": "days",
+                "unitOrigin": "CDASH_INFERRED"
+              }
+            ]
+          },
+          {
+            "id": "act_ae.se.app usage/engagement",
             "name": "Adverse Events",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_act_ae.se.v03",
-                "name": "Adverse Events",
-                "code": "FORM.AE.SE.V03"
+                "id": "proc_ae.ae monitoring framework",
+                "name": "AE Monitoring Framework",
+                "code": "AE.AE Monitoring Framework",
+                "measurementUnit": "grade",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_ae.safety data storage",
+                "name": "Safety Data Storage",
+                "code": "AE.Safety Data Storage",
+                "measurementUnit": "grade",
+                "unitOrigin": "CDASH_INFERRED"
               }
             ]
           },
           {
-            "id": "act_vs.se.v04",
+            "id": "act_bs.se.app usage/engagement",
+            "name": "Biomarkers",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_act_bs.se.app usage/engagement",
+                "name": "Biomarkers",
+                "code": "FORM.BS.SE.App Usage/Engagement"
+              }
+            ]
+          },
+          {
+            "id": "act_eg.se.app usage/engagement",
+            "name": "Electrocardiogram",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_act_eg.se.app usage/engagement",
+                "name": "Electrocardiogram",
+                "code": "FORM.EG.SE.App Usage/Engagement"
+              }
+            ]
+          },
+          {
+            "id": "act_pr.se.app usage/engagement",
+            "name": "Procedures",
+            "biomedicalConceptIds": [],
+            "definedProcedures": [
+              {
+                "id": "proc_pr.recruitment data collection",
+                "name": "Recruitment Data Collection",
+                "code": "PR.Recruitment Data Collection",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_pr.app engagement",
+                "name": "App Engagement",
+                "code": "PR.App Engagement",
+                "measurementUnit": "count",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_pr.social media engagement",
+                "name": "Social Media Engagement",
+                "code": "PR.Social Media Engagement",
+                "measurementUnit": "count",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_pr.quantitative feedback",
+                "name": "Quantitative Feedback",
+                "code": "PR.Quantitative Feedback",
+                "measurementUnit": "count",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_pr.qualitative interview",
+                "name": "Qualitative Interview",
+                "code": "PR.Qualitative Interview",
+                "measurementUnit": "count",
+                "unitOrigin": "CDASH_INFERRED"
+              }
+            ]
+          },
+          {
+            "id": "act_vs.se.end of study interview",
             "name": "Vital Signs",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_act_vs.se.v04",
+                "id": "proc_act_vs.se.end of study interview",
                 "name": "Vital Signs",
-                "code": "FORM.VS.SE.V04"
+                "code": "FORM.VS.SE.End of Study Interview"
               }
             ]
           },
           {
-            "id": "act_lb.se.v04",
+            "id": "act_lb.se.end of study interview",
             "name": "Laboratory Findings",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_act_lb.se.v04",
+                "id": "proc_act_lb.se.end of study interview",
                 "name": "Laboratory Findings",
-                "code": "FORM.LB.SE.V04"
+                "code": "FORM.LB.SE.End of Study Interview"
               }
             ]
           },
           {
-            "id": "act_ae.se.v04",
+            "id": "act_ae.se.end of study interview",
             "name": "Adverse Events",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_act_ae.se.v04",
-                "name": "Adverse Events",
-                "code": "FORM.AE.SE.V04"
+                "id": "proc_ae.ae monitoring framework",
+                "name": "AE Monitoring Framework",
+                "code": "AE.AE Monitoring Framework",
+                "measurementUnit": "grade",
+                "unitOrigin": "CDASH_INFERRED"
+              },
+              {
+                "id": "proc_ae.safety data storage",
+                "name": "Safety Data Storage",
+                "code": "AE.Safety Data Storage",
+                "measurementUnit": "grade",
+                "unitOrigin": "CDASH_INFERRED"
               }
             ]
           },
           {
-            "id": "act_ds.se.v04",
+            "id": "act_ds.se.end of study interview",
             "name": "Disposition",
+            "biomedicalConceptIds": [],
             "definedProcedures": [
               {
-                "id": "proc_act_ds.se.v04",
-                "name": "Disposition",
-                "code": "FORM.DS.SE.V04"
+                "id": "proc_ds.study completion",
+                "name": "End of Study",
+                "code": "DS.Study Completion",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_ds.withdrawal of consent",
+                "name": "Participant Withdrawal",
+                "code": "DS.Withdrawal of Consent",
+                "measurementUnit": null,
+                "unitOrigin": null
+              },
+              {
+                "id": "proc_ds.loss of capacity",
+                "name": "Loss of Capacity",
+                "code": "DS.Loss of Capacity",
+                "measurementUnit": "days",
+                "unitOrigin": "CDASH_INFERRED"
+              }
+            ]
+          }
+        ],
+        "biomedicalConcepts": [
+          {
+            "id": "bc_c25150",
+            "name": "AGE",
+            "label": "Age",
+            "synonyms": [
+              "Age in Years"
+            ],
+            "reference": "https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C25150",
+            "code": {
+              "id": "code_c25150",
+              "code": "C25150",
+              "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+              "codeSystemVersion": "24.08e",
+              "decode": "Age"
+            },
+            "dataElementConcepts": [
+              {
+                "id": "dec_c25150_val",
+                "name": "AGE_ORRES",
+                "label": "Age",
+                "role": "RecordQualifier"
+              },
+              {
+                "id": "dec_c25150_unit",
+                "name": "AGE_ORRESU",
+                "label": "Age Unit",
+                "exampleUnit": "years"
+              }
+            ]
+          },
+          {
+            "id": "bc_c28421",
+            "name": "SEX",
+            "label": "Sex",
+            "synonyms": [
+              "Biological Sex",
+              "Gender"
+            ],
+            "reference": "https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C28421",
+            "code": {
+              "id": "code_c28421",
+              "code": "C28421",
+              "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+              "codeSystemVersion": "24.08e",
+              "decode": "Sex"
+            },
+            "dataElementConcepts": [
+              {
+                "id": "dec_c28421_val",
+                "name": "SEX_ORRES",
+                "label": "Sex",
+                "role": "RecordQualifier"
+              }
+            ]
+          },
+          {
+            "id": "bc_c16564",
+            "name": "ETHNIC",
+            "label": "Ethnic Group",
+            "synonyms": [
+              "Ethnicity"
+            ],
+            "reference": "https://library.cdisc.org/api/cosmos/v2/mdr/bc/packages/2024-09-27/biomedicalconcepts/C16564",
+            "code": {
+              "id": "code_c16564",
+              "code": "C16564",
+              "codeSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+              "codeSystemVersion": "24.08e",
+              "decode": "Ethnic Group"
+            },
+            "dataElementConcepts": [
+              {
+                "id": "dec_c16564_val",
+                "name": "ETHNIC_ORRES",
+                "label": "Ethnic Group",
+                "role": "RecordQualifier"
               }
             ]
           }
@@ -615,971 +856,870 @@
           {
             "id": "soa_1",
             "activityId": "act_ic",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_2",
-            "activityId": "act_mh",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_dm",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_3",
-            "activityId": "act_ex",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_mh",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_4",
-            "activityId": "act_cm",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_ex",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_5",
-            "activityId": "act_pr",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_cm",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_6",
-            "activityId": "act_vs",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_pr",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_7",
-            "activityId": "act_eg",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_vs",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_8",
-            "activityId": "act_pe",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_eg",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_9",
-            "activityId": "act_lb",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_pe",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_10",
-            "activityId": "act_pk",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_lb",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_11",
-            "activityId": "act_bs",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_pk",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_12",
-            "activityId": "act_ae",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_bs",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_13",
-            "activityId": "act_ds",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_ae",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_14",
-            "activityId": "act_vs.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_ds",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_15",
-            "activityId": "act_pe.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_ie.se.screening visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_16",
-            "activityId": "act_lb.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_ic.se.screening visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_17",
-            "activityId": "act_pk.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_dm.se.screening visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_18",
-            "activityId": "act_cm.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_mh.se.screening visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_19",
-            "activityId": "act_ae.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_vs.se.screening visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_20",
-            "activityId": "act_bs.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_lb.se.screening visit",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_21",
-            "activityId": "act_eg.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_vs.se.app usage/engagement",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_22",
-            "activityId": "act_pr.se.v02",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_pe.se.app usage/engagement",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_23",
-            "activityId": "act_ie.se.v01",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_lb.se.app usage/engagement",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_24",
-            "activityId": "act_ic.se.v01",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_pk.se.app usage/engagement",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_25",
-            "activityId": "act_mh.se.v01",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_cm.se.app usage/engagement",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_26",
-            "activityId": "act_vs.se.v01",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_ae.se.app usage/engagement",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_27",
-            "activityId": "act_lb.se.v01",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_bs.se.app usage/engagement",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_28",
-            "activityId": "act_vs.se.v03",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_eg.se.app usage/engagement",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_29",
-            "activityId": "act_lb.se.v03",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_pr.se.app usage/engagement",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_30",
-            "activityId": "act_ae.se.v03",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_vs.se.end of study interview",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_31",
-            "activityId": "act_vs.se.v04",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_lb.se.end of study interview",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_32",
-            "activityId": "act_lb.se.v04",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_ae.se.end of study interview",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_33",
-            "activityId": "act_ae.se.v04",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_ds.se.end of study interview",
+            "encounterId": "SE.Screening Visit",
+            "epochId": "EP.Recruitment Phase",
             "mandatory": true
           },
           {
             "id": "soa_34",
-            "activityId": "act_ds.se.v04",
-            "encounterId": "SE.V02",
-            "epochId": "EP.2",
+            "activityId": "act_ic",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_35",
-            "activityId": "act_ic",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_mh",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_36",
-            "activityId": "act_mh",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_ex",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_37",
-            "activityId": "act_ex",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_cm",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_38",
-            "activityId": "act_cm",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_pr",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_39",
-            "activityId": "act_pr",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_vs",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_40",
-            "activityId": "act_vs",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_eg",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_41",
-            "activityId": "act_eg",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_pe",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_42",
-            "activityId": "act_pe",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_lb",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_43",
-            "activityId": "act_lb",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_pk",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_44",
-            "activityId": "act_pk",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_bs",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_45",
-            "activityId": "act_bs",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_ae",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_46",
-            "activityId": "act_ae",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_ds",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_47",
-            "activityId": "act_ds",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_ie.se.screening visit",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_48",
-            "activityId": "act_vs.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_ic.se.screening visit",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_49",
-            "activityId": "act_pe.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_mh.se.screening visit",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_50",
-            "activityId": "act_lb.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_vs.se.screening visit",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_51",
-            "activityId": "act_pk.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_lb.se.screening visit",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_52",
-            "activityId": "act_cm.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_vs.se.app usage/engagement",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_53",
-            "activityId": "act_ae.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_pe.se.app usage/engagement",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_54",
-            "activityId": "act_bs.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_lb.se.app usage/engagement",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_55",
-            "activityId": "act_eg.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_pk.se.app usage/engagement",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_56",
-            "activityId": "act_pr.se.v02",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_cm.se.app usage/engagement",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_57",
-            "activityId": "act_ie.se.v01",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_ae.se.app usage/engagement",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_58",
-            "activityId": "act_ic.se.v01",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_bs.se.app usage/engagement",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_59",
-            "activityId": "act_mh.se.v01",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_eg.se.app usage/engagement",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_60",
-            "activityId": "act_vs.se.v01",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_pr.se.app usage/engagement",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_61",
-            "activityId": "act_lb.se.v01",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_vs.se.end of study interview",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_62",
-            "activityId": "act_vs.se.v03",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_lb.se.end of study interview",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_63",
-            "activityId": "act_lb.se.v03",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_ae.se.end of study interview",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_64",
-            "activityId": "act_ae.se.v03",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_ds.se.end of study interview",
+            "encounterId": "SE.App Usage/Engagement",
+            "epochId": "EP.Active Study Phase",
             "mandatory": true
           },
           {
             "id": "soa_65",
-            "activityId": "act_vs.se.v04",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_ic",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_66",
-            "activityId": "act_lb.se.v04",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_mh",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_67",
-            "activityId": "act_ae.se.v04",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_ex",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_68",
-            "activityId": "act_ds.se.v04",
-            "encounterId": "SE.V01",
-            "epochId": "EP.1",
+            "activityId": "act_cm",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_69",
-            "activityId": "act_ic",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_pr",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_70",
-            "activityId": "act_mh",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_vs",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_71",
-            "activityId": "act_ex",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_eg",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_72",
-            "activityId": "act_cm",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_pe",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_73",
-            "activityId": "act_pr",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_lb",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_74",
-            "activityId": "act_vs",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_pk",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_75",
-            "activityId": "act_eg",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_bs",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_76",
-            "activityId": "act_pe",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_ae",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_77",
-            "activityId": "act_lb",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_ds",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_78",
-            "activityId": "act_pk",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_ie.se.screening visit",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_79",
-            "activityId": "act_bs",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_ic.se.screening visit",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_80",
-            "activityId": "act_ae",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_mh.se.screening visit",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_81",
-            "activityId": "act_ds",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_vs.se.screening visit",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_82",
-            "activityId": "act_vs.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_lb.se.screening visit",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_83",
-            "activityId": "act_pe.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_vs.se.app usage/engagement",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_84",
-            "activityId": "act_lb.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_pe.se.app usage/engagement",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_85",
-            "activityId": "act_pk.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_lb.se.app usage/engagement",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_86",
-            "activityId": "act_cm.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_pk.se.app usage/engagement",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_87",
-            "activityId": "act_ae.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_cm.se.app usage/engagement",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_88",
-            "activityId": "act_bs.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_ae.se.app usage/engagement",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_89",
-            "activityId": "act_eg.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_bs.se.app usage/engagement",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_90",
-            "activityId": "act_pr.se.v02",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_eg.se.app usage/engagement",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_91",
-            "activityId": "act_ie.se.v01",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_pr.se.app usage/engagement",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_92",
-            "activityId": "act_ic.se.v01",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_vs.se.end of study interview",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_93",
-            "activityId": "act_mh.se.v01",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_lb.se.end of study interview",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_94",
-            "activityId": "act_vs.se.v01",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_ae.se.end of study interview",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
           },
           {
             "id": "soa_95",
-            "activityId": "act_lb.se.v01",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
+            "activityId": "act_ds.se.end of study interview",
+            "encounterId": "SE.End of Study Interview",
+            "epochId": "EP.End of Study",
             "mandatory": true
-          },
+          }
+        ],
+        "scheduleTimelines": [
           {
-            "id": "soa_96",
-            "activityId": "act_vs.se.v03",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
-            "mandatory": true
-          },
-          {
-            "id": "soa_97",
-            "activityId": "act_lb.se.v03",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
-            "mandatory": true
-          },
-          {
-            "id": "soa_98",
-            "activityId": "act_ae.se.v03",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
-            "mandatory": true
-          },
-          {
-            "id": "soa_99",
-            "activityId": "act_vs.se.v04",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
-            "mandatory": true
-          },
-          {
-            "id": "soa_100",
-            "activityId": "act_lb.se.v04",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
-            "mandatory": true
-          },
-          {
-            "id": "soa_101",
-            "activityId": "act_ae.se.v04",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
-            "mandatory": true
-          },
-          {
-            "id": "soa_102",
-            "activityId": "act_ds.se.v04",
-            "encounterId": "SE.V03",
-            "epochId": "EP.3",
-            "mandatory": true
-          },
-          {
-            "id": "soa_103",
-            "activityId": "act_ic",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_104",
-            "activityId": "act_mh",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_105",
-            "activityId": "act_ex",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_106",
-            "activityId": "act_cm",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_107",
-            "activityId": "act_pr",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_108",
-            "activityId": "act_vs",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_109",
-            "activityId": "act_eg",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_110",
-            "activityId": "act_pe",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_111",
-            "activityId": "act_lb",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_112",
-            "activityId": "act_pk",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_113",
-            "activityId": "act_bs",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_114",
-            "activityId": "act_ae",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_115",
-            "activityId": "act_ds",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_116",
-            "activityId": "act_vs.se.v02",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_117",
-            "activityId": "act_pe.se.v02",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_118",
-            "activityId": "act_lb.se.v02",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_119",
-            "activityId": "act_pk.se.v02",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_120",
-            "activityId": "act_cm.se.v02",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_121",
-            "activityId": "act_ae.se.v02",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_122",
-            "activityId": "act_bs.se.v02",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_123",
-            "activityId": "act_eg.se.v02",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_124",
-            "activityId": "act_pr.se.v02",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_125",
-            "activityId": "act_ie.se.v01",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_126",
-            "activityId": "act_ic.se.v01",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_127",
-            "activityId": "act_mh.se.v01",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_128",
-            "activityId": "act_vs.se.v01",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_129",
-            "activityId": "act_lb.se.v01",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_130",
-            "activityId": "act_vs.se.v03",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_131",
-            "activityId": "act_lb.se.v03",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_132",
-            "activityId": "act_ae.se.v03",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_133",
-            "activityId": "act_vs.se.v04",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_134",
-            "activityId": "act_lb.se.v04",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_135",
-            "activityId": "act_ae.se.v04",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
-          },
-          {
-            "id": "soa_136",
-            "activityId": "act_ds.se.v04",
-            "encounterId": "SE.V04",
-            "epochId": "EP.4",
-            "mandatory": true
+            "id": "TL.MAIN",
+            "name": "Main Study Schedule",
+            "description": "Primary Schedule of Activities (SoA) timeline compiled from protocol",
+            "mainTimeline": true,
+            "entryCondition": "Subject meets eligibility criteria and provides informed consent",
+            "instances": [
+              {
+                "id": "SAI.SE.Screening Visit",
+                "name": "Screening Visit",
+                "encounterId": "SE.Screening Visit",
+                "epochId": "EP.Recruitment Phase",
+                "activityIds": [
+                  "act_ic",
+                  "act_dm",
+                  "act_mh",
+                  "act_ex",
+                  "act_cm",
+                  "act_pr",
+                  "act_vs",
+                  "act_eg",
+                  "act_pe",
+                  "act_lb",
+                  "act_pk",
+                  "act_bs",
+                  "act_ae",
+                  "act_ds",
+                  "act_ie.se.screening visit",
+                  "act_ic.se.screening visit",
+                  "act_dm.se.screening visit",
+                  "act_mh.se.screening visit",
+                  "act_vs.se.screening visit",
+                  "act_lb.se.screening visit",
+                  "act_vs.se.app usage/engagement",
+                  "act_pe.se.app usage/engagement",
+                  "act_lb.se.app usage/engagement",
+                  "act_pk.se.app usage/engagement",
+                  "act_cm.se.app usage/engagement",
+                  "act_ae.se.app usage/engagement",
+                  "act_bs.se.app usage/engagement",
+                  "act_eg.se.app usage/engagement",
+                  "act_pr.se.app usage/engagement",
+                  "act_vs.se.end of study interview",
+                  "act_lb.se.end of study interview",
+                  "act_ae.se.end of study interview",
+                  "act_ds.se.end of study interview"
+                ]
+              },
+              {
+                "id": "SAI.SE.App Usage/Engagement",
+                "name": "App Usage/Engagement",
+                "encounterId": "SE.App Usage/Engagement",
+                "epochId": "EP.Active Study Phase",
+                "activityIds": [
+                  "act_ic",
+                  "act_mh",
+                  "act_ex",
+                  "act_cm",
+                  "act_pr",
+                  "act_vs",
+                  "act_eg",
+                  "act_pe",
+                  "act_lb",
+                  "act_pk",
+                  "act_bs",
+                  "act_ae",
+                  "act_ds",
+                  "act_ie.se.screening visit",
+                  "act_ic.se.screening visit",
+                  "act_mh.se.screening visit",
+                  "act_vs.se.screening visit",
+                  "act_lb.se.screening visit",
+                  "act_vs.se.app usage/engagement",
+                  "act_pe.se.app usage/engagement",
+                  "act_lb.se.app usage/engagement",
+                  "act_pk.se.app usage/engagement",
+                  "act_cm.se.app usage/engagement",
+                  "act_ae.se.app usage/engagement",
+                  "act_bs.se.app usage/engagement",
+                  "act_eg.se.app usage/engagement",
+                  "act_pr.se.app usage/engagement",
+                  "act_vs.se.end of study interview",
+                  "act_lb.se.end of study interview",
+                  "act_ae.se.end of study interview",
+                  "act_ds.se.end of study interview"
+                ]
+              },
+              {
+                "id": "SAI.SE.End of Study Interview",
+                "name": "End of Study Interview",
+                "encounterId": "SE.End of Study Interview",
+                "epochId": "EP.End of Study",
+                "activityIds": [
+                  "act_ic",
+                  "act_mh",
+                  "act_ex",
+                  "act_cm",
+                  "act_pr",
+                  "act_vs",
+                  "act_eg",
+                  "act_pe",
+                  "act_lb",
+                  "act_pk",
+                  "act_bs",
+                  "act_ae",
+                  "act_ds",
+                  "act_ie.se.screening visit",
+                  "act_ic.se.screening visit",
+                  "act_mh.se.screening visit",
+                  "act_vs.se.screening visit",
+                  "act_lb.se.screening visit",
+                  "act_vs.se.app usage/engagement",
+                  "act_pe.se.app usage/engagement",
+                  "act_lb.se.app usage/engagement",
+                  "act_pk.se.app usage/engagement",
+                  "act_cm.se.app usage/engagement",
+                  "act_ae.se.app usage/engagement",
+                  "act_bs.se.app usage/engagement",
+                  "act_eg.se.app usage/engagement",
+                  "act_pr.se.app usage/engagement",
+                  "act_vs.se.end of study interview",
+                  "act_lb.se.end of study interview",
+                  "act_ae.se.end of study interview",
+                  "act_ds.se.end of study interview"
+                ]
+              }
+            ],
+            "timings": [
+              {
+                "id": "TIM.SE.Screening Visit",
+                "name": "Timing for Screening Visit",
+                "relativeFromScheduledInstanceId": "SAI.SE.Screening Visit",
+                "value": -28.0,
+                "valueLabel": "Day -28",
+                "windowLower": 0.0,
+                "windowUpper": 3.0,
+                "windowUnit": "days",
+                "relativeToFrom": "Study Day 1"
+              },
+              {
+                "id": "TIM.SE.App Usage/Engagement",
+                "name": "Timing for App Usage/Engagement",
+                "relativeFromScheduledInstanceId": "SAI.SE.App Usage/Engagement",
+                "value": 14.0,
+                "valueLabel": "Day 14",
+                "windowLower": -3.0,
+                "windowUpper": 3.0,
+                "windowUnit": "days",
+                "relativeToFrom": "Study Day 1"
+              },
+              {
+                "id": "TIM.SE.End of Study Interview",
+                "name": "Timing for End of Study Interview",
+                "relativeFromScheduledInstanceId": "SAI.SE.End of Study Interview",
+                "value": 21.0,
+                "valueLabel": "Day 21",
+                "windowLower": -3.0,
+                "windowUpper": 3.0,
+                "windowUnit": "days",
+                "relativeToFrom": "Study Day 1"
+              }
+            ]
           }
         ],
         "eligibilityCriteria": [
           {
-            "id": "crit_ie_eligibility decision authority",
-            "name": "Eligibility Decision Authority",
+            "id": "crit_ie_sex/gender",
+            "name": "Sex/Gender",
             "criterionType": "Inclusion",
             "category": "Inclusion",
-            "description": "Eligibility Decision Authority"
+            "description": "Sex/Gender"
+          },
+          {
+            "id": "crit_ie_age",
+            "name": "Age",
+            "criterionType": "Inclusion",
+            "category": "Inclusion",
+            "description": "Age"
+          },
+          {
+            "id": "crit_ie_residency",
+            "name": "Residency",
+            "criterionType": "Inclusion",
+            "category": "Inclusion",
+            "description": "Residency"
+          },
+          {
+            "id": "crit_ie_riskprofile",
+            "name": "Risk Profile",
+            "criterionType": "Inclusion",
+            "category": "Inclusion",
+            "description": "Risk Profile"
           }
         ],
         "arms": [
           {
-            "id": "ARM.1",
-            "name": "Single Cohort Arm",
+            "id": "ARM.Single Arm",
+            "name": "Single Arm Intervention",
             "armType": "Experimental",
-            "description": "Single Cohort Arm study cohort."
+            "description": "Single Arm Intervention study cohort."
           }
         ],
         "objectives": []

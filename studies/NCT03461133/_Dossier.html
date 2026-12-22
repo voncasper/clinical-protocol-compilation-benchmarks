@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+  <title>NCT03461133 Benchmark - Sovereign Study Dossier</title>
+  <!-- MIT License | VonCasper Solutions G-Flow Makoto Offidia Sovereign Study Dossier Shell | Zero-Egress Offline HTML5 -->
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f6;
+      --border: #dde2ea;
+      --text: #161b26;
+      --text-muted: #5b6475;
+      --brand: #F15A24;
+      --brand-soft: rgba(241, 90, 36, 0.12);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --err: #b91c1c;
+      --err-soft: rgba(185, 28, 28, 0.12);
+      --link: #0f52ba;
+      --shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-alt: #1f2630;
+      --border: #2c3543;
+      --text: #e6edf3;
+      --text-muted: #93a1b5;
+      --brand: #F15A24;
+      --brand-soft: rgba(241, 90, 36, 0.2);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.16);
+      --link: #60a5fa;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .app-shell {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title { font-weight: 700; font-size: 14px; letter-spacing: 0.01em; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); }
+    .search-box {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--brand); }
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 8px 0 4px;
+    }
+    .accordion-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 6px 4px;
+      margin: 8px 0 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+    .accordion-toggle:hover { color: var(--brand); }
+    .sub-accordion-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 6px 8px;
+      margin-top: 2px;
+      border: none;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sub-accordion-toggle:hover { color: var(--brand); }
+    .sub-accordion-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-left: 8px;
+      margin: 2px 0 4px;
+    }
+    .artifact-link {
+      color: var(--link);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .artifact-link:hover {
+      color: var(--brand);
+      text-decoration: underline;
+    }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: var(--surface-alt); }
+    .nav-btn.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 600;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .pill.ok { background: var(--ok-soft); color: var(--ok); }
+    .pill.warn { background: var(--warn-soft); color: var(--warn); }
+    .pill.err { background: var(--err-soft); color: var(--err); }
+    .pill.brand { background: var(--brand-soft); color: var(--brand); }
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar-meta { display: flex; flex-direction: column; min-width: 0; }
+    .topbar-title {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-sub { font-size: 12px; color: var(--text-muted); }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn.primary {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+    .btn.primary:hover { opacity: 0.92; }
+    .content {
+      padding: 24px;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-value { font-size: 24px; font-weight: 700; margin-top: 4px; }
+    .section-title { font-size: 16px; font-weight: 700; margin: 0 0 12px; }
+    .muted { color: var(--text-muted); font-size: 13px; }
+    .mono { font-family: var(--mono); font-size: 12px; word-break: break-all; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .table-wrap { overflow-x: auto; }
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      margin: 3px 4px 3px 0;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--link);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .link-chip:hover { border-color: var(--brand); color: var(--brand); }
+    .soa-toggle { display: inline-flex; gap: 6px; margin-bottom: 12px; }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-track {
+      background: var(--surface-alt);
+      border-radius: 8px;
+      height: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .timeline-bar {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 6px;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .notes-input {
+      width: 100%;
+      min-height: 78px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13px;
+      resize: vertical;
+    }
+    .note-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+    .status-banner {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .status-banner.ok { background: var(--ok-soft); color: var(--ok); }
+    .status-banner.warn { background: var(--warn-soft); color: var(--warn); }
+    .status-banner.err { background: var(--err-soft); color: var(--err); }
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-header">
+        <!-- VonCasper Solutions Canonical 1,2,3-Vicinal "The Tolu" Emblem (#F15A24) -->
+        <svg width="38" height="38" viewBox="36 36 184 184" aria-label="VonCasper Solutions The Tolu Emblem">
+          <defs>
+            <radialGradient id="vc-orange-glow-tolu" cx="38%" cy="38%" r="62%">
+              <stop offset="0%" stop-color="#FF8A5B" />
+              <stop offset="100%" stop-color="#F15A24" />
+            </radialGradient>
+          </defs>
+          <rect x="36" y="36" width="184" height="184" rx="34" fill="#141C14" />
+          <!-- 1,2,3-Vicinal Substituent Covalent Bonds (10, 12, 2 o'clock) -->
+          <line x1="93.4" y1="122" x2="63.9" y2="105" stroke="#F15A24" stroke-width="7.5" stroke-linecap="round" />
+          <line x1="128" y1="102" x2="128" y2="64" stroke="#F15A24" stroke-width="8.5" stroke-linecap="round" />
+          <line x1="162.6" y1="122" x2="192.1" y2="105" stroke="#F15A24" stroke-width="7.5" stroke-linecap="round" />
+          <!-- 6 o'clock Emerald Silicon Ground Trace & Pin -->
+          <line x1="128" y1="182" x2="128" y2="205" stroke="#2B7242" stroke-width="5.5" stroke-linecap="round" />
+          <circle cx="128" cy="206" r="4.5" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5" />
+          <!-- 6-Carbon Aromatic Benzene Hexagon Ring -->
+          <polygon points="128,102 162.6,122 162.6,162 128,182 93.4,162 93.4,122" fill="#141C14" stroke="#FFFFFF" stroke-width="9.5" stroke-linejoin="round" />
+          <polygon points="128,102 162.6,122 162.6,162 128,182 93.4,162 93.4,122" fill="none" stroke="#F15A24" stroke-width="6.5" stroke-linejoin="round" />
+          <!-- Inner Delocalized Aromatic Pi-Ring & Central Silicon Core -->
+          <circle cx="128" cy="142" r="23" fill="#111A13" stroke="#64C486" stroke-width="2.2" />
+          <circle cx="128" cy="142" r="13" fill="url(#vc-orange-glow-tolu)" stroke="#FFFFFF" stroke-width="2.2" />
+          <circle cx="128" cy="142" r="5" fill="#141C14" />
+          <circle cx="128" cy="142" r="2.2" fill="#FFFFFF" />
+          <!-- Aromatic Ring Carbon Vertex Nodes -->
+          <circle cx="128" cy="102" r="5" fill="#F15A24" stroke="#FFFFFF" stroke-width="1.5" />
+          <circle cx="162.6" cy="122" r="5" fill="#F15A24" stroke="#FFFFFF" stroke-width="1.5" />
+          <circle cx="93.4" cy="122" r="5" fill="#F15A24" stroke="#FFFFFF" stroke-width="1.5" />
+          <circle cx="162.6" cy="162" r="4" fill="#2B7242" stroke="#FFFFFF" stroke-width="1.4" />
+          <circle cx="93.4" cy="162" r="4" fill="#2B7242" stroke="#FFFFFF" stroke-width="1.4" />
+          <circle cx="128" cy="182" r="4" fill="#2B7242" stroke="#FFFFFF" stroke-width="1.4" />
+          <!-- Peripheral 1,2,3-Vicinal Methyl Spheres -->
+          <circle cx="63.9" cy="105" r="14" fill="url(#vc-orange-glow-tolu)" stroke="#FFFFFF" stroke-width="2.8" />
+          <circle cx="128" cy="64" r="17" fill="url(#vc-orange-glow-tolu)" stroke="#FFFFFF" stroke-width="3.0" />
+          <circle cx="192.1" cy="105" r="14" fill="url(#vc-orange-glow-tolu)" stroke="#FFFFFF" stroke-width="2.8" />
+        </svg>
+        <div>
+          <div class="brand-title">Sovereign Study Dossier</div>
+          <div class="brand-sub">VonCasper G-Flow &middot; Offline MIT</div>
+        </div>
+      </div>
+
+      <input id="search-input" class="search-box" type="search" placeholder="Search visits, forms, items, checks..." aria-label="Search dossier pages">
+
+      <div id="sidebar-nav"></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-meta">
+          <div id="topbar-title" class="topbar-title">Loading Sovereign Study Dossier...</div>
+          <div id="topbar-sub" class="topbar-sub">Zero-Egress Air-Gapped Workspace</div>
+        </div>
+        <div class="topbar-actions">
+          <span id="lock-badge" class="pill">DRAFT</span>
+          <span class="pill" title="Static 21 CFR Part 11 Read-Only Report">READ-ONLY REPORT</span>
+          <button id="theme-toggle" class="btn" type="button">Dark Mode</button>
+        </div>
+      </header>
+
+      <main id="view-root" class="content"></main>
+    </div>
+  </div>
+
+  <script type="application/offidia+json" id="offidia-data">{"backlinks":{"form:FORM.AE":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.TREATMENT","visit:SE.V01","visit:SE.V02"],"form:FORM.BS":["visit:SE.TREATMENT","visit:SE.V02"],"form:FORM.CM":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.TREATMENT","visit:SE.V01","visit:SE.V02"],"form:FORM.DEMO":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.V01"],"form:FORM.DS":["visit:SE.TREATMENT"],"form:FORM.EG":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.TREATMENT","visit:SE.V01"],"form:FORM.EX":["visit:SE.BASELINE","visit:SE.TREATMENT"],"form:FORM.IC":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.V01"],"form:FORM.IE":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.V01"],"form:FORM.LB":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.TREATMENT","visit:SE.V01","visit:SE.V02"],"form:FORM.MH":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.V01"],"form:FORM.PE":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.TREATMENT","visit:SE.V01"],"form:FORM.PK":["visit:SE.TREATMENT","visit:SE.V02"],"form:FORM.PR":["visit:SE.TREATMENT","visit:SE.V02"],"form:FORM.VS":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.TREATMENT","visit:SE.V01","visit:SE.V02"],"item:ITEM.ABW":["form:FORM.VS","prov:GROUND-ITEM.ABW-P004"],"item:ITEM.AGE":["form:FORM.DEMO","prov:GROUND-ITEM.AGE-P001"],"item:ITEM.Age":["form:FORM.DEMO","prov:GROUND-ITEM.Age-P001"],"item:ITEM.BMI":["form:FORM.VS","prov:GROUND-ITEM.BMI-P004"],"item:ITEM.BSA":["form:FORM.VS","prov:GROUND-ITEM.BSA-P004"],"item:ITEM.BSA_DUBOIS":["form:FORM.VS","prov:GROUND-ITEM.BSA_DUBOIS-P004"],"item:ITEM.CUM_DOSE":["form:FORM.EX","prov:GROUND-ITEM.CUM_DOSE-P002"],"item:ITEM.CYP3A4 Interaction Cautions":["form:FORM.CM","prov:GROUND-ITEM.CYP3A4 Interaction Cautions-P001"],"item:ITEM.Comorbidity":["form:FORM.MH","form:FORM.PE","prov:GROUND-ITEM.Comorbidity-P004"],"item:ITEM.Comorbidity_Score":["form:FORM.BS","prov:GROUND-ITEM.Comorbidity_Score-P004"],"item:ITEM.Confounding_Factor_Complexity":["form:FORM.EX","prov:GROUND-ITEM.Confounding_Factor_Complexity-P004"],"item:ITEM.Corticosteroid Restrictions":["form:FORM.CM","prov:GROUND-ITEM.Corticosteroid Restrictions-P001"],"item:ITEM.DOSE_CALC":["form:FORM.EX","prov:GROUND-ITEM.DOSE_CALC-P002"],"item:ITEM.DRG Case Weight":["form:FORM.MH","prov:GROUND-ITEM.DRG Case Weight-P004"],"item:ITEM.DRG_Case_Weight":["form:FORM.BS","prov:GROUND-ITEM.DRG_Case_Weight-P004"],"item:ITEM.Data_Aggregation_Key":["form:FORM.EX","prov:GROUND-ITEM.Data_Aggregation_Key-P003"],"item:ITEM.Data_Aggregation_Method":["form:FORM.DS","prov:GROUND-ITEM.Data_Aggregation_Method-P003"],"item:ITEM.Deterioration_Detection_System":["form:FORM.AE","prov:GROUND-ITEM.Deterioration_Detection_System-P002"],"item:ITEM.IBW":["form:FORM.VS","prov:GROUND-ITEM.IBW-P004"],"item:ITEM.IGS_Deployment":["form:FORM.EX","prov:GROUND-ITEM.IGS_Deployment-P003"],"item:ITEM.Inclusion Criteria":["form:FORM.IE","prov:GROUND-ITEM.Inclusion Criteria-P001"],"item:ITEM.Informed Consent Status":["form:FORM.IC","prov:GROUND-ITEM.Informed Consent Status-P001"],"item:ITEM.Informed_Consent_Status":["form:FORM.DS","prov:GROUND-ITEM.Informed_Consent_Status-P001"],"item:ITEM.Intelligent Guardian Solution (IGS) Deployment":["form:FORM.PR","prov:GROUND-ITEM.Intelligent Guardian Solution (IGS) Deployment-P003"],"item:ITEM.MET_Activation_Protocol":["form:FORM.EX","prov:GROUND-ITEM.MET_Activation_Protocol-P002"],"item:ITEM.MET_Activation_Trigger":["form:FORM.AE","prov:GROUND-ITEM.MET_Activation_Trigger-P002"],"item:ITEM.MEWS":["form:FORM.BS","form:FORM.VS","prov:GROUND-ITEM.MEWS-P002"],"item:ITEM.MEWS (Modified Early Warning Score)":["form:FORM.LB","prov:GROUND-ITEM.MEWS (Modified Early Warning Score)-P003"],"item:ITEM.MEWS Score":["form:FORM.VS","prov:GROUND-ITEM.MEWS Score-P002"],"item:ITEM.MEWS_Score":["form:FORM.VS","prov:GROUND-ITEM.MEWS_Score-P002"],"item:ITEM.MEWS_Trend":["form:FORM.BS","prov:GROUND-ITEM.MEWS_Trend-P002"],"item:ITEM.Medical Emergency Team (MET) Activation":["form:FORM.PR","prov:GROUND-ITEM.Medical Emergency Team (MET) Activation-P002"],"item:ITEM.N/A":["form:FORM.PK","prov:GROUND-ITEM.N/A-P001"],"item:ITEM.PCHG":["form:FORM.VS","prov:GROUND-ITEM.PCHG-P004"],"item:ITEM.Permitted Concomitant Medications":["form:FORM.CM","prov:GROUND-ITEM.Permitted Concomitant Medications-P001"],"item:ITEM.Physiologic Parameters":["form:FORM.LB","prov:GROUND-ITEM.Physiologic Parameters-P003"],"item:ITEM.Physiologic_Parameters":["form:FORM.VS","prov:GROUND-ITEM.Physiologic_Parameters-P003"],"item:ITEM.Prohibited Concomitant Medications":["form:FORM.CM","prov:GROUND-ITEM.Prohibited Concomitant Medications-P001"],"item:ITEM.RDI":["form:FORM.EX","prov:GROUND-ITEM.RDI-P002"],"item:ITEM.STUDYDY":["form:FORM.DS","prov:GROUND-ITEM.STUDYDY-P001"],"item:ITEM.Sex":["form:FORM.DEMO","prov:GROUND-ITEM.Sex-P001"],"item:ITEM.Study_Period_Assignment":["form:FORM.DS","prov:GROUND-ITEM.Study_Period_Assignment-P002"],"item:ITEM.Surgical Complexity Adjustment":["form:FORM.PR","prov:GROUND-ITEM.Surgical Complexity Adjustment-P004"],"item:ITEM.Surgical_Complexity":["form:FORM.BS","form:FORM.PE","prov:GROUND-ITEM.Surgical_Complexity-P004"],"item:ITEM.Washout Period":["form:FORM.CM","prov:GROUND-ITEM.Washout Period-P001"]},"bundled_artifacts":[],"databases":{"assessments":[{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Adjusted Body Weight (ABW, kg)","oid":"ITEM.ABW","unit":"kg"},{"data_type":"text","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Subject Age at Informed Consent (Years)","oid":"ITEM.AGE","unit":""},{"data_type":"integer","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Age","oid":"ITEM.Age","unit":"years"},{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Body Mass Index (BMI, kg/m²)","oid":"ITEM.BMI","unit":"kg/m²"},{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Body Surface Area - Mosteller (BSA, m²)","oid":"ITEM.BSA","unit":"m²"},{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Body Surface Area - DuBois (m²)","oid":"ITEM.BSA_DUBOIS","unit":"m²"},{"data_type":"float","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Cumulative Administered Dose (mg)","oid":"ITEM.CUM_DOSE","unit":"mg"},{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"CYP3A4 Interaction Cautions","oid":"ITEM.CYP3A4 Interaction Cautions","unit":""},{"data_type":"text","form_oid":"FORM.MH","form_oids":["FORM.MH","FORM.PE"],"name":"Comorbidity","oid":"ITEM.Comorbidity","unit":""},{"data_type":"integer","form_oid":"FORM.BS","form_oids":["FORM.BS"],"name":"Comorbidity score used for adjustment","oid":"ITEM.Comorbidity_Score","unit":"points"},{"data_type":"integer","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Adjustment for surgical complexity","oid":"ITEM.Confounding_Factor_Complexity","unit":"mg"},{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Corticosteroid Restrictions","oid":"ITEM.Corticosteroid Restrictions","unit":""},{"data_type":"float","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Protocol Calculated Target Dose (mg)","oid":"ITEM.DOSE_CALC","unit":"mg"},{"data_type":"text","form_oid":"FORM.MH","form_oids":["FORM.MH"],"name":"DRG Case Weight","oid":"ITEM.DRG Case Weight","unit":""},{"data_type":"float","form_oid":"FORM.BS","form_oids":["FORM.BS"],"name":"G-DRG case weight used as a statistical confounder","oid":"ITEM.DRG_Case_Weight","unit":"kg"},{"data_type":"text","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Unique identifier for data linkage","oid":"ITEM.Data_Aggregation_Key","unit":""},{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"Method of data aggregation across clinical databases","oid":"ITEM.Data_Aggregation_Method","unit":""},{"data_type":"text","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"System for detecting patient deterioration","oid":"ITEM.Deterioration_Detection_System","unit":""},{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Ideal Body Weight - Devine (IBW, kg)","oid":"ITEM.IBW","unit":"kg"},{"data_type":"text","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Implementation of the IGS monitoring system","oid":"ITEM.IGS_Deployment","unit":""},{"data_type":"text","form_oid":"FORM.IE","form_oids":["FORM.IE"],"name":"Inclusion Criteria","oid":"ITEM.Inclusion Criteria","unit":""},{"data_type":"text","form_oid":"FORM.IC","form_oids":["FORM.IC"],"name":"Informed Consent Status","oid":"ITEM.Informed Consent Status","unit":""},{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"Status of individual informed consent","oid":"ITEM.Informed_Consent_Status","unit":""},{"data_type":"text","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Deployment of the IGS monitoring system","oid":"ITEM.Intelligent Guardian Solution (IGS) Deployment","unit":""},{"data_type":"integer","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Activation of the Medical Emergency Team","oid":"ITEM.MET_Activation_Protocol","unit":"mg"},{"data_type":"text","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"Trigger for Medical Emergency Team Activation","oid":"ITEM.MET_Activation_Trigger","unit":""},{"data_type":"integer","form_oid":"FORM.BS","form_oids":["FORM.BS","FORM.VS"],"name":"Modified Early Warning Score","oid":"ITEM.MEWS","unit":"points"},{"data_type":"integer","form_oid":"FORM.LB","form_oids":["FORM.LB"],"name":"Modified Early Warning Score","oid":"ITEM.MEWS (Modified Early Warning Score)","unit":"points"},{"data_type":"text","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Modified Early Warning Score","oid":"ITEM.MEWS Score","unit":""},{"data_type":"integer","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Modified Early Warning Score","oid":"ITEM.MEWS_Score","unit":"points"},{"data_type":"integer","form_oid":"FORM.BS","form_oids":["FORM.BS"],"name":"Temporal direction of the MEWS score","oid":"ITEM.MEWS_Trend","unit":"points"},{"data_type":"integer","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Activation of the MET based on IGS notification","oid":"ITEM.Medical Emergency Team (MET) Activation","unit":"count"},{"data_type":"integer","form_oid":"FORM.PK","form_oids":["FORM.PK"],"name":"No PK parameters identified in the provided protocol text.","oid":"ITEM.N/A","unit":"ng/mL"},{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Percent Change from Baseline (%)","oid":"ITEM.PCHG","unit":"%"},{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Permitted Concomitant Medications","oid":"ITEM.Permitted Concomitant Medications","unit":""},{"data_type":"integer","form_oid":"FORM.LB","form_oids":["FORM.LB"],"name":"Individual physiologic parameters of all measurements","oid":"ITEM.Physiologic Parameters","unit":"mg/dL"},{"data_type":"integer","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Individual physiologic parameters","oid":"ITEM.Physiologic_Parameters","unit":"mmHg"},{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Prohibited Concomitant Medications","oid":"ITEM.Prohibited Concomitant Medications","unit":""},{"data_type":"float","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Relative Dose Intensity (%)","oid":"ITEM.RDI","unit":"%"},{"data_type":"integer","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"CDISC Study Day (--DY)","oid":"ITEM.STUDYDY","unit":"days"},{"data_type":"text","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Sex","oid":"ITEM.Sex","unit":""},{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"Assignment to pre-intervention or intervention period","oid":"ITEM.Study_Period_Assignment","unit":""},{"data_type":"integer","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Adjustment for surgical complexity via duration of surgery","oid":"ITEM.Surgical Complexity Adjustment","unit":"days"},{"data_type":"integer","form_oid":"FORM.BS","form_oids":["FORM.BS","FORM.PE"],"name":"Surgical Complexity (Duration of Surgery)","oid":"ITEM.Surgical_Complexity","unit":"days"},{"data_type":"integer","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Washout Period","oid":"ITEM.Washout Period","unit":"days"}],"ecrf_forms":[{"domain":"AE","item_count":2,"item_oids":["ITEM.Deterioration_Detection_System","ITEM.MET_Activation_Trigger"],"name":"Adverse Events","oid":"FORM.AE"},{"domain":"BS","item_count":5,"item_oids":["ITEM.Comorbidity_Score","ITEM.DRG_Case_Weight","ITEM.MEWS","ITEM.MEWS_Trend","ITEM.Surgical_Complexity"],"name":"Biomarkers","oid":"FORM.BS"},{"domain":"CM","item_count":5,"item_oids":["ITEM.CYP3A4 Interaction Cautions","ITEM.Corticosteroid Restrictions","ITEM.Permitted Concomitant Medications","ITEM.Prohibited Concomitant Medications","ITEM.Washout Period"],"name":"Concomitant Medications","oid":"FORM.CM"},{"domain":"DEMO","item_count":3,"item_oids":["ITEM.AGE","ITEM.Age","ITEM.Sex"],"name":"Demographics","oid":"FORM.DEMO"},{"domain":"DS","item_count":4,"item_oids":["ITEM.Data_Aggregation_Method","ITEM.Informed_Consent_Status","ITEM.STUDYDY","ITEM.Study_Period_Assignment"],"name":"Disposition","oid":"FORM.DS"},{"domain":"EG","item_count":0,"item_oids":[],"name":"Electrocardiogram","oid":"FORM.EG"},{"domain":"EX","item_count":7,"item_oids":["ITEM.CUM_DOSE","ITEM.Confounding_Factor_Complexity","ITEM.DOSE_CALC","ITEM.Data_Aggregation_Key","ITEM.IGS_Deployment","ITEM.MET_Activation_Protocol","ITEM.RDI"],"name":"Exposure","oid":"FORM.EX"},{"domain":"IC","item_count":1,"item_oids":["ITEM.Informed Consent Status"],"name":"Informed Consent","oid":"FORM.IC"},{"domain":"IE","item_count":1,"item_oids":["ITEM.Inclusion Criteria"],"name":"Inclusion/Exclusion Criteria","oid":"FORM.IE"},{"domain":"LB","item_count":2,"item_oids":["ITEM.MEWS (Modified Early Warning Score)","ITEM.Physiologic Parameters"],"name":"Laboratory Findings","oid":"FORM.LB"},{"domain":"MH","item_count":2,"item_oids":["ITEM.Comorbidity","ITEM.DRG Case Weight"],"name":"Medical History","oid":"FORM.MH"},{"domain":"PE","item_count":2,"item_oids":["ITEM.Comorbidity","ITEM.Surgical_Complexity"],"name":"Physical Examination","oid":"FORM.PE"},{"domain":"PK","item_count":1,"item_oids":["ITEM.N/A"],"name":"Pharmacokinetics","oid":"FORM.PK"},{"domain":"PR","item_count":3,"item_oids":["ITEM.Intelligent Guardian Solution (IGS) Deployment","ITEM.Medical Emergency Team (MET) Activation","ITEM.Surgical Complexity Adjustment"],"name":"Procedures","oid":"FORM.PR"},{"domain":"VS","item_count":10,"item_oids":["ITEM.ABW","ITEM.BMI","ITEM.BSA","ITEM.BSA_DUBOIS","ITEM.IBW","ITEM.MEWS","ITEM.MEWS Score","ITEM.MEWS_Score","ITEM.PCHG","ITEM.Physiologic_Parameters"],"name":"Vital Signs","oid":"FORM.VS"}],"edit_checks":[{"expression":"","form_oid":"","kind":"edit_check","name":"Longitudinal Weight Change >= 10% BSA & Dose Recalculation","oid":"EC.DELTA.WEIGHT_BSA_RECALC","query_message":"","severity":"Warning","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Age — Adult Clinical Trial Age Plausibility Bounds","oid":"EC.EXTREME.AGE.AGE","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Body Mass Index (BMI, kg/m²) — Body Mass Index Physiological Extreme Check","oid":"EC.EXTREME.BMI.BMI","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Body Surface Area - Mosteller (BSA, m²) — Body Surface Area Physiological Extreme Check","oid":"EC.EXTREME.BSA.BSA","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Body Surface Area - DuBois (m²) — Body Surface Area Physiological Extreme Check","oid":"EC.EXTREME.BSA.BSA_DUBOIS","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Cumulative Administered Dose (mg) — Dosing & Exposure Quantitative Plausibility Bounds","oid":"EC.EXTREME.DOSE.CUM_DOSE","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Protocol Calculated Target Dose (mg) — Dosing & Exposure Quantitative Plausibility Bounds","oid":"EC.EXTREME.DOSE.DOSE_CALC","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Relative Dose Intensity (%) — Dosing & Exposure Quantitative Plausibility Bounds","oid":"EC.EXTREME.DOSE.RDI","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Surgical Complexity (Duration of Surgery) — Dosing & Exposure Quantitative Plausibility Bounds","oid":"EC.EXTREME.DOSE.SURGICAL_COMPLEXITY","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Adjustment for surgical complexity via duration of surgery — Dosing & Exposure Quantitative Plausibility Bounds","oid":"EC.EXTREME.DOSE.SURGICAL_COMPLEXITY_ADJUSTMENT","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Comorbidity score used for adjustment — Clinical Rating Scale Bounds","oid":"EC.EXTREME.SCALE.COMORBIDITY_SCORE","query_message":"","severity":"Warning","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Modified Early Warning Score — Clinical Rating Scale Bounds","oid":"EC.EXTREME.SCALE.MEWS","query_message":"","severity":"Warning","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Modified Early Warning Score — Clinical Rating Scale Bounds","oid":"EC.EXTREME.SCALE.MEWS_MODIFIED_EARLY_WARNING_SCOR","query_message":"","severity":"Warning","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Modified Early Warning Score — Clinical Rating Scale Bounds","oid":"EC.EXTREME.SCALE.MEWS_SCORE","query_message":"","severity":"Warning","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Temporal direction of the MEWS score — Clinical Rating Scale Bounds","oid":"EC.EXTREME.SCALE.MEWS_TREND","query_message":"","severity":"Warning","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Adjusted Body Weight (ABW, kg) — Body Weight Physiological Extreme Check","oid":"EC.EXTREME.WEIGHT.ABW","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"DRG Case Weight — Body Weight Physiological Extreme Check","oid":"EC.EXTREME.WEIGHT.DRG_CASE_WEIGHT","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Ideal Body Weight - Devine (IBW, kg) — Body Weight Physiological Extreme Check","oid":"EC.EXTREME.WEIGHT.IBW","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Adverse Event Concomitant Medication Reconciliation","oid":"EC.RECON.AE_CONMED_LINK","query_message":"","severity":"Warning","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Clinically Significant Lab Abnormality to AE Reconciliation","oid":"EC.RECON.CS_LAB_REQUIRES_AE","query_message":"","severity":"Warning","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Eligibility Confirmation Prior to Study Dosing","oid":"EC.RECON.ELIGIBILITY_DOSE_RELEASE","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Informed Consent Prior to Study Procedures (BIMO Chronology)","oid":"EC.TIME.IC_BEFORE_PROCEDURES","query_message":"","severity":"Error","target_item_oid":""},{"expression":"","form_oid":"","kind":"edit_check","name":"Post-Discontinuation / Death Chronology Guard","oid":"EC.TIME.NO_EVENTS_AFTER_DISPOSITION","query_message":"","severity":"Error","target_item_oid":""}],"judge_critiques":[],"provenance_citations":[{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 680.7,70.9,673.1,93.5] Title:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 641.4,71.8,631.9,521.4] Detection of deteriorating patients on peripheral surgical wards by an automated notification system","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 734.8,71.3,722.8,317.2] Study protocol and statistical analysis plan","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 565.5,71.6,532.4,265.0] Protocol code: DrePaSiNet Dresdner Patienten Sicherheits - Netzwerk","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 489.4,71.3,479.8,311.3] ClinicalTrials.gov ID: not yet assigned (by 2018-03-04)","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 475.8,71.6,466.4,213.9] IRB approval: EK DD 291072016","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 448.9,71.6,441.3,173.7] Protocol version: V1.0","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 435.6,71.6,428.0,159.9] Protocol date: 2015","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 435.2,161.0,428.0,189.0] - 01 - 01","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 395.3,71.8,385.8,152.6] Responsible Party:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 369.3,71.2,266.0,278.6] Prof. Dr. med. Axel R. Heller DEAA, MBA Klinik für Anästhesiologie und Intensivtherapie Universitätsklinikum Dresden Fetscherstr. 74 01307 Dresden, Germany","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 252.1,71.0,243.3,165.2] Axel.Heller@ukdd.de","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":9001,"excerpt":"[Pg 1 | Cusp 1->2] ocol date: 2015 - 01 - 01 Responsible Party: Prof. Dr. med. Axel R. Heller DEAA, MBA Klinik für Anästhesiologie und Intensivtherapie Universitätsklinikum Dresden Fetscherstr. 74 01307 Dresden, Germany Axel.Heller@ukdd.de Data collection After approval of the institutional review board (EK DD 291072016) data from four clinical routine databases were collected and analyzed over tw","id":"CHUNK-P001-9001","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Individual informed consent was waived","id":"GROUND-ITEM.AGE-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.AGE"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Not explicitly detailed in the provided text.","id":"GROUND-ITEM.Age-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Age"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No CYP3A4 or metabolic drug-drug interaction cautions are provided in the protocol text.","id":"GROUND-ITEM.CYP3A4 Interaction Cautions-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.CYP3A4 Interaction Cautions"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No restrictions on corticosteroid use are mentioned in the provided protocol text.","id":"GROUND-ITEM.Corticosteroid Restrictions-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Corticosteroid Restrictions"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Patients admitted to the two surgical wards (56 beds total).","id":"GROUND-ITEM.Inclusion Criteria-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Inclusion Criteria"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Individual informed consent was waived","id":"GROUND-ITEM.Informed Consent Status-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Informed Consent Status"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Individual informed consent was waived by the IRB.","id":"GROUND-ITEM.Informed_Consent_Status-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Informed_Consent_Status"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No PK sampling parameters, plasma concentration timepoints, or AUC/Cmax variables were identified in the provided protocol text.","id":"GROUND-ITEM.N/A-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.N/A"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No specific permitted concomitant medications are listed in the provided protocol text.","id":"GROUND-ITEM.Permitted Concomitant Medications-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Permitted Concomitant Medications"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No prohibited concomitant medications are specified in the provided protocol text.","id":"GROUND-ITEM.Prohibited Concomitant Medications-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Prohibited Concomitant Medications"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Patients admitted to the two surgical wards (56 beds total).","id":"GROUND-ITEM.STUDYDY-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.STUDYDY"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Not explicitly detailed in the provided text.","id":"GROUND-ITEM.Sex-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Sex"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No washout period or pre-study medication cessation requirements are defined in the provided text.","id":"GROUND-ITEM.Washout Period-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Washout Period"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 467.0,71.3,349.8,500.6] server connected to the hospital data network and to a paging server (Digitaler Anrufchanged.","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 730.7,71.7,721.8,150.9] Data collection","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 701.8,71.0,376.8,526.8] After approval of the institutional review board (EK DD 291072016) data from four clinical routine databases were collected and analyzed over two 12 months periods. Individual informed consent was waived by the IRB. On 2016 - 07 - 01 a Multiparameter Early Warning Score (MEWS) – based vital monitoring and paging system (Intelligent Guardian Solution (IGS), Phil","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 321.8,71.7,310.7,166.6] Handling protocol","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 293.1,70.9,256.3,526.6] The handling and escalation/ de-escalation protocol for measurement intervals and devices is displayed in Figure 1 .","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 228.9,70.9,86.9,526.7] Text prompts on the spotcheck monitors directly advised the nurses according to the handling protocol. According to the protocol the density of measurements was adapted to the patient's condition. When the MEWS reached 7 or higher the surgical registrar was automatically paged by the system to take care for the deteriorating patient. It was to his discretion to ","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":1,"excerpt":"[Pg 2 | Box: 701.8,71.0,376.8,526.8] on two surgical wards with 56 beds in total. Medical staff received intense training on the handling of the IGS before deployment over two months. All measurements from the monitors were transmitted via a wireless local area network to a central und Kommunikationsserver (DAKS), Siemens, Erlangen, Germany) for automated notification of the attending surgeon or t","id":"CHUNK-P002-001","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":1,"excerpt":"[Pg 2 | Box: 228.9,70.9,86.9,526.7] f an obviously life threatening condition, the MET could directly be called by a button on the monitor.","id":"CHUNK-P002-001","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":2,"excerpt":"[Pg 2 | Box: 701.8,71.0,376.8,526.8] via text message on custom DECT phones, including room, and bed number, as well as the present MEWS score and the time over which it","id":"CHUNK-P002-002","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":9002,"excerpt":"[Pg 2 | Cusp 2->3] e system to take care for the deteriorating patient. It was to his discretion to call the MET if necessary. In case of an obviously life threatening condition, the MET could directly be called by a button on the monitor. Figure 1 Flowchart for patient condition- adapted measurement, handling of IGS components, and communication. \u003c!-- 🖼️❌ Image not available. Please use `PdfPipel","id":"CHUNK-P002-9002","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"data from four clinical routine databases were collected and analyzed over two 12 months periods.","id":"GROUND-ITEM.CUM_DOSE-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.CUM_DOSE"},{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"data from four clinical routine databases were collected and analyzed over two 12 months periods.","id":"GROUND-ITEM.DOSE_CALC-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.DOSE_CALC"},{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"An Early Warning System (EWS) via the IGS (Philips, Hamburg, Germany) tracks patient status.","id":"GROUND-ITEM.Deterioration_Detection_System-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.Deterioration_Detection_System"},{"bounding_box":[0.1158,0.711,0.8606,0.8903],"chunk_index":0,"excerpt":"In case of an obviously life threatening condition, the MET could directly be called by a button on the monitor.","id":"GROUND-ITEM.MET_Activation_Protocol-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.MET_Activation_Protocol"},{"bounding_box":[0.1158,0.711,0.8606,0.8903],"chunk_index":0,"excerpt":"In case of an obviously life threatening condition, the MET could directly be called by a button on the monitor.","id":"GROUND-ITEM.MET_Activation_Trigger-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.MET_Activation_Trigger"},{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"the present MEWS score and the time over which it","id":"GROUND-ITEM.MEWS Score-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.MEWS Score"},{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"A Multiparameter Early Warning Score (MEWS) – based vital monitoring and paging system (Intelligent Guardian Solution (IGS), Phillips, Hamburg, Germany) was deployed","id":"GROUND-ITEM.MEWS-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.MEWS"},{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"All notifications were given via text message on custom DECT phones, including room, and bed number, as well as the present MEWS score and the time over which it","id":"GROUND-ITEM.MEWS_Score-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.MEWS_Score"},{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"...as well as the present MEWS score and the time over which it [trended]...","id":"GROUND-ITEM.MEWS_Trend-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.MEWS_Trend"},{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"All measurements from the monitors were transmitted via a wireless local area network to a central und Kommunikationsserver (DAKS), Siemens, Erlangen, Germany) for automated notification of the attending surgeon or the MET.","id":"GROUND-ITEM.Medical Emergency Team (MET) Activation-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.Medical Emergency Team (MET) Activation"},{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"data from four clinical routine databases were collected and analyzed over two 12 months periods.","id":"GROUND-ITEM.RDI-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.RDI"},{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"data from four clinical routine databases were collected and analyzed over two 12 months periods.","id":"GROUND-ITEM.Study_Period_Assignment-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.Study_Period_Assignment"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 421.0,71.2,404.0,473.4] Figure 1 Flowchart for patient condition- adapted measurement, handling of IGS components, and communication.","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 771.5,71.0,436.2,526.7] Figure 1 Flowchart for patient condition- adapted measurement, handling of IGS components, and communication. \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` -->","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 389.0,71.6,379.6,176.6] Database management","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 352.4,71.0,102.9,526.7] Deployment of the IGS was accompanied by data acquisition in four routine databases from 2016-0701 to 2017 - 06 - 30. The complete year of 2015 served as control period. Data on length of stay, ICU admissions, age, gender, survival, G-DRGcodes and case weight originate from the hospital information system (ORBIS, AGFA HealthCare, Bonn, Germany). Data on comorbi","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":1,"excerpt":"[Pg 3 | Box: 352.4,71.0,102.9,526.7] ormation system (ANDOK, DATAPEC, Pliezhausen, Germany). The local dataset of the German Resuscitation registry provided all data recorded during the MET missions with or without cardiac arrest. In the intervention phase the IGS database (Philips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements. Aggregation o","id":"CHUNK-P003-001","page_number":3,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":2,"excerpt":"[Pg 3 | Box: 352.4,71.0,102.9,526.7] he key variable \"FALLNUMMER\" which was part of each dataset.","id":"CHUNK-P003-002","page_number":3,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":9003,"excerpt":"[Pg 3 | Cusp 3->4] ilips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements. Aggregation of databases was conducted by use of the key variable \"FALLNUMMER\" which was part of each dataset. Statistical analysis Data are presented as absolute number of patients with respective percentage per group or as parameter mean ± SD. For comparisons of interv","id":"CHUNK-P003-9003","page_number":3,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":[0.116,0.5551,0.8606,0.8701],"chunk_index":0,"excerpt":"Aggregation of databases was conducted by use of the key variable \"FALLNUMMER\" which was part of each dataset.","id":"GROUND-ITEM.Data_Aggregation_Key-P003","page_number":3,"source_type":"item_source_grounding","target_oid":"ITEM.Data_Aggregation_Key"},{"bounding_box":[0.116,0.5551,0.8606,0.8701],"chunk_index":0,"excerpt":"Aggregation of databases was conducted by use of the key variable \"FALLNUMMER\" which was part of each dataset.","id":"GROUND-ITEM.Data_Aggregation_Method-P003","page_number":3,"source_type":"item_source_grounding","target_oid":"ITEM.Data_Aggregation_Method"},{"bounding_box":[0.116,0.5551,0.8606,0.8701],"chunk_index":0,"excerpt":"the IGS database (Philips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements.","id":"GROUND-ITEM.IGS_Deployment-P003","page_number":3,"source_type":"item_source_grounding","target_oid":"ITEM.IGS_Deployment"},{"bounding_box":[0.116,0.5551,0.8606,0.8701],"chunk_index":0,"excerpt":"Deployment of the IGS was accompanied by data acquisition in four routine databases from 2016-0701 to 2017 - 06 - 30.","id":"GROUND-ITEM.Intelligent Guardian Solution (IGS) Deployment-P003","page_number":3,"source_type":"item_source_grounding","target_oid":"ITEM.Intelligent Guardian Solution (IGS) Deployment"},{"bounding_box":[0.116,0.5551,0.8606,0.8701],"chunk_index":0,"excerpt":"the IGS database (Philips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements.","id":"GROUND-ITEM.MEWS (Modified Early Warning Score)-P003","page_number":3,"source_type":"item_source_grounding","target_oid":"ITEM.MEWS (Modified Early Warning Score)"},{"bounding_box":[0.116,0.5551,0.8606,0.8701],"chunk_index":0,"excerpt":"the IGS database (Philips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements.","id":"GROUND-ITEM.Physiologic Parameters-P003","page_number":3,"source_type":"item_source_grounding","target_oid":"ITEM.Physiologic Parameters"},{"bounding_box":[0.116,0.5551,0.8606,0.8701],"chunk_index":0,"excerpt":"the IGS database (Philips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements","id":"GROUND-ITEM.Physiologic_Parameters-P003","page_number":3,"source_type":"item_source_grounding","target_oid":"ITEM.Physiologic_Parameters"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 4 | Box: 731.5,71.0,443.3,526.8] Data are presented as absolute number of patients with respective percentage per group or as parameter mean ± SD. For comparisons of interval-scaled variables between the observation periods, two tailed, unpaired t-tests were performed. Levene's test was used to check these variables for Gaussian distribution. Nonparametric between group testing was achieved wi","id":"CHUNK-P004-000","page_number":4,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 4 | Box: 768.3,71.2,758.9,153.8] Statistical analysis","id":"CHUNK-P004-000","page_number":4,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":1,"excerpt":"[Pg 4 | Box: 731.5,71.0,443.3,526.8] ditionally, the chi-square test or Fisher's exact test was applied to nominal-scaled data. To address the fact that patient condition was significantly poorer during the intervention period e.g. in terms of DRGcase weight , comorbidity, and surgical complexity as indicated by duration of surgery, statistical comparisons between the observation intervals were co","id":"CHUNK-P004-001","page_number":4,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":null,"chunk_index":2,"excerpt":"[Pg 4 | Box: 731.5,71.0,443.3,526.8] G case weight as a statistical confounder . SPSS software (IBM SPSS statistics, version 24.0.0.1, Armonk, NY, USA) was used for all calculations. In all statistical comparisons, significance was accepted with an error probability of p < 0.05.","id":"CHUNK-P004-002","page_number":4,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},{"bounding_box":[0.3202,0.3833,0.453,0.4012],"chunk_index":0,"excerpt":"DRGcase weight as a statistical confounder","id":"GROUND-ITEM.ABW-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.ABW"},{"bounding_box":[0.3202,0.3833,0.453,0.4012],"chunk_index":0,"excerpt":"DRGcase weight as a statistical confounder","id":"GROUND-ITEM.BMI-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.BMI"},{"bounding_box":[0.3202,0.3833,0.453,0.4012],"chunk_index":0,"excerpt":"DRGcase weight as a statistical confounder","id":"GROUND-ITEM.BSA-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.BSA"},{"bounding_box":[0.3202,0.3833,0.453,0.4012],"chunk_index":0,"excerpt":"DRGcase weight as a statistical confounder","id":"GROUND-ITEM.BSA_DUBOIS-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.BSA_DUBOIS"},{"bounding_box":[0.116,0.0764,0.8608,0.4403],"chunk_index":0,"excerpt":"comorbidity, and surgical complexity","id":"GROUND-ITEM.Comorbidity-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.Comorbidity"},{"bounding_box":[0.116,0.0764,0.8608,0.4403],"chunk_index":0,"excerpt":"...statistical comparisons between the observation intervals were completed regarding the respective G-DRG case weight, comorbidity, and surgical complexity...","id":"GROUND-ITEM.Comorbidity_Score-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.Comorbidity_Score"},{"bounding_box":[0.116,0.0764,0.8608,0.4403],"chunk_index":0,"excerpt":"statistical comparisons between the observation intervals were completed regarding the respective G-DRG case weight as a statistical confounder","id":"GROUND-ITEM.Confounding_Factor_Complexity-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.Confounding_Factor_Complexity"},{"bounding_box":[0.3202,0.3833,0.453,0.4012],"chunk_index":0,"excerpt":"DRGcase weight as a statistical confounder","id":"GROUND-ITEM.DRG Case Weight-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.DRG Case Weight"},{"bounding_box":[0.116,0.0764,0.8608,0.4403],"chunk_index":0,"excerpt":"...statistical comparisons between the observation intervals were completed regarding the respective G-DRG case weight as a statistical confounder...","id":"GROUND-ITEM.DRG_Case_Weight-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.DRG_Case_Weight"},{"bounding_box":[0.3202,0.3833,0.453,0.4012],"chunk_index":0,"excerpt":"DRGcase weight as a statistical confounder","id":"GROUND-ITEM.IBW-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.IBW"},{"bounding_box":[0.3202,0.3833,0.453,0.4012],"chunk_index":0,"excerpt":"DRGcase weight as a statistical confounder","id":"GROUND-ITEM.PCHG-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.PCHG"},{"bounding_box":[0.116,0.0764,0.8608,0.4403],"chunk_index":0,"excerpt":"To address the fact that patient condition was significantly poorer during the intervention period e.g. in terms of DRGcase weight , comorbidity, and surgical complexity as indicated by duration of surgery, statistical comparisons between the observation intervals were completed regarding the respective G-DRG case weight as a statistical confounder .","id":"GROUND-ITEM.Surgical Complexity Adjustment-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.Surgical Complexity Adjustment"},{"bounding_box":[0.116,0.0764,0.8608,0.4403],"chunk_index":0,"excerpt":"surgical complexity as indicated by duration of surgery","id":"GROUND-ITEM.Surgical_Complexity-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.Surgical_Complexity"}],"soa_visits":[{"form_oids":["FORM.AE","FORM.CM","FORM.DEMO","FORM.EG","FORM.EX","FORM.IC","FORM.IE","FORM.LB","FORM.MH","FORM.PE","FORM.VS"],"name":"Baseline / Day 1 Visit","oid":"SE.BASELINE","repeating":false,"type":"Scheduled"},{"form_oids":["FORM.AE","FORM.CM","FORM.DEMO","FORM.EG","FORM.IC","FORM.IE","FORM.LB","FORM.MH","FORM.PE","FORM.VS"],"name":"Screening Visit (Day -14 to Day -1)","oid":"SE.SCREENING","repeating":false,"type":"Scheduled"},{"form_oids":["FORM.AE","FORM.BS","FORM.CM","FORM.DS","FORM.EG","FORM.EX","FORM.LB","FORM.PE","FORM.PK","FORM.PR","FORM.VS"],"name":"On-Treatment Assessment Visit (Day 15)","oid":"SE.TREATMENT","repeating":true,"type":"Scheduled"},{"form_oids":["FORM.AE","FORM.CM","FORM.DEMO","FORM.EG","FORM.IC","FORM.IE","FORM.LB","FORM.MH","FORM.PE","FORM.VS"],"name":"Baseline Assessment","oid":"SE.V01","repeating":false,"type":"Scheduled"},{"form_oids":["FORM.AE","FORM.BS","FORM.CM","FORM.LB","FORM.PK","FORM.PR","FORM.VS"],"name":"Intervention Monitoring","oid":"SE.V02","repeating":false,"type":"Scheduled"}]},"format":"offidia-sovereign-study-dossier","generator":"G-Flow Makoto Sovereign Study Dossier Exporter","license":"MIT","links":{"form:FORM.AE":["item:ITEM.Deterioration_Detection_System","item:ITEM.MET_Activation_Trigger"],"form:FORM.BS":["item:ITEM.Comorbidity_Score","item:ITEM.DRG_Case_Weight","item:ITEM.MEWS","item:ITEM.MEWS_Trend","item:ITEM.Surgical_Complexity"],"form:FORM.CM":["item:ITEM.CYP3A4 Interaction Cautions","item:ITEM.Corticosteroid Restrictions","item:ITEM.Permitted Concomitant Medications","item:ITEM.Prohibited Concomitant Medications","item:ITEM.Washout Period"],"form:FORM.DEMO":["item:ITEM.AGE","item:ITEM.Age","item:ITEM.Sex"],"form:FORM.DS":["item:ITEM.Data_Aggregation_Method","item:ITEM.Informed_Consent_Status","item:ITEM.STUDYDY","item:ITEM.Study_Period_Assignment"],"form:FORM.EX":["item:ITEM.CUM_DOSE","item:ITEM.Confounding_Factor_Complexity","item:ITEM.DOSE_CALC","item:ITEM.Data_Aggregation_Key","item:ITEM.IGS_Deployment","item:ITEM.MET_Activation_Protocol","item:ITEM.RDI"],"form:FORM.IC":["item:ITEM.Informed Consent Status"],"form:FORM.IE":["item:ITEM.Inclusion Criteria"],"form:FORM.LB":["item:ITEM.MEWS (Modified Early Warning Score)","item:ITEM.Physiologic Parameters"],"form:FORM.MH":["item:ITEM.Comorbidity","item:ITEM.DRG Case Weight"],"form:FORM.PE":["item:ITEM.Comorbidity","item:ITEM.Surgical_Complexity"],"form:FORM.PK":["item:ITEM.N/A"],"form:FORM.PR":["item:ITEM.Intelligent Guardian Solution (IGS) Deployment","item:ITEM.Medical Emergency Team (MET) Activation","item:ITEM.Surgical Complexity Adjustment"],"form:FORM.VS":["item:ITEM.ABW","item:ITEM.BMI","item:ITEM.BSA","item:ITEM.BSA_DUBOIS","item:ITEM.IBW","item:ITEM.MEWS","item:ITEM.MEWS Score","item:ITEM.MEWS_Score","item:ITEM.PCHG","item:ITEM.Physiologic_Parameters"],"prov:GROUND-ITEM.ABW-P004":["item:ITEM.ABW"],"prov:GROUND-ITEM.AGE-P001":["item:ITEM.AGE"],"prov:GROUND-ITEM.Age-P001":["item:ITEM.Age"],"prov:GROUND-ITEM.BMI-P004":["item:ITEM.BMI"],"prov:GROUND-ITEM.BSA-P004":["item:ITEM.BSA"],"prov:GROUND-ITEM.BSA_DUBOIS-P004":["item:ITEM.BSA_DUBOIS"],"prov:GROUND-ITEM.CUM_DOSE-P002":["item:ITEM.CUM_DOSE"],"prov:GROUND-ITEM.CYP3A4 Interaction Cautions-P001":["item:ITEM.CYP3A4 Interaction Cautions"],"prov:GROUND-ITEM.Comorbidity-P004":["item:ITEM.Comorbidity"],"prov:GROUND-ITEM.Comorbidity_Score-P004":["item:ITEM.Comorbidity_Score"],"prov:GROUND-ITEM.Confounding_Factor_Complexity-P004":["item:ITEM.Confounding_Factor_Complexity"],"prov:GROUND-ITEM.Corticosteroid Restrictions-P001":["item:ITEM.Corticosteroid Restrictions"],"prov:GROUND-ITEM.DOSE_CALC-P002":["item:ITEM.DOSE_CALC"],"prov:GROUND-ITEM.DRG Case Weight-P004":["item:ITEM.DRG Case Weight"],"prov:GROUND-ITEM.DRG_Case_Weight-P004":["item:ITEM.DRG_Case_Weight"],"prov:GROUND-ITEM.Data_Aggregation_Key-P003":["item:ITEM.Data_Aggregation_Key"],"prov:GROUND-ITEM.Data_Aggregation_Method-P003":["item:ITEM.Data_Aggregation_Method"],"prov:GROUND-ITEM.Deterioration_Detection_System-P002":["item:ITEM.Deterioration_Detection_System"],"prov:GROUND-ITEM.IBW-P004":["item:ITEM.IBW"],"prov:GROUND-ITEM.IGS_Deployment-P003":["item:ITEM.IGS_Deployment"],"prov:GROUND-ITEM.Inclusion Criteria-P001":["item:ITEM.Inclusion Criteria"],"prov:GROUND-ITEM.Informed Consent Status-P001":["item:ITEM.Informed Consent Status"],"prov:GROUND-ITEM.Informed_Consent_Status-P001":["item:ITEM.Informed_Consent_Status"],"prov:GROUND-ITEM.Intelligent Guardian Solution (IGS) Deployment-P003":["item:ITEM.Intelligent Guardian Solution (IGS) Deployment"],"prov:GROUND-ITEM.MET_Activation_Protocol-P002":["item:ITEM.MET_Activation_Protocol"],"prov:GROUND-ITEM.MET_Activation_Trigger-P002":["item:ITEM.MET_Activation_Trigger"],"prov:GROUND-ITEM.MEWS (Modified Early Warning Score)-P003":["item:ITEM.MEWS (Modified Early Warning Score)"],"prov:GROUND-ITEM.MEWS Score-P002":["item:ITEM.MEWS Score"],"prov:GROUND-ITEM.MEWS-P002":["item:ITEM.MEWS"],"prov:GROUND-ITEM.MEWS_Score-P002":["item:ITEM.MEWS_Score"],"prov:GROUND-ITEM.MEWS_Trend-P002":["item:ITEM.MEWS_Trend"],"prov:GROUND-ITEM.Medical Emergency Team (MET) Activation-P002":["item:ITEM.Medical Emergency Team (MET) Activation"],"prov:GROUND-ITEM.N/A-P001":["item:ITEM.N/A"],"prov:GROUND-ITEM.PCHG-P004":["item:ITEM.PCHG"],"prov:GROUND-ITEM.Permitted Concomitant Medications-P001":["item:ITEM.Permitted Concomitant Medications"],"prov:GROUND-ITEM.Physiologic Parameters-P003":["item:ITEM.Physiologic Parameters"],"prov:GROUND-ITEM.Physiologic_Parameters-P003":["item:ITEM.Physiologic_Parameters"],"prov:GROUND-ITEM.Prohibited Concomitant Medications-P001":["item:ITEM.Prohibited Concomitant Medications"],"prov:GROUND-ITEM.RDI-P002":["item:ITEM.RDI"],"prov:GROUND-ITEM.STUDYDY-P001":["item:ITEM.STUDYDY"],"prov:GROUND-ITEM.Sex-P001":["item:ITEM.Sex"],"prov:GROUND-ITEM.Study_Period_Assignment-P002":["item:ITEM.Study_Period_Assignment"],"prov:GROUND-ITEM.Surgical Complexity Adjustment-P004":["item:ITEM.Surgical Complexity Adjustment"],"prov:GROUND-ITEM.Surgical_Complexity-P004":["item:ITEM.Surgical_Complexity"],"prov:GROUND-ITEM.Washout Period-P001":["item:ITEM.Washout Period"],"visit:SE.BASELINE":["form:FORM.AE","form:FORM.CM","form:FORM.DEMO","form:FORM.EG","form:FORM.EX","form:FORM.IC","form:FORM.IE","form:FORM.LB","form:FORM.MH","form:FORM.PE","form:FORM.VS"],"visit:SE.SCREENING":["form:FORM.AE","form:FORM.CM","form:FORM.DEMO","form:FORM.EG","form:FORM.IC","form:FORM.IE","form:FORM.LB","form:FORM.MH","form:FORM.PE","form:FORM.VS"],"visit:SE.TREATMENT":["form:FORM.AE","form:FORM.BS","form:FORM.CM","form:FORM.DS","form:FORM.EG","form:FORM.EX","form:FORM.LB","form:FORM.PE","form:FORM.PK","form:FORM.PR","form:FORM.VS"],"visit:SE.V01":["form:FORM.AE","form:FORM.CM","form:FORM.DEMO","form:FORM.EG","form:FORM.IC","form:FORM.IE","form:FORM.LB","form:FORM.MH","form:FORM.PE","form:FORM.VS"],"visit:SE.V02":["form:FORM.AE","form:FORM.BS","form:FORM.CM","form:FORM.LB","form:FORM.PK","form:FORM.PR","form:FORM.VS"]},"metrics":{"assessment_count":45,"edit_check_count":23,"form_count":15,"judge_critique_count":0,"link_count":142,"page_count":168,"provenance_count":79,"visit_count":5},"pages":[{"backlinks":[],"id":"page:overview","links":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.TREATMENT","visit:SE.V01","visit:SE.V02"],"properties":{"design_id":"NCT03461133_v2","lock_status":"LOCKED_FOR_INSPECTION","protocol_id":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"NCT03461133_v2 / 8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c","summary":"Compiled GFlow study design for NCT03461133 Benchmark.","title":"NCT03461133 Benchmark","type":"overview"},{"backlinks":[],"id":"check:EC.DELTA.WEIGHT_BSA_RECALC","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Longitudinal Weight Change >= 10% BSA & Dose Recalculation","oid":"EC.DELTA.WEIGHT_BSA_RECALC","query_message":"","severity":"Warning","target_item_oid":""},"subtitle":"EC.DELTA.WEIGHT_BSA_RECALC [Warning]","summary":"","title":"Longitudinal Weight Change >= 10% BSA & Dose Recalculation","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.AGE.AGE","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Age — Adult Clinical Trial Age Plausibility Bounds","oid":"EC.EXTREME.AGE.AGE","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.AGE.AGE [Error]","summary":"","title":"Age — Adult Clinical Trial Age Plausibility Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.BMI.BMI","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Body Mass Index (BMI, kg/m²) — Body Mass Index Physiological Extreme Check","oid":"EC.EXTREME.BMI.BMI","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.BMI.BMI [Error]","summary":"","title":"Body Mass Index (BMI, kg/m²) — Body Mass Index Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.BSA.BSA","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Body Surface Area - Mosteller (BSA, m²) — Body Surface Area Physiological Extreme Check","oid":"EC.EXTREME.BSA.BSA","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.BSA.BSA [Error]","summary":"","title":"Body Surface Area - Mosteller (BSA, m²) — Body Surface Area Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.BSA.BSA_DUBOIS","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Body Surface Area - DuBois (m²) — Body Surface Area Physiological Extreme Check","oid":"EC.EXTREME.BSA.BSA_DUBOIS","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.BSA.BSA_DUBOIS [Error]","summary":"","title":"Body Surface Area - DuBois (m²) — Body Surface Area Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.DOSE.CUM_DOSE","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Cumulative Administered Dose (mg) — Dosing & Exposure Quantitative Plausibility Bounds","oid":"EC.EXTREME.DOSE.CUM_DOSE","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.DOSE.CUM_DOSE [Error]","summary":"","title":"Cumulative Administered Dose (mg) — Dosing & Exposure Quantitative Plausibility Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.DOSE.DOSE_CALC","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Protocol Calculated Target Dose (mg) — Dosing & Exposure Quantitative Plausibility Bounds","oid":"EC.EXTREME.DOSE.DOSE_CALC","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.DOSE.DOSE_CALC [Error]","summary":"","title":"Protocol Calculated Target Dose (mg) — Dosing & Exposure Quantitative Plausibility Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.DOSE.RDI","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Relative Dose Intensity (%) — Dosing & Exposure Quantitative Plausibility Bounds","oid":"EC.EXTREME.DOSE.RDI","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.DOSE.RDI [Error]","summary":"","title":"Relative Dose Intensity (%) — Dosing & Exposure Quantitative Plausibility Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.DOSE.SURGICAL_COMPLEXITY","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Surgical Complexity (Duration of Surgery) — Dosing & Exposure Quantitative Plausibility Bounds","oid":"EC.EXTREME.DOSE.SURGICAL_COMPLEXITY","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.DOSE.SURGICAL_COMPLEXITY [Error]","summary":"","title":"Surgical Complexity (Duration of Surgery) — Dosing & Exposure Quantitative Plausibility Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.DOSE.SURGICAL_COMPLEXITY_ADJUSTMENT","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Adjustment for surgical complexity via duration of surgery — Dosing & Exposure Quantitative Plausibility Bounds","oid":"EC.EXTREME.DOSE.SURGICAL_COMPLEXITY_ADJUSTMENT","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.DOSE.SURGICAL_COMPLEXITY_ADJUSTMENT [Error]","summary":"","title":"Adjustment for surgical complexity via duration of surgery — Dosing & Exposure Quantitative Plausibility Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.SCALE.COMORBIDITY_SCORE","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Comorbidity score used for adjustment — Clinical Rating Scale Bounds","oid":"EC.EXTREME.SCALE.COMORBIDITY_SCORE","query_message":"","severity":"Warning","target_item_oid":""},"subtitle":"EC.EXTREME.SCALE.COMORBIDITY_SCORE [Warning]","summary":"","title":"Comorbidity score used for adjustment — Clinical Rating Scale Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.SCALE.MEWS","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Modified Early Warning Score — Clinical Rating Scale Bounds","oid":"EC.EXTREME.SCALE.MEWS","query_message":"","severity":"Warning","target_item_oid":""},"subtitle":"EC.EXTREME.SCALE.MEWS [Warning]","summary":"","title":"Modified Early Warning Score — Clinical Rating Scale Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.SCALE.MEWS_MODIFIED_EARLY_WARNING_SCOR","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Modified Early Warning Score — Clinical Rating Scale Bounds","oid":"EC.EXTREME.SCALE.MEWS_MODIFIED_EARLY_WARNING_SCOR","query_message":"","severity":"Warning","target_item_oid":""},"subtitle":"EC.EXTREME.SCALE.MEWS_MODIFIED_EARLY_WARNING_SCOR [Warning]","summary":"","title":"Modified Early Warning Score — Clinical Rating Scale Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.SCALE.MEWS_SCORE","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Modified Early Warning Score — Clinical Rating Scale Bounds","oid":"EC.EXTREME.SCALE.MEWS_SCORE","query_message":"","severity":"Warning","target_item_oid":""},"subtitle":"EC.EXTREME.SCALE.MEWS_SCORE [Warning]","summary":"","title":"Modified Early Warning Score — Clinical Rating Scale Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.SCALE.MEWS_TREND","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Temporal direction of the MEWS score — Clinical Rating Scale Bounds","oid":"EC.EXTREME.SCALE.MEWS_TREND","query_message":"","severity":"Warning","target_item_oid":""},"subtitle":"EC.EXTREME.SCALE.MEWS_TREND [Warning]","summary":"","title":"Temporal direction of the MEWS score — Clinical Rating Scale Bounds","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.WEIGHT.ABW","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Adjusted Body Weight (ABW, kg) — Body Weight Physiological Extreme Check","oid":"EC.EXTREME.WEIGHT.ABW","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.WEIGHT.ABW [Error]","summary":"","title":"Adjusted Body Weight (ABW, kg) — Body Weight Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.WEIGHT.DRG_CASE_WEIGHT","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"DRG Case Weight — Body Weight Physiological Extreme Check","oid":"EC.EXTREME.WEIGHT.DRG_CASE_WEIGHT","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.WEIGHT.DRG_CASE_WEIGHT [Error]","summary":"","title":"DRG Case Weight — Body Weight Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.EXTREME.WEIGHT.IBW","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Ideal Body Weight - Devine (IBW, kg) — Body Weight Physiological Extreme Check","oid":"EC.EXTREME.WEIGHT.IBW","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.EXTREME.WEIGHT.IBW [Error]","summary":"","title":"Ideal Body Weight - Devine (IBW, kg) — Body Weight Physiological Extreme Check","type":"edit_check"},{"backlinks":[],"id":"check:EC.RECON.AE_CONMED_LINK","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Adverse Event Concomitant Medication Reconciliation","oid":"EC.RECON.AE_CONMED_LINK","query_message":"","severity":"Warning","target_item_oid":""},"subtitle":"EC.RECON.AE_CONMED_LINK [Warning]","summary":"","title":"Adverse Event Concomitant Medication Reconciliation","type":"edit_check"},{"backlinks":[],"id":"check:EC.RECON.CS_LAB_REQUIRES_AE","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Clinically Significant Lab Abnormality to AE Reconciliation","oid":"EC.RECON.CS_LAB_REQUIRES_AE","query_message":"","severity":"Warning","target_item_oid":""},"subtitle":"EC.RECON.CS_LAB_REQUIRES_AE [Warning]","summary":"","title":"Clinically Significant Lab Abnormality to AE Reconciliation","type":"edit_check"},{"backlinks":[],"id":"check:EC.RECON.ELIGIBILITY_DOSE_RELEASE","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Eligibility Confirmation Prior to Study Dosing","oid":"EC.RECON.ELIGIBILITY_DOSE_RELEASE","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.RECON.ELIGIBILITY_DOSE_RELEASE [Error]","summary":"","title":"Eligibility Confirmation Prior to Study Dosing","type":"edit_check"},{"backlinks":[],"id":"check:EC.TIME.IC_BEFORE_PROCEDURES","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Informed Consent Prior to Study Procedures (BIMO Chronology)","oid":"EC.TIME.IC_BEFORE_PROCEDURES","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.TIME.IC_BEFORE_PROCEDURES [Error]","summary":"","title":"Informed Consent Prior to Study Procedures (BIMO Chronology)","type":"edit_check"},{"backlinks":[],"id":"check:EC.TIME.NO_EVENTS_AFTER_DISPOSITION","links":[],"properties":{"expression":"","form_oid":"","kind":"edit_check","name":"Post-Discontinuation / Death Chronology Guard","oid":"EC.TIME.NO_EVENTS_AFTER_DISPOSITION","query_message":"","severity":"Error","target_item_oid":""},"subtitle":"EC.TIME.NO_EVENTS_AFTER_DISPOSITION [Error]","summary":"","title":"Post-Discontinuation / Death Chronology Guard","type":"edit_check"},{"backlinks":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.TREATMENT","visit:SE.V01","visit:SE.V02"],"id":"form:FORM.AE","links":["item:ITEM.Deterioration_Detection_System","item:ITEM.MET_Activation_Trigger"],"properties":{"domain":"AE","item_count":2,"item_oids":["ITEM.Deterioration_Detection_System","ITEM.MET_Activation_Trigger"],"name":"Adverse Events","oid":"FORM.AE"},"subtitle":"FORM.AE (AE)","summary":"SDTM domain AE eCRF form containing 2 assessments.","title":"Adverse Events","type":"form"},{"backlinks":["visit:SE.TREATMENT","visit:SE.V02"],"id":"form:FORM.BS","links":["item:ITEM.Comorbidity_Score","item:ITEM.DRG_Case_Weight","item:ITEM.MEWS","item:ITEM.MEWS_Trend","item:ITEM.Surgical_Complexity"],"properties":{"domain":"BS","item_count":5,"item_oids":["ITEM.Comorbidity_Score","ITEM.DRG_Case_Weight","ITEM.MEWS","ITEM.MEWS_Trend","ITEM.Surgical_Complexity"],"name":"Biomarkers","oid":"FORM.BS"},"subtitle":"FORM.BS (BS)","summary":"SDTM domain BS eCRF form containing 5 assessments.","title":"Biomarkers","type":"form"},{"backlinks":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.TREATMENT","visit:SE.V01","visit:SE.V02"],"id":"form:FORM.CM","links":["item:ITEM.CYP3A4 Interaction Cautions","item:ITEM.Corticosteroid Restrictions","item:ITEM.Permitted Concomitant Medications","item:ITEM.Prohibited Concomitant Medications","item:ITEM.Washout Period"],"properties":{"domain":"CM","item_count":5,"item_oids":["ITEM.CYP3A4 Interaction Cautions","ITEM.Corticosteroid Restrictions","ITEM.Permitted Concomitant Medications","ITEM.Prohibited Concomitant Medications","ITEM.Washout Period"],"name":"Concomitant Medications","oid":"FORM.CM"},"subtitle":"FORM.CM (CM)","summary":"SDTM domain CM eCRF form containing 5 assessments.","title":"Concomitant Medications","type":"form"},{"backlinks":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.V01"],"id":"form:FORM.DEMO","links":["item:ITEM.AGE","item:ITEM.Age","item:ITEM.Sex"],"properties":{"domain":"DEMO","item_count":3,"item_oids":["ITEM.AGE","ITEM.Age","ITEM.Sex"],"name":"Demographics","oid":"FORM.DEMO"},"subtitle":"FORM.DEMO (DEMO)","summary":"SDTM domain DEMO eCRF form containing 3 assessments.","title":"Demographics","type":"form"},{"backlinks":["visit:SE.TREATMENT"],"id":"form:FORM.DS","links":["item:ITEM.Data_Aggregation_Method","item:ITEM.Informed_Consent_Status","item:ITEM.STUDYDY","item:ITEM.Study_Period_Assignment"],"properties":{"domain":"DS","item_count":4,"item_oids":["ITEM.Data_Aggregation_Method","ITEM.Informed_Consent_Status","ITEM.STUDYDY","ITEM.Study_Period_Assignment"],"name":"Disposition","oid":"FORM.DS"},"subtitle":"FORM.DS (DS)","summary":"SDTM domain DS eCRF form containing 4 assessments.","title":"Disposition","type":"form"},{"backlinks":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.TREATMENT","visit:SE.V01"],"id":"form:FORM.EG","links":[],"properties":{"domain":"EG","item_count":0,"item_oids":[],"name":"Electrocardiogram","oid":"FORM.EG"},"subtitle":"FORM.EG (EG)","summary":"SDTM domain EG eCRF form containing 0 assessments.","title":"Electrocardiogram","type":"form"},{"backlinks":["visit:SE.BASELINE","visit:SE.TREATMENT"],"id":"form:FORM.EX","links":["item:ITEM.CUM_DOSE","item:ITEM.Confounding_Factor_Complexity","item:ITEM.DOSE_CALC","item:ITEM.Data_Aggregation_Key","item:ITEM.IGS_Deployment","item:ITEM.MET_Activation_Protocol","item:ITEM.RDI"],"properties":{"domain":"EX","item_count":7,"item_oids":["ITEM.CUM_DOSE","ITEM.Confounding_Factor_Complexity","ITEM.DOSE_CALC","ITEM.Data_Aggregation_Key","ITEM.IGS_Deployment","ITEM.MET_Activation_Protocol","ITEM.RDI"],"name":"Exposure","oid":"FORM.EX"},"subtitle":"FORM.EX (EX)","summary":"SDTM domain EX eCRF form containing 7 assessments.","title":"Exposure","type":"form"},{"backlinks":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.V01"],"id":"form:FORM.IC","links":["item:ITEM.Informed Consent Status"],"properties":{"domain":"IC","item_count":1,"item_oids":["ITEM.Informed Consent Status"],"name":"Informed Consent","oid":"FORM.IC"},"subtitle":"FORM.IC (IC)","summary":"SDTM domain IC eCRF form containing 1 assessments.","title":"Informed Consent","type":"form"},{"backlinks":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.V01"],"id":"form:FORM.IE","links":["item:ITEM.Inclusion Criteria"],"properties":{"domain":"IE","item_count":1,"item_oids":["ITEM.Inclusion Criteria"],"name":"Inclusion/Exclusion Criteria","oid":"FORM.IE"},"subtitle":"FORM.IE (IE)","summary":"SDTM domain IE eCRF form containing 1 assessments.","title":"Inclusion/Exclusion Criteria","type":"form"},{"backlinks":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.TREATMENT","visit:SE.V01","visit:SE.V02"],"id":"form:FORM.LB","links":["item:ITEM.MEWS (Modified Early Warning Score)","item:ITEM.Physiologic Parameters"],"properties":{"domain":"LB","item_count":2,"item_oids":["ITEM.MEWS (Modified Early Warning Score)","ITEM.Physiologic Parameters"],"name":"Laboratory Findings","oid":"FORM.LB"},"subtitle":"FORM.LB (LB)","summary":"SDTM domain LB eCRF form containing 2 assessments.","title":"Laboratory Findings","type":"form"},{"backlinks":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.V01"],"id":"form:FORM.MH","links":["item:ITEM.Comorbidity","item:ITEM.DRG Case Weight"],"properties":{"domain":"MH","item_count":2,"item_oids":["ITEM.Comorbidity","ITEM.DRG Case Weight"],"name":"Medical History","oid":"FORM.MH"},"subtitle":"FORM.MH (MH)","summary":"SDTM domain MH eCRF form containing 2 assessments.","title":"Medical History","type":"form"},{"backlinks":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.TREATMENT","visit:SE.V01"],"id":"form:FORM.PE","links":["item:ITEM.Comorbidity","item:ITEM.Surgical_Complexity"],"properties":{"domain":"PE","item_count":2,"item_oids":["ITEM.Comorbidity","ITEM.Surgical_Complexity"],"name":"Physical Examination","oid":"FORM.PE"},"subtitle":"FORM.PE (PE)","summary":"SDTM domain PE eCRF form containing 2 assessments.","title":"Physical Examination","type":"form"},{"backlinks":["visit:SE.TREATMENT","visit:SE.V02"],"id":"form:FORM.PK","links":["item:ITEM.N/A"],"properties":{"domain":"PK","item_count":1,"item_oids":["ITEM.N/A"],"name":"Pharmacokinetics","oid":"FORM.PK"},"subtitle":"FORM.PK (PK)","summary":"SDTM domain PK eCRF form containing 1 assessments.","title":"Pharmacokinetics","type":"form"},{"backlinks":["visit:SE.TREATMENT","visit:SE.V02"],"id":"form:FORM.PR","links":["item:ITEM.Intelligent Guardian Solution (IGS) Deployment","item:ITEM.Medical Emergency Team (MET) Activation","item:ITEM.Surgical Complexity Adjustment"],"properties":{"domain":"PR","item_count":3,"item_oids":["ITEM.Intelligent Guardian Solution (IGS) Deployment","ITEM.Medical Emergency Team (MET) Activation","ITEM.Surgical Complexity Adjustment"],"name":"Procedures","oid":"FORM.PR"},"subtitle":"FORM.PR (PR)","summary":"SDTM domain PR eCRF form containing 3 assessments.","title":"Procedures","type":"form"},{"backlinks":["visit:SE.BASELINE","visit:SE.SCREENING","visit:SE.TREATMENT","visit:SE.V01","visit:SE.V02"],"id":"form:FORM.VS","links":["item:ITEM.ABW","item:ITEM.BMI","item:ITEM.BSA","item:ITEM.BSA_DUBOIS","item:ITEM.IBW","item:ITEM.MEWS","item:ITEM.MEWS Score","item:ITEM.MEWS_Score","item:ITEM.PCHG","item:ITEM.Physiologic_Parameters"],"properties":{"domain":"VS","item_count":10,"item_oids":["ITEM.ABW","ITEM.BMI","ITEM.BSA","ITEM.BSA_DUBOIS","ITEM.IBW","ITEM.MEWS","ITEM.MEWS Score","ITEM.MEWS_Score","ITEM.PCHG","ITEM.Physiologic_Parameters"],"name":"Vital Signs","oid":"FORM.VS"},"subtitle":"FORM.VS (VS)","summary":"SDTM domain VS eCRF form containing 10 assessments.","title":"Vital Signs","type":"form"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.ABW-P004"],"id":"item:ITEM.ABW","links":[],"properties":{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Adjusted Body Weight (ABW, kg)","oid":"ITEM.ABW","unit":"kg"},"subtitle":"ITEM.ABW (float)","summary":"Assessment item (float, unit: kg).","title":"Adjusted Body Weight (ABW, kg)","type":"assessment"},{"backlinks":["form:FORM.DEMO","prov:GROUND-ITEM.AGE-P001"],"id":"item:ITEM.AGE","links":[],"properties":{"data_type":"text","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Subject Age at Informed Consent (Years)","oid":"ITEM.AGE","unit":""},"subtitle":"ITEM.AGE (text)","summary":"Assessment item (text).","title":"Subject Age at Informed Consent (Years)","type":"assessment"},{"backlinks":["form:FORM.DEMO","prov:GROUND-ITEM.Age-P001"],"id":"item:ITEM.Age","links":[],"properties":{"data_type":"integer","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Age","oid":"ITEM.Age","unit":"years"},"subtitle":"ITEM.Age (integer)","summary":"Assessment item (integer, unit: years).","title":"Age","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.BMI-P004"],"id":"item:ITEM.BMI","links":[],"properties":{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Body Mass Index (BMI, kg/m²)","oid":"ITEM.BMI","unit":"kg/m²"},"subtitle":"ITEM.BMI (float)","summary":"Assessment item (float, unit: kg/m²).","title":"Body Mass Index (BMI, kg/m²)","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.BSA-P004"],"id":"item:ITEM.BSA","links":[],"properties":{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Body Surface Area - Mosteller (BSA, m²)","oid":"ITEM.BSA","unit":"m²"},"subtitle":"ITEM.BSA (float)","summary":"Assessment item (float, unit: m²).","title":"Body Surface Area - Mosteller (BSA, m²)","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.BSA_DUBOIS-P004"],"id":"item:ITEM.BSA_DUBOIS","links":[],"properties":{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Body Surface Area - DuBois (m²)","oid":"ITEM.BSA_DUBOIS","unit":"m²"},"subtitle":"ITEM.BSA_DUBOIS (float)","summary":"Assessment item (float, unit: m²).","title":"Body Surface Area - DuBois (m²)","type":"assessment"},{"backlinks":["form:FORM.EX","prov:GROUND-ITEM.CUM_DOSE-P002"],"id":"item:ITEM.CUM_DOSE","links":[],"properties":{"data_type":"float","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Cumulative Administered Dose (mg)","oid":"ITEM.CUM_DOSE","unit":"mg"},"subtitle":"ITEM.CUM_DOSE (float)","summary":"Assessment item (float, unit: mg).","title":"Cumulative Administered Dose (mg)","type":"assessment"},{"backlinks":["form:FORM.CM","prov:GROUND-ITEM.CYP3A4 Interaction Cautions-P001"],"id":"item:ITEM.CYP3A4 Interaction Cautions","links":[],"properties":{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"CYP3A4 Interaction Cautions","oid":"ITEM.CYP3A4 Interaction Cautions","unit":""},"subtitle":"ITEM.CYP3A4 Interaction Cautions (text)","summary":"Assessment item (text).","title":"CYP3A4 Interaction Cautions","type":"assessment"},{"backlinks":["form:FORM.MH","form:FORM.PE","prov:GROUND-ITEM.Comorbidity-P004"],"id":"item:ITEM.Comorbidity","links":[],"properties":{"data_type":"text","form_oid":"FORM.MH","form_oids":["FORM.MH","FORM.PE"],"name":"Comorbidity","oid":"ITEM.Comorbidity","unit":""},"subtitle":"ITEM.Comorbidity (text)","summary":"Assessment item (text).","title":"Comorbidity","type":"assessment"},{"backlinks":["form:FORM.BS","prov:GROUND-ITEM.Comorbidity_Score-P004"],"id":"item:ITEM.Comorbidity_Score","links":[],"properties":{"data_type":"integer","form_oid":"FORM.BS","form_oids":["FORM.BS"],"name":"Comorbidity score used for adjustment","oid":"ITEM.Comorbidity_Score","unit":"points"},"subtitle":"ITEM.Comorbidity_Score (integer)","summary":"Assessment item (integer, unit: points).","title":"Comorbidity score used for adjustment","type":"assessment"},{"backlinks":["form:FORM.EX","prov:GROUND-ITEM.Confounding_Factor_Complexity-P004"],"id":"item:ITEM.Confounding_Factor_Complexity","links":[],"properties":{"data_type":"integer","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Adjustment for surgical complexity","oid":"ITEM.Confounding_Factor_Complexity","unit":"mg"},"subtitle":"ITEM.Confounding_Factor_Complexity (integer)","summary":"Assessment item (integer, unit: mg).","title":"Adjustment for surgical complexity","type":"assessment"},{"backlinks":["form:FORM.CM","prov:GROUND-ITEM.Corticosteroid Restrictions-P001"],"id":"item:ITEM.Corticosteroid Restrictions","links":[],"properties":{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Corticosteroid Restrictions","oid":"ITEM.Corticosteroid Restrictions","unit":""},"subtitle":"ITEM.Corticosteroid Restrictions (text)","summary":"Assessment item (text).","title":"Corticosteroid Restrictions","type":"assessment"},{"backlinks":["form:FORM.EX","prov:GROUND-ITEM.DOSE_CALC-P002"],"id":"item:ITEM.DOSE_CALC","links":[],"properties":{"data_type":"float","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Protocol Calculated Target Dose (mg)","oid":"ITEM.DOSE_CALC","unit":"mg"},"subtitle":"ITEM.DOSE_CALC (float)","summary":"Assessment item (float, unit: mg).","title":"Protocol Calculated Target Dose (mg)","type":"assessment"},{"backlinks":["form:FORM.MH","prov:GROUND-ITEM.DRG Case Weight-P004"],"id":"item:ITEM.DRG Case Weight","links":[],"properties":{"data_type":"text","form_oid":"FORM.MH","form_oids":["FORM.MH"],"name":"DRG Case Weight","oid":"ITEM.DRG Case Weight","unit":""},"subtitle":"ITEM.DRG Case Weight (text)","summary":"Assessment item (text).","title":"DRG Case Weight","type":"assessment"},{"backlinks":["form:FORM.BS","prov:GROUND-ITEM.DRG_Case_Weight-P004"],"id":"item:ITEM.DRG_Case_Weight","links":[],"properties":{"data_type":"float","form_oid":"FORM.BS","form_oids":["FORM.BS"],"name":"G-DRG case weight used as a statistical confounder","oid":"ITEM.DRG_Case_Weight","unit":"kg"},"subtitle":"ITEM.DRG_Case_Weight (float)","summary":"Assessment item (float, unit: kg).","title":"G-DRG case weight used as a statistical confounder","type":"assessment"},{"backlinks":["form:FORM.EX","prov:GROUND-ITEM.Data_Aggregation_Key-P003"],"id":"item:ITEM.Data_Aggregation_Key","links":[],"properties":{"data_type":"text","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Unique identifier for data linkage","oid":"ITEM.Data_Aggregation_Key","unit":""},"subtitle":"ITEM.Data_Aggregation_Key (text)","summary":"Assessment item (text).","title":"Unique identifier for data linkage","type":"assessment"},{"backlinks":["form:FORM.DS","prov:GROUND-ITEM.Data_Aggregation_Method-P003"],"id":"item:ITEM.Data_Aggregation_Method","links":[],"properties":{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"Method of data aggregation across clinical databases","oid":"ITEM.Data_Aggregation_Method","unit":""},"subtitle":"ITEM.Data_Aggregation_Method (text)","summary":"Assessment item (text).","title":"Method of data aggregation across clinical databases","type":"assessment"},{"backlinks":["form:FORM.AE","prov:GROUND-ITEM.Deterioration_Detection_System-P002"],"id":"item:ITEM.Deterioration_Detection_System","links":[],"properties":{"data_type":"text","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"System for detecting patient deterioration","oid":"ITEM.Deterioration_Detection_System","unit":""},"subtitle":"ITEM.Deterioration_Detection_System (text)","summary":"Assessment item (text).","title":"System for detecting patient deterioration","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.IBW-P004"],"id":"item:ITEM.IBW","links":[],"properties":{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Ideal Body Weight - Devine (IBW, kg)","oid":"ITEM.IBW","unit":"kg"},"subtitle":"ITEM.IBW (float)","summary":"Assessment item (float, unit: kg).","title":"Ideal Body Weight - Devine (IBW, kg)","type":"assessment"},{"backlinks":["form:FORM.EX","prov:GROUND-ITEM.IGS_Deployment-P003"],"id":"item:ITEM.IGS_Deployment","links":[],"properties":{"data_type":"text","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Implementation of the IGS monitoring system","oid":"ITEM.IGS_Deployment","unit":""},"subtitle":"ITEM.IGS_Deployment (text)","summary":"Assessment item (text).","title":"Implementation of the IGS monitoring system","type":"assessment"},{"backlinks":["form:FORM.IE","prov:GROUND-ITEM.Inclusion Criteria-P001"],"id":"item:ITEM.Inclusion Criteria","links":[],"properties":{"data_type":"text","form_oid":"FORM.IE","form_oids":["FORM.IE"],"name":"Inclusion Criteria","oid":"ITEM.Inclusion Criteria","unit":""},"subtitle":"ITEM.Inclusion Criteria (text)","summary":"Assessment item (text).","title":"Inclusion Criteria","type":"assessment"},{"backlinks":["form:FORM.IC","prov:GROUND-ITEM.Informed Consent Status-P001"],"id":"item:ITEM.Informed Consent Status","links":[],"properties":{"data_type":"text","form_oid":"FORM.IC","form_oids":["FORM.IC"],"name":"Informed Consent Status","oid":"ITEM.Informed Consent Status","unit":""},"subtitle":"ITEM.Informed Consent Status (text)","summary":"Assessment item (text).","title":"Informed Consent Status","type":"assessment"},{"backlinks":["form:FORM.DS","prov:GROUND-ITEM.Informed_Consent_Status-P001"],"id":"item:ITEM.Informed_Consent_Status","links":[],"properties":{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"Status of individual informed consent","oid":"ITEM.Informed_Consent_Status","unit":""},"subtitle":"ITEM.Informed_Consent_Status (text)","summary":"Assessment item (text).","title":"Status of individual informed consent","type":"assessment"},{"backlinks":["form:FORM.PR","prov:GROUND-ITEM.Intelligent Guardian Solution (IGS) Deployment-P003"],"id":"item:ITEM.Intelligent Guardian Solution (IGS) Deployment","links":[],"properties":{"data_type":"text","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Deployment of the IGS monitoring system","oid":"ITEM.Intelligent Guardian Solution (IGS) Deployment","unit":""},"subtitle":"ITEM.Intelligent Guardian Solution (IGS) Deployment (text)","summary":"Assessment item (text).","title":"Deployment of the IGS monitoring system","type":"assessment"},{"backlinks":["form:FORM.EX","prov:GROUND-ITEM.MET_Activation_Protocol-P002"],"id":"item:ITEM.MET_Activation_Protocol","links":[],"properties":{"data_type":"integer","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Activation of the Medical Emergency Team","oid":"ITEM.MET_Activation_Protocol","unit":"mg"},"subtitle":"ITEM.MET_Activation_Protocol (integer)","summary":"Assessment item (integer, unit: mg).","title":"Activation of the Medical Emergency Team","type":"assessment"},{"backlinks":["form:FORM.AE","prov:GROUND-ITEM.MET_Activation_Trigger-P002"],"id":"item:ITEM.MET_Activation_Trigger","links":[],"properties":{"data_type":"text","form_oid":"FORM.AE","form_oids":["FORM.AE"],"name":"Trigger for Medical Emergency Team Activation","oid":"ITEM.MET_Activation_Trigger","unit":""},"subtitle":"ITEM.MET_Activation_Trigger (text)","summary":"Assessment item (text).","title":"Trigger for Medical Emergency Team Activation","type":"assessment"},{"backlinks":["form:FORM.BS","form:FORM.VS","prov:GROUND-ITEM.MEWS-P002"],"id":"item:ITEM.MEWS","links":[],"properties":{"data_type":"integer","form_oid":"FORM.BS","form_oids":["FORM.BS","FORM.VS"],"name":"Modified Early Warning Score","oid":"ITEM.MEWS","unit":"points"},"subtitle":"ITEM.MEWS (integer)","summary":"Assessment item (integer, unit: points).","title":"Modified Early Warning Score","type":"assessment"},{"backlinks":["form:FORM.LB","prov:GROUND-ITEM.MEWS (Modified Early Warning Score)-P003"],"id":"item:ITEM.MEWS (Modified Early Warning Score)","links":[],"properties":{"data_type":"integer","form_oid":"FORM.LB","form_oids":["FORM.LB"],"name":"Modified Early Warning Score","oid":"ITEM.MEWS (Modified Early Warning Score)","unit":"points"},"subtitle":"ITEM.MEWS (Modified Early Warning Score) (integer)","summary":"Assessment item (integer, unit: points).","title":"Modified Early Warning Score","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.MEWS Score-P002"],"id":"item:ITEM.MEWS Score","links":[],"properties":{"data_type":"text","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Modified Early Warning Score","oid":"ITEM.MEWS Score","unit":""},"subtitle":"ITEM.MEWS Score (text)","summary":"Assessment item (text).","title":"Modified Early Warning Score","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.MEWS_Score-P002"],"id":"item:ITEM.MEWS_Score","links":[],"properties":{"data_type":"integer","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Modified Early Warning Score","oid":"ITEM.MEWS_Score","unit":"points"},"subtitle":"ITEM.MEWS_Score (integer)","summary":"Assessment item (integer, unit: points).","title":"Modified Early Warning Score","type":"assessment"},{"backlinks":["form:FORM.BS","prov:GROUND-ITEM.MEWS_Trend-P002"],"id":"item:ITEM.MEWS_Trend","links":[],"properties":{"data_type":"integer","form_oid":"FORM.BS","form_oids":["FORM.BS"],"name":"Temporal direction of the MEWS score","oid":"ITEM.MEWS_Trend","unit":"points"},"subtitle":"ITEM.MEWS_Trend (integer)","summary":"Assessment item (integer, unit: points).","title":"Temporal direction of the MEWS score","type":"assessment"},{"backlinks":["form:FORM.PR","prov:GROUND-ITEM.Medical Emergency Team (MET) Activation-P002"],"id":"item:ITEM.Medical Emergency Team (MET) Activation","links":[],"properties":{"data_type":"integer","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Activation of the MET based on IGS notification","oid":"ITEM.Medical Emergency Team (MET) Activation","unit":"count"},"subtitle":"ITEM.Medical Emergency Team (MET) Activation (integer)","summary":"Assessment item (integer, unit: count).","title":"Activation of the MET based on IGS notification","type":"assessment"},{"backlinks":["form:FORM.PK","prov:GROUND-ITEM.N/A-P001"],"id":"item:ITEM.N/A","links":[],"properties":{"data_type":"integer","form_oid":"FORM.PK","form_oids":["FORM.PK"],"name":"No PK parameters identified in the provided protocol text.","oid":"ITEM.N/A","unit":"ng/mL"},"subtitle":"ITEM.N/A (integer)","summary":"Assessment item (integer, unit: ng/mL).","title":"No PK parameters identified in the provided protocol text.","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.PCHG-P004"],"id":"item:ITEM.PCHG","links":[],"properties":{"data_type":"float","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Percent Change from Baseline (%)","oid":"ITEM.PCHG","unit":"%"},"subtitle":"ITEM.PCHG (float)","summary":"Assessment item (float, unit: %).","title":"Percent Change from Baseline (%)","type":"assessment"},{"backlinks":["form:FORM.CM","prov:GROUND-ITEM.Permitted Concomitant Medications-P001"],"id":"item:ITEM.Permitted Concomitant Medications","links":[],"properties":{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Permitted Concomitant Medications","oid":"ITEM.Permitted Concomitant Medications","unit":""},"subtitle":"ITEM.Permitted Concomitant Medications (text)","summary":"Assessment item (text).","title":"Permitted Concomitant Medications","type":"assessment"},{"backlinks":["form:FORM.LB","prov:GROUND-ITEM.Physiologic Parameters-P003"],"id":"item:ITEM.Physiologic Parameters","links":[],"properties":{"data_type":"integer","form_oid":"FORM.LB","form_oids":["FORM.LB"],"name":"Individual physiologic parameters of all measurements","oid":"ITEM.Physiologic Parameters","unit":"mg/dL"},"subtitle":"ITEM.Physiologic Parameters (integer)","summary":"Assessment item (integer, unit: mg/dL).","title":"Individual physiologic parameters of all measurements","type":"assessment"},{"backlinks":["form:FORM.VS","prov:GROUND-ITEM.Physiologic_Parameters-P003"],"id":"item:ITEM.Physiologic_Parameters","links":[],"properties":{"data_type":"integer","form_oid":"FORM.VS","form_oids":["FORM.VS"],"name":"Individual physiologic parameters","oid":"ITEM.Physiologic_Parameters","unit":"mmHg"},"subtitle":"ITEM.Physiologic_Parameters (integer)","summary":"Assessment item (integer, unit: mmHg).","title":"Individual physiologic parameters","type":"assessment"},{"backlinks":["form:FORM.CM","prov:GROUND-ITEM.Prohibited Concomitant Medications-P001"],"id":"item:ITEM.Prohibited Concomitant Medications","links":[],"properties":{"data_type":"text","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Prohibited Concomitant Medications","oid":"ITEM.Prohibited Concomitant Medications","unit":""},"subtitle":"ITEM.Prohibited Concomitant Medications (text)","summary":"Assessment item (text).","title":"Prohibited Concomitant Medications","type":"assessment"},{"backlinks":["form:FORM.EX","prov:GROUND-ITEM.RDI-P002"],"id":"item:ITEM.RDI","links":[],"properties":{"data_type":"float","form_oid":"FORM.EX","form_oids":["FORM.EX"],"name":"Relative Dose Intensity (%)","oid":"ITEM.RDI","unit":"%"},"subtitle":"ITEM.RDI (float)","summary":"Assessment item (float, unit: %).","title":"Relative Dose Intensity (%)","type":"assessment"},{"backlinks":["form:FORM.DS","prov:GROUND-ITEM.STUDYDY-P001"],"id":"item:ITEM.STUDYDY","links":[],"properties":{"data_type":"integer","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"CDISC Study Day (--DY)","oid":"ITEM.STUDYDY","unit":"days"},"subtitle":"ITEM.STUDYDY (integer)","summary":"Assessment item (integer, unit: days).","title":"CDISC Study Day (--DY)","type":"assessment"},{"backlinks":["form:FORM.DEMO","prov:GROUND-ITEM.Sex-P001"],"id":"item:ITEM.Sex","links":[],"properties":{"data_type":"text","form_oid":"FORM.DEMO","form_oids":["FORM.DEMO"],"name":"Sex","oid":"ITEM.Sex","unit":""},"subtitle":"ITEM.Sex (text)","summary":"Assessment item (text).","title":"Sex","type":"assessment"},{"backlinks":["form:FORM.DS","prov:GROUND-ITEM.Study_Period_Assignment-P002"],"id":"item:ITEM.Study_Period_Assignment","links":[],"properties":{"data_type":"text","form_oid":"FORM.DS","form_oids":["FORM.DS"],"name":"Assignment to pre-intervention or intervention period","oid":"ITEM.Study_Period_Assignment","unit":""},"subtitle":"ITEM.Study_Period_Assignment (text)","summary":"Assessment item (text).","title":"Assignment to pre-intervention or intervention period","type":"assessment"},{"backlinks":["form:FORM.PR","prov:GROUND-ITEM.Surgical Complexity Adjustment-P004"],"id":"item:ITEM.Surgical Complexity Adjustment","links":[],"properties":{"data_type":"integer","form_oid":"FORM.PR","form_oids":["FORM.PR"],"name":"Adjustment for surgical complexity via duration of surgery","oid":"ITEM.Surgical Complexity Adjustment","unit":"days"},"subtitle":"ITEM.Surgical Complexity Adjustment (integer)","summary":"Assessment item (integer, unit: days).","title":"Adjustment for surgical complexity via duration of surgery","type":"assessment"},{"backlinks":["form:FORM.BS","form:FORM.PE","prov:GROUND-ITEM.Surgical_Complexity-P004"],"id":"item:ITEM.Surgical_Complexity","links":[],"properties":{"data_type":"integer","form_oid":"FORM.BS","form_oids":["FORM.BS","FORM.PE"],"name":"Surgical Complexity (Duration of Surgery)","oid":"ITEM.Surgical_Complexity","unit":"days"},"subtitle":"ITEM.Surgical_Complexity (integer)","summary":"Assessment item (integer, unit: days).","title":"Surgical Complexity (Duration of Surgery)","type":"assessment"},{"backlinks":["form:FORM.CM","prov:GROUND-ITEM.Washout Period-P001"],"id":"item:ITEM.Washout Period","links":[],"properties":{"data_type":"integer","form_oid":"FORM.CM","form_oids":["FORM.CM"],"name":"Washout Period","oid":"ITEM.Washout Period","unit":"days"},"subtitle":"ITEM.Washout Period (integer)","summary":"Assessment item (integer, unit: days).","title":"Washout Period","type":"assessment"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 680.7,70.9,673.1,93.5] Title:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 680.7,70.9,673.1,93.5] Title:","title":"PDF Page 1 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 641.4,71.8,631.9,521.4] Detection of deteriorating patients on peripheral surgical wards by an automated notification system","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 641.4,71.8,631.9,521.4] Detection of deteriorating patients on peripheral surgical wards by an automated notification system","title":"PDF Page 1 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 734.8,71.3,722.8,317.2] Study protocol and statistical analysis plan","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 734.8,71.3,722.8,317.2] Study protocol and statistical analysis plan","title":"PDF Page 1 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 565.5,71.6,532.4,265.0] Protocol code: DrePaSiNet Dresdner Patienten Sicherheits - Netzwerk","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 565.5,71.6,532.4,265.0] Protocol code: DrePaSiNet Dresdner Patienten Sicherheits - Netzwerk","title":"PDF Page 1 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 489.4,71.3,479.8,311.3] ClinicalTrials.gov ID: not yet assigned (by 2018-03-04)","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 489.4,71.3,479.8,311.3] ClinicalTrials.gov ID: not yet assigned (by 2018-03-04)","title":"PDF Page 1 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 475.8,71.6,466.4,213.9] IRB approval: EK DD 291072016","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 475.8,71.6,466.4,213.9] IRB approval: EK DD 291072016","title":"PDF Page 1 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 448.9,71.6,441.3,173.7] Protocol version: V1.0","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 448.9,71.6,441.3,173.7] Protocol version: V1.0","title":"PDF Page 1 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 435.6,71.6,428.0,159.9] Protocol date: 2015","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 435.6,71.6,428.0,159.9] Protocol date: 2015","title":"PDF Page 1 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 435.2,161.0,428.0,189.0] - 01 - 01","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 435.2,161.0,428.0,189.0] - 01 - 01","title":"PDF Page 1 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 395.3,71.8,385.8,152.6] Responsible Party:","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 395.3,71.8,385.8,152.6] Responsible Party:","title":"PDF Page 1 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 369.3,71.2,266.0,278.6] Prof. Dr. med. Axel R. Heller DEAA, MBA Klinik für Anästhesiologie und Intensivtherapie Universitätsklinikum Dresden Fetscherstr. 74 01307 Dresden, Germany","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 369.3,71.2,266.0,278.6] Prof. Dr. med. Axel R. Heller DEAA, MBA Klinik für Anästhesiologie und Intensivtherapie Universitätsklinikum Dresden Fetscherstr. 74 01307 Dresden, Germany","title":"PDF Page 1 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 1 | Box: 252.1,71.0,243.3,165.2] Axel.Heller@ukdd.de","id":"CHUNK-P001-000","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P001-000","summary":"[Pg 1 | Box: 252.1,71.0,243.3,165.2] Axel.Heller@ukdd.de","title":"PDF Page 1 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P001-9001","links":[],"properties":{"bounding_box":null,"chunk_index":9001,"excerpt":"[Pg 1 | Cusp 1->2] ocol date: 2015 - 01 - 01 Responsible Party: Prof. Dr. med. Axel R. Heller DEAA, MBA Klinik für Anästhesiologie und Intensivtherapie Universitätsklinikum Dresden Fetscherstr. 74 01307 Dresden, Germany Axel.Heller@ukdd.de Data collection After approval of the institutional review board (EK DD 291072016) data from four clinical routine databases were collected and analyzed over tw","id":"CHUNK-P001-9001","page_number":1,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P001-9001","summary":"[Pg 1 | Cusp 1->2] ocol date: 2015 - 01 - 01 Responsible Party: Prof. Dr. med. Axel R. Heller DEAA, MBA Klinik für Anästhesiologie und Intensivtherapie Universitätsklinikum Dresden Fetscherstr. 74 01307 Dresden, Germany Axel.Heller@ukdd.de Data collection After approval of the institutional review board (EK DD 291072016) data from four clinical routine databases were collected and analyzed over tw","title":"PDF Page 1 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 467.0,71.3,349.8,500.6] server connected to the hospital data network and to a paging server (Digitaler Anrufchanged.","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P002-000","summary":"[Pg 2 | Box: 467.0,71.3,349.8,500.6] server connected to the hospital data network and to a paging server (Digitaler Anrufchanged.","title":"PDF Page 2 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 730.7,71.7,721.8,150.9] Data collection","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P002-000","summary":"[Pg 2 | Box: 730.7,71.7,721.8,150.9] Data collection","title":"PDF Page 2 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 701.8,71.0,376.8,526.8] After approval of the institutional review board (EK DD 291072016) data from four clinical routine databases were collected and analyzed over two 12 months periods. Individual informed consent was waived by the IRB. On 2016 - 07 - 01 a Multiparameter Early Warning Score (MEWS) – based vital monitoring and paging system (Intelligent Guardian Solution (IGS), Phil","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P002-000","summary":"[Pg 2 | Box: 701.8,71.0,376.8,526.8] After approval of the institutional review board (EK DD 291072016) data from four clinical routine databases were collected and analyzed over two 12 months periods. Individual informed consent was waived by the IRB. On 2016 - 07 - 01 a Multiparameter Early Warning Score (MEWS) – based vital monitoring and paging system (Intelligent Guardian Solution (IGS), Phil","title":"PDF Page 2 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 321.8,71.7,310.7,166.6] Handling protocol","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P002-000","summary":"[Pg 2 | Box: 321.8,71.7,310.7,166.6] Handling protocol","title":"PDF Page 2 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 293.1,70.9,256.3,526.6] The handling and escalation/ de-escalation protocol for measurement intervals and devices is displayed in Figure 1 .","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P002-000","summary":"[Pg 2 | Box: 293.1,70.9,256.3,526.6] The handling and escalation/ de-escalation protocol for measurement intervals and devices is displayed in Figure 1 .","title":"PDF Page 2 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 2 | Box: 228.9,70.9,86.9,526.7] Text prompts on the spotcheck monitors directly advised the nurses according to the handling protocol. According to the protocol the density of measurements was adapted to the patient's condition. When the MEWS reached 7 or higher the surgical registrar was automatically paged by the system to take care for the deteriorating patient. It was to his discretion to ","id":"CHUNK-P002-000","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P002-000","summary":"[Pg 2 | Box: 228.9,70.9,86.9,526.7] Text prompts on the spotcheck monitors directly advised the nurses according to the handling protocol. According to the protocol the density of measurements was adapted to the patient's condition. When the MEWS reached 7 or higher the surgical registrar was automatically paged by the system to take care for the deteriorating patient. It was to his discretion to ","title":"PDF Page 2 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-001","links":[],"properties":{"bounding_box":null,"chunk_index":1,"excerpt":"[Pg 2 | Box: 701.8,71.0,376.8,526.8] on two surgical wards with 56 beds in total. Medical staff received intense training on the handling of the IGS before deployment over two months. All measurements from the monitors were transmitted via a wireless local area network to a central und Kommunikationsserver (DAKS), Siemens, Erlangen, Germany) for automated notification of the attending surgeon or t","id":"CHUNK-P002-001","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P002-001","summary":"[Pg 2 | Box: 701.8,71.0,376.8,526.8] on two surgical wards with 56 beds in total. Medical staff received intense training on the handling of the IGS before deployment over two months. All measurements from the monitors were transmitted via a wireless local area network to a central und Kommunikationsserver (DAKS), Siemens, Erlangen, Germany) for automated notification of the attending surgeon or t","title":"PDF Page 2 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-001","links":[],"properties":{"bounding_box":null,"chunk_index":1,"excerpt":"[Pg 2 | Box: 228.9,70.9,86.9,526.7] f an obviously life threatening condition, the MET could directly be called by a button on the monitor.","id":"CHUNK-P002-001","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P002-001","summary":"[Pg 2 | Box: 228.9,70.9,86.9,526.7] f an obviously life threatening condition, the MET could directly be called by a button on the monitor.","title":"PDF Page 2 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-002","links":[],"properties":{"bounding_box":null,"chunk_index":2,"excerpt":"[Pg 2 | Box: 701.8,71.0,376.8,526.8] via text message on custom DECT phones, including room, and bed number, as well as the present MEWS score and the time over which it","id":"CHUNK-P002-002","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P002-002","summary":"[Pg 2 | Box: 701.8,71.0,376.8,526.8] via text message on custom DECT phones, including room, and bed number, as well as the present MEWS score and the time over which it","title":"PDF Page 2 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P002-9002","links":[],"properties":{"bounding_box":null,"chunk_index":9002,"excerpt":"[Pg 2 | Cusp 2->3] e system to take care for the deteriorating patient. It was to his discretion to call the MET if necessary. In case of an obviously life threatening condition, the MET could directly be called by a button on the monitor. Figure 1 Flowchart for patient condition- adapted measurement, handling of IGS components, and communication. \u003c!-- 🖼️❌ Image not available. Please use `PdfPipel","id":"CHUNK-P002-9002","page_number":2,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P002-9002","summary":"[Pg 2 | Cusp 2->3] e system to take care for the deteriorating patient. It was to his discretion to call the MET if necessary. In case of an obviously life threatening condition, the MET could directly be called by a button on the monitor. Figure 1 Flowchart for patient condition- adapted measurement, handling of IGS components, and communication. \u003c!-- 🖼️❌ Image not available. Please use `PdfPipel","title":"PDF Page 2 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 421.0,71.2,404.0,473.4] Figure 1 Flowchart for patient condition- adapted measurement, handling of IGS components, and communication.","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 421.0,71.2,404.0,473.4] Figure 1 Flowchart for patient condition- adapted measurement, handling of IGS components, and communication.","title":"PDF Page 3 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 771.5,71.0,436.2,526.7] Figure 1 Flowchart for patient condition- adapted measurement, handling of IGS components, and communication. \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` -->","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 771.5,71.0,436.2,526.7] Figure 1 Flowchart for patient condition- adapted measurement, handling of IGS components, and communication. \u003c!-- 🖼️❌ Image not available. Please use `PdfPipelineOptions(generate_picture_images=True)` -->","title":"PDF Page 3 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 389.0,71.6,379.6,176.6] Database management","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 389.0,71.6,379.6,176.6] Database management","title":"PDF Page 3 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 3 | Box: 352.4,71.0,102.9,526.7] Deployment of the IGS was accompanied by data acquisition in four routine databases from 2016-0701 to 2017 - 06 - 30. The complete year of 2015 served as control period. Data on length of stay, ICU admissions, age, gender, survival, G-DRGcodes and case weight originate from the hospital information system (ORBIS, AGFA HealthCare, Bonn, Germany). Data on comorbi","id":"CHUNK-P003-000","page_number":3,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P003-000","summary":"[Pg 3 | Box: 352.4,71.0,102.9,526.7] Deployment of the IGS was accompanied by data acquisition in four routine databases from 2016-0701 to 2017 - 06 - 30. The complete year of 2015 served as control period. Data on length of stay, ICU admissions, age, gender, survival, G-DRGcodes and case weight originate from the hospital information system (ORBIS, AGFA HealthCare, Bonn, Germany). Data on comorbi","title":"PDF Page 3 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-001","links":[],"properties":{"bounding_box":null,"chunk_index":1,"excerpt":"[Pg 3 | Box: 352.4,71.0,102.9,526.7] ormation system (ANDOK, DATAPEC, Pliezhausen, Germany). The local dataset of the German Resuscitation registry provided all data recorded during the MET missions with or without cardiac arrest. In the intervention phase the IGS database (Philips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements. Aggregation o","id":"CHUNK-P003-001","page_number":3,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P003-001","summary":"[Pg 3 | Box: 352.4,71.0,102.9,526.7] ormation system (ANDOK, DATAPEC, Pliezhausen, Germany). The local dataset of the German Resuscitation registry provided all data recorded during the MET missions with or without cardiac arrest. In the intervention phase the IGS database (Philips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements. Aggregation o","title":"PDF Page 3 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-002","links":[],"properties":{"bounding_box":null,"chunk_index":2,"excerpt":"[Pg 3 | Box: 352.4,71.0,102.9,526.7] he key variable \"FALLNUMMER\" which was part of each dataset.","id":"CHUNK-P003-002","page_number":3,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P003-002","summary":"[Pg 3 | Box: 352.4,71.0,102.9,526.7] he key variable \"FALLNUMMER\" which was part of each dataset.","title":"PDF Page 3 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P003-9003","links":[],"properties":{"bounding_box":null,"chunk_index":9003,"excerpt":"[Pg 3 | Cusp 3->4] ilips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements. Aggregation of databases was conducted by use of the key variable \"FALLNUMMER\" which was part of each dataset. Statistical analysis Data are presented as absolute number of patients with respective percentage per group or as parameter mean ± SD. For comparisons of interv","id":"CHUNK-P003-9003","page_number":3,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P003-9003","summary":"[Pg 3 | Cusp 3->4] ilips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements. Aggregation of databases was conducted by use of the key variable \"FALLNUMMER\" which was part of each dataset. Statistical analysis Data are presented as absolute number of patients with respective percentage per group or as parameter mean ± SD. For comparisons of interv","title":"PDF Page 3 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P004-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 4 | Box: 731.5,71.0,443.3,526.8] Data are presented as absolute number of patients with respective percentage per group or as parameter mean ± SD. For comparisons of interval-scaled variables between the observation periods, two tailed, unpaired t-tests were performed. Levene's test was used to check these variables for Gaussian distribution. Nonparametric between group testing was achieved wi","id":"CHUNK-P004-000","page_number":4,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P004-000","summary":"[Pg 4 | Box: 731.5,71.0,443.3,526.8] Data are presented as absolute number of patients with respective percentage per group or as parameter mean ± SD. For comparisons of interval-scaled variables between the observation periods, two tailed, unpaired t-tests were performed. Levene's test was used to check these variables for Gaussian distribution. Nonparametric between group testing was achieved wi","title":"PDF Page 4 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P004-000","links":[],"properties":{"bounding_box":null,"chunk_index":0,"excerpt":"[Pg 4 | Box: 768.3,71.2,758.9,153.8] Statistical analysis","id":"CHUNK-P004-000","page_number":4,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P004-000","summary":"[Pg 4 | Box: 768.3,71.2,758.9,153.8] Statistical analysis","title":"PDF Page 4 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P004-001","links":[],"properties":{"bounding_box":null,"chunk_index":1,"excerpt":"[Pg 4 | Box: 731.5,71.0,443.3,526.8] ditionally, the chi-square test or Fisher's exact test was applied to nominal-scaled data. To address the fact that patient condition was significantly poorer during the intervention period e.g. in terms of DRGcase weight , comorbidity, and surgical complexity as indicated by duration of surgery, statistical comparisons between the observation intervals were co","id":"CHUNK-P004-001","page_number":4,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P004-001","summary":"[Pg 4 | Box: 731.5,71.0,443.3,526.8] ditionally, the chi-square test or Fisher's exact test was applied to nominal-scaled data. To address the fact that patient condition was significantly poorer during the intervention period e.g. in terms of DRGcase weight , comorbidity, and surgical complexity as indicated by duration of surgery, statistical comparisons between the observation intervals were co","title":"PDF Page 4 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:CHUNK-P004-002","links":[],"properties":{"bounding_box":null,"chunk_index":2,"excerpt":"[Pg 4 | Box: 731.5,71.0,443.3,526.8] G case weight as a statistical confounder . SPSS software (IBM SPSS statistics, version 24.0.0.1, Armonk, NY, USA) was used for all calculations. In all statistical comparisons, significance was accepted with an error probability of p < 0.05.","id":"CHUNK-P004-002","page_number":4,"source_type":"protocol_chunk","target_oid":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c"},"subtitle":"CHUNK-P004-002","summary":"[Pg 4 | Box: 731.5,71.0,443.3,526.8] G case weight as a statistical confounder . SPSS software (IBM SPSS statistics, version 24.0.0.1, Armonk, NY, USA) was used for all calculations. In all statistical comparisons, significance was accepted with an error probability of p < 0.05.","title":"PDF Page 4 (8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.ABW-P004","links":["item:ITEM.ABW"],"properties":{"bounding_box":[0.3202,0.3833,0.453,0.4012],"chunk_index":0,"excerpt":"DRGcase weight as a statistical confounder","id":"GROUND-ITEM.ABW-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.ABW"},"subtitle":"GROUND-ITEM.ABW-P004","summary":"DRGcase weight as a statistical confounder","title":"PDF Page 4 (ITEM.ABW)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.AGE-P001","links":["item:ITEM.AGE"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Individual informed consent was waived","id":"GROUND-ITEM.AGE-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.AGE"},"subtitle":"GROUND-ITEM.AGE-P001","summary":"Individual informed consent was waived","title":"PDF Page 1 (ITEM.AGE)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Age-P001","links":["item:ITEM.Age"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Not explicitly detailed in the provided text.","id":"GROUND-ITEM.Age-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Age"},"subtitle":"GROUND-ITEM.Age-P001","summary":"Not explicitly detailed in the provided text.","title":"PDF Page 1 (ITEM.Age)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.BMI-P004","links":["item:ITEM.BMI"],"properties":{"bounding_box":[0.3202,0.3833,0.453,0.4012],"chunk_index":0,"excerpt":"DRGcase weight as a statistical confounder","id":"GROUND-ITEM.BMI-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.BMI"},"subtitle":"GROUND-ITEM.BMI-P004","summary":"DRGcase weight as a statistical confounder","title":"PDF Page 4 (ITEM.BMI)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.BSA-P004","links":["item:ITEM.BSA"],"properties":{"bounding_box":[0.3202,0.3833,0.453,0.4012],"chunk_index":0,"excerpt":"DRGcase weight as a statistical confounder","id":"GROUND-ITEM.BSA-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.BSA"},"subtitle":"GROUND-ITEM.BSA-P004","summary":"DRGcase weight as a statistical confounder","title":"PDF Page 4 (ITEM.BSA)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.BSA_DUBOIS-P004","links":["item:ITEM.BSA_DUBOIS"],"properties":{"bounding_box":[0.3202,0.3833,0.453,0.4012],"chunk_index":0,"excerpt":"DRGcase weight as a statistical confounder","id":"GROUND-ITEM.BSA_DUBOIS-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.BSA_DUBOIS"},"subtitle":"GROUND-ITEM.BSA_DUBOIS-P004","summary":"DRGcase weight as a statistical confounder","title":"PDF Page 4 (ITEM.BSA_DUBOIS)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.CUM_DOSE-P002","links":["item:ITEM.CUM_DOSE"],"properties":{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"data from four clinical routine databases were collected and analyzed over two 12 months periods.","id":"GROUND-ITEM.CUM_DOSE-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.CUM_DOSE"},"subtitle":"GROUND-ITEM.CUM_DOSE-P002","summary":"data from four clinical routine databases were collected and analyzed over two 12 months periods.","title":"PDF Page 2 (ITEM.CUM_DOSE)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.CYP3A4 Interaction Cautions-P001","links":["item:ITEM.CYP3A4 Interaction Cautions"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No CYP3A4 or metabolic drug-drug interaction cautions are provided in the protocol text.","id":"GROUND-ITEM.CYP3A4 Interaction Cautions-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.CYP3A4 Interaction Cautions"},"subtitle":"GROUND-ITEM.CYP3A4 Interaction Cautions-P001","summary":"No CYP3A4 or metabolic drug-drug interaction cautions are provided in the protocol text.","title":"PDF Page 1 (ITEM.CYP3A4 Interaction Cautions)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Comorbidity-P004","links":["item:ITEM.Comorbidity"],"properties":{"bounding_box":[0.116,0.0764,0.8608,0.4403],"chunk_index":0,"excerpt":"comorbidity, and surgical complexity","id":"GROUND-ITEM.Comorbidity-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.Comorbidity"},"subtitle":"GROUND-ITEM.Comorbidity-P004","summary":"comorbidity, and surgical complexity","title":"PDF Page 4 (ITEM.Comorbidity)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Comorbidity_Score-P004","links":["item:ITEM.Comorbidity_Score"],"properties":{"bounding_box":[0.116,0.0764,0.8608,0.4403],"chunk_index":0,"excerpt":"...statistical comparisons between the observation intervals were completed regarding the respective G-DRG case weight, comorbidity, and surgical complexity...","id":"GROUND-ITEM.Comorbidity_Score-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.Comorbidity_Score"},"subtitle":"GROUND-ITEM.Comorbidity_Score-P004","summary":"...statistical comparisons between the observation intervals were completed regarding the respective G-DRG case weight, comorbidity, and surgical complexity...","title":"PDF Page 4 (ITEM.Comorbidity_Score)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Confounding_Factor_Complexity-P004","links":["item:ITEM.Confounding_Factor_Complexity"],"properties":{"bounding_box":[0.116,0.0764,0.8608,0.4403],"chunk_index":0,"excerpt":"statistical comparisons between the observation intervals were completed regarding the respective G-DRG case weight as a statistical confounder","id":"GROUND-ITEM.Confounding_Factor_Complexity-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.Confounding_Factor_Complexity"},"subtitle":"GROUND-ITEM.Confounding_Factor_Complexity-P004","summary":"statistical comparisons between the observation intervals were completed regarding the respective G-DRG case weight as a statistical confounder","title":"PDF Page 4 (ITEM.Confounding_Factor_Complexity)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Corticosteroid Restrictions-P001","links":["item:ITEM.Corticosteroid Restrictions"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No restrictions on corticosteroid use are mentioned in the provided protocol text.","id":"GROUND-ITEM.Corticosteroid Restrictions-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Corticosteroid Restrictions"},"subtitle":"GROUND-ITEM.Corticosteroid Restrictions-P001","summary":"No restrictions on corticosteroid use are mentioned in the provided protocol text.","title":"PDF Page 1 (ITEM.Corticosteroid Restrictions)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.DOSE_CALC-P002","links":["item:ITEM.DOSE_CALC"],"properties":{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"data from four clinical routine databases were collected and analyzed over two 12 months periods.","id":"GROUND-ITEM.DOSE_CALC-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.DOSE_CALC"},"subtitle":"GROUND-ITEM.DOSE_CALC-P002","summary":"data from four clinical routine databases were collected and analyzed over two 12 months periods.","title":"PDF Page 2 (ITEM.DOSE_CALC)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.DRG Case Weight-P004","links":["item:ITEM.DRG Case Weight"],"properties":{"bounding_box":[0.3202,0.3833,0.453,0.4012],"chunk_index":0,"excerpt":"DRGcase weight as a statistical confounder","id":"GROUND-ITEM.DRG Case Weight-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.DRG Case Weight"},"subtitle":"GROUND-ITEM.DRG Case Weight-P004","summary":"DRGcase weight as a statistical confounder","title":"PDF Page 4 (ITEM.DRG Case Weight)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.DRG_Case_Weight-P004","links":["item:ITEM.DRG_Case_Weight"],"properties":{"bounding_box":[0.116,0.0764,0.8608,0.4403],"chunk_index":0,"excerpt":"...statistical comparisons between the observation intervals were completed regarding the respective G-DRG case weight as a statistical confounder...","id":"GROUND-ITEM.DRG_Case_Weight-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.DRG_Case_Weight"},"subtitle":"GROUND-ITEM.DRG_Case_Weight-P004","summary":"...statistical comparisons between the observation intervals were completed regarding the respective G-DRG case weight as a statistical confounder...","title":"PDF Page 4 (ITEM.DRG_Case_Weight)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Data_Aggregation_Key-P003","links":["item:ITEM.Data_Aggregation_Key"],"properties":{"bounding_box":[0.116,0.5551,0.8606,0.8701],"chunk_index":0,"excerpt":"Aggregation of databases was conducted by use of the key variable \"FALLNUMMER\" which was part of each dataset.","id":"GROUND-ITEM.Data_Aggregation_Key-P003","page_number":3,"source_type":"item_source_grounding","target_oid":"ITEM.Data_Aggregation_Key"},"subtitle":"GROUND-ITEM.Data_Aggregation_Key-P003","summary":"Aggregation of databases was conducted by use of the key variable \"FALLNUMMER\" which was part of each dataset.","title":"PDF Page 3 (ITEM.Data_Aggregation_Key)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Data_Aggregation_Method-P003","links":["item:ITEM.Data_Aggregation_Method"],"properties":{"bounding_box":[0.116,0.5551,0.8606,0.8701],"chunk_index":0,"excerpt":"Aggregation of databases was conducted by use of the key variable \"FALLNUMMER\" which was part of each dataset.","id":"GROUND-ITEM.Data_Aggregation_Method-P003","page_number":3,"source_type":"item_source_grounding","target_oid":"ITEM.Data_Aggregation_Method"},"subtitle":"GROUND-ITEM.Data_Aggregation_Method-P003","summary":"Aggregation of databases was conducted by use of the key variable \"FALLNUMMER\" which was part of each dataset.","title":"PDF Page 3 (ITEM.Data_Aggregation_Method)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Deterioration_Detection_System-P002","links":["item:ITEM.Deterioration_Detection_System"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"An Early Warning System (EWS) via the IGS (Philips, Hamburg, Germany) tracks patient status.","id":"GROUND-ITEM.Deterioration_Detection_System-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.Deterioration_Detection_System"},"subtitle":"GROUND-ITEM.Deterioration_Detection_System-P002","summary":"An Early Warning System (EWS) via the IGS (Philips, Hamburg, Germany) tracks patient status.","title":"PDF Page 2 (ITEM.Deterioration_Detection_System)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.IBW-P004","links":["item:ITEM.IBW"],"properties":{"bounding_box":[0.3202,0.3833,0.453,0.4012],"chunk_index":0,"excerpt":"DRGcase weight as a statistical confounder","id":"GROUND-ITEM.IBW-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.IBW"},"subtitle":"GROUND-ITEM.IBW-P004","summary":"DRGcase weight as a statistical confounder","title":"PDF Page 4 (ITEM.IBW)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.IGS_Deployment-P003","links":["item:ITEM.IGS_Deployment"],"properties":{"bounding_box":[0.116,0.5551,0.8606,0.8701],"chunk_index":0,"excerpt":"the IGS database (Philips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements.","id":"GROUND-ITEM.IGS_Deployment-P003","page_number":3,"source_type":"item_source_grounding","target_oid":"ITEM.IGS_Deployment"},"subtitle":"GROUND-ITEM.IGS_Deployment-P003","summary":"the IGS database (Philips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements.","title":"PDF Page 3 (ITEM.IGS_Deployment)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Inclusion Criteria-P001","links":["item:ITEM.Inclusion Criteria"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Patients admitted to the two surgical wards (56 beds total).","id":"GROUND-ITEM.Inclusion Criteria-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Inclusion Criteria"},"subtitle":"GROUND-ITEM.Inclusion Criteria-P001","summary":"Patients admitted to the two surgical wards (56 beds total).","title":"PDF Page 1 (ITEM.Inclusion Criteria)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Informed Consent Status-P001","links":["item:ITEM.Informed Consent Status"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Individual informed consent was waived","id":"GROUND-ITEM.Informed Consent Status-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Informed Consent Status"},"subtitle":"GROUND-ITEM.Informed Consent Status-P001","summary":"Individual informed consent was waived","title":"PDF Page 1 (ITEM.Informed Consent Status)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Informed_Consent_Status-P001","links":["item:ITEM.Informed_Consent_Status"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Individual informed consent was waived by the IRB.","id":"GROUND-ITEM.Informed_Consent_Status-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Informed_Consent_Status"},"subtitle":"GROUND-ITEM.Informed_Consent_Status-P001","summary":"Individual informed consent was waived by the IRB.","title":"PDF Page 1 (ITEM.Informed_Consent_Status)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Intelligent Guardian Solution (IGS) Deployment-P003","links":["item:ITEM.Intelligent Guardian Solution (IGS) Deployment"],"properties":{"bounding_box":[0.116,0.5551,0.8606,0.8701],"chunk_index":0,"excerpt":"Deployment of the IGS was accompanied by data acquisition in four routine databases from 2016-0701 to 2017 - 06 - 30.","id":"GROUND-ITEM.Intelligent Guardian Solution (IGS) Deployment-P003","page_number":3,"source_type":"item_source_grounding","target_oid":"ITEM.Intelligent Guardian Solution (IGS) Deployment"},"subtitle":"GROUND-ITEM.Intelligent Guardian Solution (IGS) Deployment-P003","summary":"Deployment of the IGS was accompanied by data acquisition in four routine databases from 2016-0701 to 2017 - 06 - 30.","title":"PDF Page 3 (ITEM.Intelligent Guardian Solution (IGS) Deployment)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.MET_Activation_Protocol-P002","links":["item:ITEM.MET_Activation_Protocol"],"properties":{"bounding_box":[0.1158,0.711,0.8606,0.8903],"chunk_index":0,"excerpt":"In case of an obviously life threatening condition, the MET could directly be called by a button on the monitor.","id":"GROUND-ITEM.MET_Activation_Protocol-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.MET_Activation_Protocol"},"subtitle":"GROUND-ITEM.MET_Activation_Protocol-P002","summary":"In case of an obviously life threatening condition, the MET could directly be called by a button on the monitor.","title":"PDF Page 2 (ITEM.MET_Activation_Protocol)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.MET_Activation_Trigger-P002","links":["item:ITEM.MET_Activation_Trigger"],"properties":{"bounding_box":[0.1158,0.711,0.8606,0.8903],"chunk_index":0,"excerpt":"In case of an obviously life threatening condition, the MET could directly be called by a button on the monitor.","id":"GROUND-ITEM.MET_Activation_Trigger-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.MET_Activation_Trigger"},"subtitle":"GROUND-ITEM.MET_Activation_Trigger-P002","summary":"In case of an obviously life threatening condition, the MET could directly be called by a button on the monitor.","title":"PDF Page 2 (ITEM.MET_Activation_Trigger)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.MEWS (Modified Early Warning Score)-P003","links":["item:ITEM.MEWS (Modified Early Warning Score)"],"properties":{"bounding_box":[0.116,0.5551,0.8606,0.8701],"chunk_index":0,"excerpt":"the IGS database (Philips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements.","id":"GROUND-ITEM.MEWS (Modified Early Warning Score)-P003","page_number":3,"source_type":"item_source_grounding","target_oid":"ITEM.MEWS (Modified Early Warning Score)"},"subtitle":"GROUND-ITEM.MEWS (Modified Early Warning Score)-P003","summary":"the IGS database (Philips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements.","title":"PDF Page 3 (ITEM.MEWS (Modified Early Warning Score))","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.MEWS Score-P002","links":["item:ITEM.MEWS Score"],"properties":{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"the present MEWS score and the time over which it","id":"GROUND-ITEM.MEWS Score-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.MEWS Score"},"subtitle":"GROUND-ITEM.MEWS Score-P002","summary":"the present MEWS score and the time over which it","title":"PDF Page 2 (ITEM.MEWS Score)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.MEWS-P002","links":["item:ITEM.MEWS"],"properties":{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"A Multiparameter Early Warning Score (MEWS) – based vital monitoring and paging system (Intelligent Guardian Solution (IGS), Phillips, Hamburg, Germany) was deployed","id":"GROUND-ITEM.MEWS-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.MEWS"},"subtitle":"GROUND-ITEM.MEWS-P002","summary":"A Multiparameter Early Warning Score (MEWS) – based vital monitoring and paging system (Intelligent Guardian Solution (IGS), Phillips, Hamburg, Germany) was deployed","title":"PDF Page 2 (ITEM.MEWS)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.MEWS_Score-P002","links":["item:ITEM.MEWS_Score"],"properties":{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"All notifications were given via text message on custom DECT phones, including room, and bed number, as well as the present MEWS score and the time over which it","id":"GROUND-ITEM.MEWS_Score-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.MEWS_Score"},"subtitle":"GROUND-ITEM.MEWS_Score-P002","summary":"All notifications were given via text message on custom DECT phones, including room, and bed number, as well as the present MEWS score and the time over which it","title":"PDF Page 2 (ITEM.MEWS_Score)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.MEWS_Trend-P002","links":["item:ITEM.MEWS_Trend"],"properties":{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"...as well as the present MEWS score and the time over which it [trended]...","id":"GROUND-ITEM.MEWS_Trend-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.MEWS_Trend"},"subtitle":"GROUND-ITEM.MEWS_Trend-P002","summary":"...as well as the present MEWS score and the time over which it [trended]...","title":"PDF Page 2 (ITEM.MEWS_Trend)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Medical Emergency Team (MET) Activation-P002","links":["item:ITEM.Medical Emergency Team (MET) Activation"],"properties":{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"All measurements from the monitors were transmitted via a wireless local area network to a central und Kommunikationsserver (DAKS), Siemens, Erlangen, Germany) for automated notification of the attending surgeon or the MET.","id":"GROUND-ITEM.Medical Emergency Team (MET) Activation-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.Medical Emergency Team (MET) Activation"},"subtitle":"GROUND-ITEM.Medical Emergency Team (MET) Activation-P002","summary":"All measurements from the monitors were transmitted via a wireless local area network to a central und Kommunikationsserver (DAKS), Siemens, Erlangen, Germany) for automated notification of the attending surgeon or the MET.","title":"PDF Page 2 (ITEM.Medical Emergency Team (MET) Activation)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.N/A-P001","links":["item:ITEM.N/A"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No PK sampling parameters, plasma concentration timepoints, or AUC/Cmax variables were identified in the provided protocol text.","id":"GROUND-ITEM.N/A-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.N/A"},"subtitle":"GROUND-ITEM.N/A-P001","summary":"No PK sampling parameters, plasma concentration timepoints, or AUC/Cmax variables were identified in the provided protocol text.","title":"PDF Page 1 (ITEM.N/A)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.PCHG-P004","links":["item:ITEM.PCHG"],"properties":{"bounding_box":[0.3202,0.3833,0.453,0.4012],"chunk_index":0,"excerpt":"DRGcase weight as a statistical confounder","id":"GROUND-ITEM.PCHG-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.PCHG"},"subtitle":"GROUND-ITEM.PCHG-P004","summary":"DRGcase weight as a statistical confounder","title":"PDF Page 4 (ITEM.PCHG)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Permitted Concomitant Medications-P001","links":["item:ITEM.Permitted Concomitant Medications"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No specific permitted concomitant medications are listed in the provided protocol text.","id":"GROUND-ITEM.Permitted Concomitant Medications-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Permitted Concomitant Medications"},"subtitle":"GROUND-ITEM.Permitted Concomitant Medications-P001","summary":"No specific permitted concomitant medications are listed in the provided protocol text.","title":"PDF Page 1 (ITEM.Permitted Concomitant Medications)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Physiologic Parameters-P003","links":["item:ITEM.Physiologic Parameters"],"properties":{"bounding_box":[0.116,0.5551,0.8606,0.8701],"chunk_index":0,"excerpt":"the IGS database (Philips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements.","id":"GROUND-ITEM.Physiologic Parameters-P003","page_number":3,"source_type":"item_source_grounding","target_oid":"ITEM.Physiologic Parameters"},"subtitle":"GROUND-ITEM.Physiologic Parameters-P003","summary":"the IGS database (Philips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements.","title":"PDF Page 3 (ITEM.Physiologic Parameters)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Physiologic_Parameters-P003","links":["item:ITEM.Physiologic_Parameters"],"properties":{"bounding_box":[0.116,0.5551,0.8606,0.8701],"chunk_index":0,"excerpt":"the IGS database (Philips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements","id":"GROUND-ITEM.Physiologic_Parameters-P003","page_number":3,"source_type":"item_source_grounding","target_oid":"ITEM.Physiologic_Parameters"},"subtitle":"GROUND-ITEM.Physiologic_Parameters-P003","summary":"the IGS database (Philips, Hamburg, Germany) provided all data on MEWS and individual physiologic parameters of all measurements","title":"PDF Page 3 (ITEM.Physiologic_Parameters)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Prohibited Concomitant Medications-P001","links":["item:ITEM.Prohibited Concomitant Medications"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No prohibited concomitant medications are specified in the provided protocol text.","id":"GROUND-ITEM.Prohibited Concomitant Medications-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Prohibited Concomitant Medications"},"subtitle":"GROUND-ITEM.Prohibited Concomitant Medications-P001","summary":"No prohibited concomitant medications are specified in the provided protocol text.","title":"PDF Page 1 (ITEM.Prohibited Concomitant Medications)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.RDI-P002","links":["item:ITEM.RDI"],"properties":{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"data from four clinical routine databases were collected and analyzed over two 12 months periods.","id":"GROUND-ITEM.RDI-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.RDI"},"subtitle":"GROUND-ITEM.RDI-P002","summary":"data from four clinical routine databases were collected and analyzed over two 12 months periods.","title":"PDF Page 2 (ITEM.RDI)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.STUDYDY-P001","links":["item:ITEM.STUDYDY"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Patients admitted to the two surgical wards (56 beds total).","id":"GROUND-ITEM.STUDYDY-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.STUDYDY"},"subtitle":"GROUND-ITEM.STUDYDY-P001","summary":"Patients admitted to the two surgical wards (56 beds total).","title":"PDF Page 1 (ITEM.STUDYDY)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Sex-P001","links":["item:ITEM.Sex"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"Not explicitly detailed in the provided text.","id":"GROUND-ITEM.Sex-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Sex"},"subtitle":"GROUND-ITEM.Sex-P001","summary":"Not explicitly detailed in the provided text.","title":"PDF Page 1 (ITEM.Sex)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Study_Period_Assignment-P002","links":["item:ITEM.Study_Period_Assignment"],"properties":{"bounding_box":[0.116,0.1139,0.8608,0.5242],"chunk_index":0,"excerpt":"data from four clinical routine databases were collected and analyzed over two 12 months periods.","id":"GROUND-ITEM.Study_Period_Assignment-P002","page_number":2,"source_type":"item_source_grounding","target_oid":"ITEM.Study_Period_Assignment"},"subtitle":"GROUND-ITEM.Study_Period_Assignment-P002","summary":"data from four clinical routine databases were collected and analyzed over two 12 months periods.","title":"PDF Page 2 (ITEM.Study_Period_Assignment)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Surgical Complexity Adjustment-P004","links":["item:ITEM.Surgical Complexity Adjustment"],"properties":{"bounding_box":[0.116,0.0764,0.8608,0.4403],"chunk_index":0,"excerpt":"To address the fact that patient condition was significantly poorer during the intervention period e.g. in terms of DRGcase weight , comorbidity, and surgical complexity as indicated by duration of surgery, statistical comparisons between the observation intervals were completed regarding the respective G-DRG case weight as a statistical confounder .","id":"GROUND-ITEM.Surgical Complexity Adjustment-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.Surgical Complexity Adjustment"},"subtitle":"GROUND-ITEM.Surgical Complexity Adjustment-P004","summary":"To address the fact that patient condition was significantly poorer during the intervention period e.g. in terms of DRGcase weight , comorbidity, and surgical complexity as indicated by duration of surgery, statistical comparisons between the observation intervals were completed regarding the respective G-DRG case weight as a statistical confounder .","title":"PDF Page 4 (ITEM.Surgical Complexity Adjustment)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Surgical_Complexity-P004","links":["item:ITEM.Surgical_Complexity"],"properties":{"bounding_box":[0.116,0.0764,0.8608,0.4403],"chunk_index":0,"excerpt":"surgical complexity as indicated by duration of surgery","id":"GROUND-ITEM.Surgical_Complexity-P004","page_number":4,"source_type":"item_source_grounding","target_oid":"ITEM.Surgical_Complexity"},"subtitle":"GROUND-ITEM.Surgical_Complexity-P004","summary":"surgical complexity as indicated by duration of surgery","title":"PDF Page 4 (ITEM.Surgical_Complexity)","type":"provenance"},{"backlinks":[],"id":"prov:GROUND-ITEM.Washout Period-P001","links":["item:ITEM.Washout Period"],"properties":{"bounding_box":[0.103,0.1,0.5,0.15],"chunk_index":0,"excerpt":"No washout period or pre-study medication cessation requirements are defined in the provided text.","id":"GROUND-ITEM.Washout Period-P001","page_number":1,"source_type":"item_source_grounding","target_oid":"ITEM.Washout Period"},"subtitle":"GROUND-ITEM.Washout Period-P001","summary":"No washout period or pre-study medication cessation requirements are defined in the provided text.","title":"PDF Page 1 (ITEM.Washout Period)","type":"provenance"},{"backlinks":[],"id":"visit:SE.BASELINE","links":["form:FORM.AE","form:FORM.CM","form:FORM.DEMO","form:FORM.EG","form:FORM.EX","form:FORM.IC","form:FORM.IE","form:FORM.LB","form:FORM.MH","form:FORM.PE","form:FORM.VS"],"properties":{"form_oids":["FORM.AE","FORM.CM","FORM.DEMO","FORM.EG","FORM.EX","FORM.IC","FORM.IE","FORM.LB","FORM.MH","FORM.PE","FORM.VS"],"name":"Baseline / Day 1 Visit","oid":"SE.BASELINE","repeating":false,"type":"Scheduled"},"subtitle":"SE.BASELINE","summary":"Scheduled visit (Single) with 11 linked forms.","title":"Baseline / Day 1 Visit","type":"visit"},{"backlinks":[],"id":"visit:SE.SCREENING","links":["form:FORM.AE","form:FORM.CM","form:FORM.DEMO","form:FORM.EG","form:FORM.IC","form:FORM.IE","form:FORM.LB","form:FORM.MH","form:FORM.PE","form:FORM.VS"],"properties":{"form_oids":["FORM.AE","FORM.CM","FORM.DEMO","FORM.EG","FORM.IC","FORM.IE","FORM.LB","FORM.MH","FORM.PE","FORM.VS"],"name":"Screening Visit (Day -14 to Day -1)","oid":"SE.SCREENING","repeating":false,"type":"Scheduled"},"subtitle":"SE.SCREENING","summary":"Scheduled visit (Single) with 10 linked forms.","title":"Screening Visit (Day -14 to Day -1)","type":"visit"},{"backlinks":[],"id":"visit:SE.TREATMENT","links":["form:FORM.AE","form:FORM.BS","form:FORM.CM","form:FORM.DS","form:FORM.EG","form:FORM.EX","form:FORM.LB","form:FORM.PE","form:FORM.PK","form:FORM.PR","form:FORM.VS"],"properties":{"form_oids":["FORM.AE","FORM.BS","FORM.CM","FORM.DS","FORM.EG","FORM.EX","FORM.LB","FORM.PE","FORM.PK","FORM.PR","FORM.VS"],"name":"On-Treatment Assessment Visit (Day 15)","oid":"SE.TREATMENT","repeating":true,"type":"Scheduled"},"subtitle":"SE.TREATMENT","summary":"Scheduled visit (Repeating) with 11 linked forms.","title":"On-Treatment Assessment Visit (Day 15)","type":"visit"},{"backlinks":[],"id":"visit:SE.V01","links":["form:FORM.AE","form:FORM.CM","form:FORM.DEMO","form:FORM.EG","form:FORM.IC","form:FORM.IE","form:FORM.LB","form:FORM.MH","form:FORM.PE","form:FORM.VS"],"properties":{"form_oids":["FORM.AE","FORM.CM","FORM.DEMO","FORM.EG","FORM.IC","FORM.IE","FORM.LB","FORM.MH","FORM.PE","FORM.VS"],"name":"Baseline Assessment","oid":"SE.V01","repeating":false,"type":"Scheduled"},"subtitle":"SE.V01","summary":"Scheduled visit (Single) with 10 linked forms.","title":"Baseline Assessment","type":"visit"},{"backlinks":[],"id":"visit:SE.V02","links":["form:FORM.AE","form:FORM.BS","form:FORM.CM","form:FORM.LB","form:FORM.PK","form:FORM.PR","form:FORM.VS"],"properties":{"form_oids":["FORM.AE","FORM.BS","FORM.CM","FORM.LB","FORM.PK","FORM.PR","FORM.VS"],"name":"Intervention Monitoring","oid":"SE.V02","repeating":false,"type":"Scheduled"},"subtitle":"SE.V02","summary":"Scheduled visit (Single) with 7 linked forms.","title":"Intervention Monitoring","type":"visit"}],"read_only":true,"schema_version":"1.0.0","seal":{"algorithm":"SHA-256","canonical_sha256":"1dece468924607bdedd6f7c253e2116b8ffcf0297a379ccae63a1079c57d4a49","zero_egress":true},"study":{"design_id":"NCT03461133_v2","export_locked":true,"exported_at":"2026-12-22T18:18:44Z","exported_by":"corpus.designer@cro.com","lock_status":"LOCKED_FOR_INSPECTION","protocol_id":"8419a04c4b6dd8eda1a99c9de96888d6aad32fc908b5cac9bbaf5076a5c3081c","signatures":[{"persona":"Biostatistician","timestamp":"2026-12-22 18:18:40 UTC","user_email":"corpus.biostat@cro.com","user_id":"bench_stat_01"},{"persona":"Clinical Data Manager","timestamp":"2026-12-22 18:18:40 UTC","user_email":"corpus.cdm@cro.com","user_id":"bench_cdm_01"},{"persona":"Sponsor Reviewer","timestamp":"2026-12-22 18:18:40 UTC","user_email":"corpus.sponsor@cro.com","user_id":"bench_spon_01"},{"persona":"Study Designer","timestamp":"2026-12-22 18:18:40 UTC","user_email":"corpus.designer@cro.com","user_id":"bench_sd_01"}],"study_description":"Compiled GFlow study design for NCT03461133 Benchmark.","study_name":"NCT03461133 Benchmark"},"vendor":"VonCasper Solutions"}</script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const dataEl = document.getElementById("offidia-data");
+      let dossier = null;
+      try {
+        dossier = JSON.parse(dataEl.textContent || "{}");
+      } catch (err) {
+        document.getElementById("view-root").textContent = "Failed to parse embedded Offidia JSON payload: " + String(err);
+        return;
+      }
+
+      const pageById = new Map();
+      (dossier.pages || []).forEach(function (p) {
+        pageById.set(p.id, p);
+      });
+
+      const state = {
+        activeView: "overview",
+        soaMode: "table",
+        searchQuery: "",
+        pagesExpanded: false,
+        expandedGroups: {},
+        sealCheckStatus: null,
+        sealCheckMessage: ""
+      };
+
+      function el(tag, attrs, text) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            if (k === "className") {
+              node.className = attrs[k];
+            } else if (k === "onclick") {
+              node.addEventListener("click", attrs[k]);
+            } else {
+              node.setAttribute(k, String(attrs[k]));
+            }
+          });
+        }
+        if (text !== undefined && text !== null) {
+          node.textContent = String(text);
+        }
+        return node;
+      }
+
+      function clearNode(node) {
+        while (node.firstChild) {
+          node.removeChild(node.firstChild);
+        }
+      }
+
+      function canonicalStringify(value) {
+        if (value === null || typeof value !== "object") {
+          return JSON.stringify(value);
+        }
+        if (Array.isArray(value)) {
+          return "[" + value.map(canonicalStringify).join(",") + "]";
+        }
+        const keys = Object.keys(value).sort();
+        return "{" + keys.map(function (k) {
+          return JSON.stringify(k) + ":" + canonicalStringify(value[k]);
+        }).join(",") + "}";
+      }
+
+      function navigate(viewId) {
+        state.activeView = viewId;
+        renderSidebar();
+        renderView();
+      }
+
+      function makeLinkChip(pageId) {
+        const target = pageById.get(pageId);
+        const label = target ? (target.title + " (" + target.type + ")") : pageId;
+        return el("button", {
+          type: "button",
+          className: "link-chip",
+          onclick: function () { navigate("page:" + pageId); }
+        }, label);
+      }
+
+      function renderHeader() {
+        const study = dossier.study || {};
+        document.getElementById("topbar-title").textContent = study.study_name || study.design_id || "Sovereign Study Dossier";
+        document.getElementById("topbar-sub").textContent =
+          "Design: " + (study.design_id || "N/A") +
+          " | Protocol: " + (study.protocol_id || "N/A") +
+          " | Exported: " + (study.exported_at || "N/A");
+
+        const badge = document.getElementById("lock-badge");
+        badge.textContent = study.export_locked ? "LOCKED FOR INSPECTION" : "DRAFT IN REVIEW";
+        badge.className = "pill " + (study.export_locked ? "ok" : "warn");
+      }
+
+      function renderSidebar() {
+        const navRoot = document.getElementById("sidebar-nav");
+        clearNode(navRoot);
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const metrics = dossier.metrics || {};
+
+        const bundledArtifacts = Array.isArray(dossier.bundled_artifacts) ? dossier.bundled_artifacts : [];
+
+        const coreViews = [
+          { id: "overview", label: "Overview & KPIs", count: null },
+          { id: "soa", label: "Schedule of Activities", count: metrics.visit_count || 0 },
+          { id: "forms", label: "eCRF Forms", count: metrics.form_count || 0 },
+          { id: "assessments", label: "Assessments & Items", count: metrics.assessment_count || 0 },
+          { id: "checks", label: "Edit Checks & Derivations", count: metrics.edit_check_count || 0 },
+          { id: "provenance", label: "21 CFR Part 11 Provenance", count: metrics.provenance_count || 0 },
+          { id: "judge", label: "Judge Critiques & Overrides", count: metrics.judge_critique_count || 0 },
+          { id: "seal", label: "Cryptographic Seal", count: null }
+        ];
+        if (bundledArtifacts.length > 0) {
+          coreViews.splice(coreViews.length - 1, 0, {
+            id: "artifacts",
+            label: "Bundled Package Documents",
+            count: bundledArtifacts.length
+          });
+        }
+
+        navRoot.appendChild(el("div", { className: "nav-section-label" }, "Workspace Views"));
+        const coreList = el("div", { className: "nav-list" });
+        coreViews.forEach(function (item) {
+          const btn = el("button", {
+            type: "button",
+            className: "nav-btn" + (state.activeView === item.id ? " active" : ""),
+            onclick: function () { navigate(item.id); }
+          });
+          btn.appendChild(el("span", null, item.label));
+          if (item.count !== null) {
+            btn.appendChild(el("span", { className: "pill" }, item.count));
+          }
+          coreList.appendChild(btn);
+        });
+        navRoot.appendChild(coreList);
+
+        const pages = (dossier.pages || []).filter(function (p) {
+          if (p.type === "overview") return false;
+          if (!q) return true;
+          const hay = (p.title + " " + (p.subtitle || "") + " " + (p.summary || "") + " " + p.id).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        const isSearching = q.length > 0;
+        const sectionOpen = isSearching || state.pagesExpanded;
+
+        const sectionToggle = el("button", {
+          type: "button",
+          className: "accordion-toggle",
+          "aria-expanded": sectionOpen ? "true" : "false",
+          onclick: function () {
+            state.pagesExpanded = !state.pagesExpanded;
+            renderSidebar();
+          }
+        });
+        sectionToggle.appendChild(el("span", null, "Linked Study Pages (" + pages.length + ")"));
+        sectionToggle.appendChild(el("span", null, sectionOpen ? "▾" : "▸"));
+        navRoot.appendChild(sectionToggle);
+
+        if (sectionOpen) {
+          const groupMeta = [
+            { type: "visit", label: "Visits" },
+            { type: "form", label: "eCRF Forms" },
+            { type: "assessment", label: "Assessments" },
+            { type: "edit_check", label: "Edit Checks" },
+            { type: "provenance", label: "Provenance" },
+            { type: "judge_critique", label: "Judge Critiques" }
+          ];
+          const grouped = new Map();
+          pages.forEach(function (p) {
+            const t = p.type || "other";
+            if (!grouped.has(t)) grouped.set(t, []);
+            grouped.get(t).push(p);
+          });
+
+          const pageList = el("div", { className: "nav-list" });
+          groupMeta.forEach(function (gm) {
+            const items = grouped.get(gm.type) || [];
+            if (!items.length) return;
+            const groupOpen = isSearching || Boolean(state.expandedGroups[gm.type]);
+            const subToggle = el("button", {
+              type: "button",
+              className: "sub-accordion-toggle",
+              "aria-expanded": groupOpen ? "true" : "false",
+              onclick: function () {
+                state.expandedGroups[gm.type] = !state.expandedGroups[gm.type];
+                renderSidebar();
+              }
+            });
+            subToggle.appendChild(el("span", null, (groupOpen ? "▾ " : "▸ ") + gm.label));
+            subToggle.appendChild(el("span", { className: "pill" }, items.length));
+            pageList.appendChild(subToggle);
+
+            if (groupOpen) {
+              const subBody = el("div", { className: "sub-accordion-body" });
+              items.forEach(function (p) {
+                const viewKey = "page:" + p.id;
+                const btn = el("button", {
+                  type: "button",
+                  className: "nav-btn" + (state.activeView === viewKey ? " active" : ""),
+                  onclick: function () { navigate(viewKey); }
+                });
+                btn.appendChild(el("span", null, p.title));
+                subBody.appendChild(btn);
+              });
+              pageList.appendChild(subBody);
+            }
+          });
+          navRoot.appendChild(pageList);
+        }
+      }
+
+      function renderOverview(root) {
+        const m = dossier.metrics || {};
+        const study = dossier.study || {};
+        const seal = dossier.seal || {};
+
+        const kpiGrid = el("div", { className: "kpi-grid" });
+        [
+          ["Visits", m.visit_count || 0],
+          ["eCRF Forms", m.form_count || 0],
+          ["Assessments", m.assessment_count || 0],
+          ["Edit Checks", m.edit_check_count || 0],
+          ["Provenance", m.provenance_count || 0],
+          ["Judge / Overrides", m.judge_critique_count || 0]
+        ].forEach(function (pair) {
+          const card = el("div", { className: "card" });
+          card.appendChild(el("div", { className: "kpi-label" }, pair[0]));
+          card.appendChild(el("div", { className: "kpi-value" }, pair[1]));
+          kpiGrid.appendChild(card);
+        });
+        root.appendChild(kpiGrid);
+
+        const summaryCard = el("div", { className: "card" });
+        summaryCard.appendChild(el("h2", { className: "section-title" }, "Study Governance & Zero-Egress Seal"));
+        summaryCard.appendChild(el("p", { className: "muted" }, study.study_description || "Compiled sovereign study dossier."));
+        const metaTable = el("table");
+        const tbody = el("tbody");
+        [
+          ["Design ID", study.design_id || ""],
+          ["Protocol ID", study.protocol_id || ""],
+          ["Lock Status", study.lock_status || "DRAFT_IN_REVIEW"],
+          ["Exported By", study.exported_by || "system"],
+          ["Exported At", study.exported_at || ""],
+          ["Canonical SHA-256", seal.canonical_sha256 || ""],
+          ["Zero-Egress Air-Gap", seal.zero_egress ? "Verified (default-src 'none')" : "Unknown"]
+        ].forEach(function (row) {
+          const tr = el("tr");
+          tr.appendChild(el("th", null, row[0]));
+          tr.appendChild(el("td", { className: row[0].indexOf("SHA") !== -1 ? "mono" : "" }, row[1]));
+          tbody.appendChild(tr);
+        });
+        metaTable.appendChild(tbody);
+        summaryCard.appendChild(metaTable);
+        root.appendChild(summaryCard);
+      }
+
+      function renderSoA(root) {
+        const dbs = dossier.databases || {};
+        const visits = dbs.soa_visits || [];
+        const forms = dbs.ecrf_forms || [];
+
+        const card = el("div", { className: "card" });
+        card.appendChild(el("h2", { className: "section-title" }, "Schedule of Activities (SoA)"));
+
+        const toggle = el("div", { className: "soa-toggle" });
+        toggle.appendChild(el("button", {
+          type: "button",
+          className: "btn" + (state.soaMode === "table" ? " primary" : ""),
+          onclick: function () { state.soaMode = "table"; renderView(); }
+        }, "Table View"));
+        toggle.appendChild(el("button", {
+          type: "button",
+          className: "btn" + (state.soaMode === "timeline" ? " primary" : ""),
+          onclick: function () { state.soaMode = "timeline"; renderView(); }
+        }, "Timeline View"));
+        card.appendChild(toggle);
+
+        if (state.soaMode === "table") {
+          const wrap = el("div", { className: "table-wrap" });
+          const tbl = el("table");
+          const thead = el("thead");
+          const htr = el("tr");
+          htr.appendChild(el("th", null, "eCRF Form / Domain"));
+          visits.forEach(function (v) {
+            const th = el("th");
+            th.appendChild(makeLinkChip("visit:" + v.oid));
+            htr.appendChild(th);
+          });
+          thead.appendChild(htr);
+          tbl.appendChild(thead);
+
+          const tbody = el("tbody");
+          forms.forEach(function (f) {
+            const tr = el("tr");
+            const tdName = el("td");
+            tdName.appendChild(makeLinkChip("form:" + f.oid));
+            tr.appendChild(tdName);
+            visits.forEach(function (v) {
+              const linked = (v.form_oids || []).indexOf(f.oid) !== -1;
+              tr.appendChild(el("td", null, linked ? "X" : "-"));
+            });
+            tbody.appendChild(tr);
+          });
+          tbl.appendChild(tbody);
+          wrap.appendChild(tbl);
+          card.appendChild(wrap);
+        } else {
+          const count = Math.max(visits.length, 1);
+          visits.forEach(function (v, idx) {
+            const row = el("div", { className: "timeline-row" });
+            const labelCol = el("div");
+            labelCol.appendChild(makeLinkChip("visit:" + v.oid));
+            labelCol.appendChild(el("div", { className: "muted" }, (v.window || v.type || "Scheduled") + (v.repeating ? " (Repeating)" : "")));
+            row.appendChild(labelCol);
+
+            const track = el("div", { className: "timeline-track" });
+            const leftPct = Math.round((idx / count) * 85);
+            const widthPct = Math.max(15, Math.round(85 / count));
+            const bar = el("div", { className: "timeline-bar" }, (v.form_oids || []).length + " forms");
+            bar.style.left = leftPct + "%";
+            bar.style.width = widthPct + "%";
+            track.appendChild(bar);
+            row.appendChild(track);
+            card.appendChild(row);
+          });
+        }
+        root.appendChild(card);
+      }
+
+      function renderSimpleTable(root, title, columns, rows, linkPrefix, idField) {
+        const card = el("div", { className: "card" });
+        card.appendChild(el("h2", { className: "section-title" }, title));
+        if (!rows.length) {
+          card.appendChild(el("p", { className: "muted" }, "No records in this section."));
+          root.appendChild(card);
+          return;
+        }
+        const wrap = el("div", { className: "table-wrap" });
+        const tbl = el("table");
+        const thead = el("thead");
+        const htr = el("tr");
+        columns.forEach(function (c) { htr.appendChild(el("th", null, c.label)); });
+        thead.appendChild(htr);
+        tbl.appendChild(thead);
+
+        const tbody = el("tbody");
+        rows.forEach(function (r) {
+          const tr = el("tr");
+          columns.forEach(function (c, idx) {
+            const td = el("td", { className: c.mono ? "mono" : "" });
+            const val = r[c.key];
+            if (idx === 0 && linkPrefix && r[idField]) {
+              td.appendChild(makeLinkChip(linkPrefix + r[idField]));
+            } else if (Array.isArray(val)) {
+              td.textContent = val.join(", ");
+            } else {
+              td.textContent = val !== undefined && val !== null ? String(val) : "";
+            }
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        tbl.appendChild(tbody);
+        wrap.appendChild(tbl);
+        card.appendChild(wrap);
+        root.appendChild(card);
+      }
+
+      function renderPageDetail(root, pageId) {
+        const page = pageById.get(pageId);
+        if (!page) {
+          root.appendChild(el("div", { className: "card" }, "Page not found: " + pageId));
+          return;
+        }
+        const card = el("div", { className: "card" });
+        card.appendChild(el("span", { className: "pill brand" }, page.type));
+        card.appendChild(el("h2", { className: "section-title" }, page.title));
+        if (page.summary) {
+          card.appendChild(el("p", { className: "muted" }, page.summary));
+        }
+
+        const props = page.properties || {};
+        const propKeys = Object.keys(props);
+        if (propKeys.length) {
+          const tbl = el("table");
+          const tbody = el("tbody");
+          propKeys.forEach(function (k) {
+            const tr = el("tr");
+            tr.appendChild(el("th", null, k));
+            const v = props[k];
+            tr.appendChild(el("td", null, typeof v === "object" ? JSON.stringify(v) : String(v)));
+            tbody.appendChild(tr);
+          });
+          tbl.appendChild(tbody);
+          card.appendChild(tbl);
+        }
+        root.appendChild(card);
+
+        const linksCard = el("div", { className: "card" });
+        linksCard.appendChild(el("h3", { className: "section-title" }, "Forward Links (" + (page.links || []).length + ")"));
+        if ((page.links || []).length) {
+          page.links.forEach(function (targetId) { linksCard.appendChild(makeLinkChip(targetId)); });
+        } else {
+          linksCard.appendChild(el("p", { className: "muted" }, "No outgoing links."));
+        }
+
+        linksCard.appendChild(el("h3", { className: "section-title" }, "Backlinks (" + (page.backlinks || []).length + ")"));
+        if ((page.backlinks || []).length) {
+          page.backlinks.forEach(function (srcId) { linksCard.appendChild(makeLinkChip(srcId)); });
+        } else {
+          linksCard.appendChild(el("p", { className: "muted" }, "No incoming backlinks."));
+        }
+        root.appendChild(linksCard);
+      }
+
+      function formatBytes(n) {
+        if (!n || n <= 0) return "-";
+        if (n < 1024) return n + " B";
+        if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+        return (n / 1048576).toFixed(2) + " MB";
+      }
+
+      function renderBundledArtifacts(root) {
+        const artifacts = Array.isArray(dossier.bundled_artifacts) ? dossier.bundled_artifacts : [];
+        const card = el("div", { className: "card" });
+        card.appendChild(el("h2", { className: "section-title" }, "Bundled Compliance Package Documents (" + artifacts.length + ")"));
+        card.appendChild(el("p", { className: "muted" }, "Offline relative links to companion regulatory PDFs, EDC build workbooks, and the SHA-256 manifest extracted alongside this dossier in the same folder."));
+        const wrap = el("div", { className: "table-wrap" });
+        const tbl = el("table");
+        const thead = el("thead");
+        const htr = el("tr");
+        ["Document", "Category", "File", "Size", "SHA-256"].forEach(function (h) {
+          htr.appendChild(el("th", null, h));
+        });
+        thead.appendChild(htr);
+        tbl.appendChild(thead);
+
+        const tbody = el("tbody");
+        artifacts.forEach(function (art) {
+          const tr = el("tr");
+          const tdDoc = el("td");
+          if (art.filename && /^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(art.filename) && art.filename.indexOf("..") === -1) {
+            tdDoc.appendChild(el("a", {
+              className: "artifact-link",
+              href: "./" + art.filename,
+              target: "_blank",
+              rel: "noopener"
+            }, art.label || art.filename));
+          } else {
+            tdDoc.textContent = art.label || art.filename || "";
+          }
+          tr.appendChild(tdDoc);
+          tr.appendChild(el("td", null, art.category || "Package Artifact"));
+          tr.appendChild(el("td", { className: "mono" }, art.filename || ""));
+          tr.appendChild(el("td", null, formatBytes(art.size_bytes)));
+          tr.appendChild(el("td", { className: "mono" }, art.sha256 || "See manifest.json"));
+          tbody.appendChild(tr);
+        });
+        tbl.appendChild(tbody);
+        wrap.appendChild(tbl);
+        card.appendChild(wrap);
+        root.appendChild(card);
+      }
+
+      function renderSealAndNotes(root) {
+        const seal = dossier.seal || {};
+        const sealCard = el("div", { className: "card" });
+        sealCard.appendChild(el("h2", { className: "section-title" }, "Cryptographic SHA-256 Seal Verification"));
+        sealCard.appendChild(el("p", { className: "mono" }, "Expected SHA-256: " + (seal.canonical_sha256 || "N/A")));
+        sealCard.appendChild(el("button", {
+          type: "button",
+          className: "btn primary",
+          onclick: verifySealOffline
+        }, "Verify SHA-256 Seal Offline"));
+
+        if (state.sealCheckStatus) {
+          sealCard.appendChild(el("div", {
+            className: "status-banner " + state.sealCheckStatus
+          }, state.sealCheckMessage));
+        }
+        root.appendChild(sealCard);
+      }
+
+      async function verifySealOffline() {
+        const expected = (dossier.seal || {}).canonical_sha256 || "";
+        if (!window.crypto || !window.crypto.subtle) {
+          state.sealCheckStatus = "warn";
+          state.sealCheckMessage = "WebCrypto subtle.digest is unavailable in this insecure file:// browser context; verify externally using sha256 over canonical JSON without 'seal'.";
+          renderView();
+          return;
+        }
+        try {
+          const clone = JSON.parse(JSON.stringify(dossier));
+          delete clone.seal;
+          const canonical = canonicalStringify(clone);
+          const bytes = new TextEncoder().encode(canonical);
+          const digestBuf = await window.crypto.subtle.digest("SHA-256", bytes);
+          const hex = Array.from(new Uint8Array(digestBuf)).map(function (b) {
+            return b.toString(16).padStart(2, "0");
+          }).join("");
+          if (hex === expected) {
+            state.sealCheckStatus = "ok";
+            state.sealCheckMessage = "SEAL VERIFIED: Computed SHA-256 matches canonical export seal (" + hex + ").";
+          } else {
+            state.sealCheckStatus = "err";
+            state.sealCheckMessage = "SEAL MISMATCH (tampered dossier): computed " + hex;
+          }
+        } catch (err) {
+          state.sealCheckStatus = "err";
+          state.sealCheckMessage = "Verification error: " + String(err);
+        }
+        renderView();
+      }
+
+      function renderView() {
+        const root = document.getElementById("view-root");
+        clearNode(root);
+        const dbs = dossier.databases || {};
+
+        if (state.activeView === "overview") {
+          renderOverview(root);
+        } else if (state.activeView === "soa") {
+          renderSoA(root);
+        } else if (state.activeView === "forms") {
+          renderSimpleTable(root, "eCRF Forms", [
+            { key: "oid", label: "Form OID" },
+            { key: "name", label: "Form Name" },
+            { key: "domain", label: "SDTM Domain" },
+            { key: "item_count", label: "Items" }
+          ], dbs.ecrf_forms || [], "form:", "oid");
+        } else if (state.activeView === "assessments") {
+          renderSimpleTable(root, "Assessments & eCRF Items", [
+            { key: "oid", label: "Item OID" },
+            { key: "name", label: "Assessment Label" },
+            { key: "data_type", label: "Data Type" },
+            { key: "unit", label: "Unit" },
+            { key: "form_oid", label: "Form OID" }
+          ], dbs.assessments || [], "item:", "oid");
+        } else if (state.activeView === "checks") {
+          renderSimpleTable(root, "Edit Checks & Clinical Derivations", [
+            { key: "oid", label: "Check OID" },
+            { key: "name", label: "Name" },
+            { key: "severity", label: "Severity" },
+            { key: "expression", label: "Formal Expression", mono: true },
+            { key: "query_message", label: "Query Message" }
+          ], dbs.edit_checks || [], "check:", "oid");
+        } else if (state.activeView === "provenance") {
+          renderSimpleTable(root, "21 CFR Part 11 PDF Provenance Citations", [
+            { key: "id", label: "Citation ID" },
+            { key: "page_number", label: "PDF Page" },
+            { key: "target_oid", label: "Linked Entity" },
+            { key: "excerpt", label: "Verbatim Protocol Excerpt" }
+          ], dbs.provenance_citations || [], "prov:", "id");
+        } else if (state.activeView === "judge") {
+          renderSimpleTable(root, "Consensus Gate Judge Critiques & AI Overrides", [
+            { key: "id", label: "Record ID" },
+            { key: "source", label: "Source" },
+            { key: "severity", label: "Severity / SLA" },
+            { key: "domain", label: "Domain / Node" },
+            { key: "summary", label: "Summary / Rationale" }
+          ], dbs.judge_critiques || [], "judge:", "id");
+        } else if (state.activeView === "artifacts") {
+          renderBundledArtifacts(root);
+        } else if (state.activeView === "seal") {
+          renderSealAndNotes(root);
+        } else if (state.activeView.indexOf("page:") === 0) {
+          renderPageDetail(root, state.activeView.slice(5));
+        } else {
+          renderOverview(root);
+        }
+      }
+
+      document.getElementById("search-input").addEventListener("input", function (e) {
+        state.searchQuery = e.target.value || "";
+        renderSidebar();
+      });
+
+      document.getElementById("theme-toggle").addEventListener("click", function () {
+        const htmlEl = document.documentElement;
+        const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", next);
+        this.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+      });
+
+      renderHeader();
+      renderSidebar();
+      renderView();
+    })();
+  </script>
+</body>
+</html>
